@@ -79,7 +79,7 @@ footer{padding:3rem 0;border-top:1px solid var(--linha);color:var(--cinza);text-
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#sobre">Sobre</a><a href="#musicas">Músicas</a><a href="#shows">Shows</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+  <a href="#sobre">Sobre</a><a href="#musicas">Músicas</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
 </div></nav>
 
 <header class="hero">
@@ -107,6 +107,11 @@ footer{padding:3rem 0;border-top:1px solid var(--linha);color:var(--cinza);text-
 <section id="shows"><div class="wrap">
   <h2>Shows</h2>
   <ul class="lista" id="lista-shows"><li class="vazio">Carregando…</li></ul>
+</div></section>
+
+<section id="ensaios"><div class="wrap">
+  <h2>Ensaios</h2>
+  <ul class="lista" id="lista-ensaios"><li class="vazio">Carregando&hellip;</li></ul>
 </div></section>
 
 <section id="galeria"><div class="wrap">
@@ -189,6 +194,18 @@ async function carregar(tabela, ordem){
     return li;
   });
 })();
+(async () => {
+  const ensaios = (await carregar("rehearsals","date")) || [];
+  const hoje = new Date().toISOString().slice(0,10);
+  preencher($("lista-ensaios"), ensaios.filter(e => e.date >= hoje), "Nenhum ensaio marcado por enquanto.", e => {
+    const li = el("li");
+    li.append(el("span", new Date(e.date+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}), "d"));
+    const b = el("div"); b.append(el("span", e.place, "t"), el("small", e.notes||""));
+    li.append(b);
+    return li;
+  });
+})();
+
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const st = $("status"), f = e.target;
