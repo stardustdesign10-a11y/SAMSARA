@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsara</title>
+<meta name="description" content="Samsara: rock pesado, ouroboros e o ciclo eterno. Músicas, shows e contato.">
+<link rel="icon" href="assets/logo-vermelha.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0d0404; --painel:#170707; --linha:#3a1210;
+  --sangue:#9b0d06; --brasa:#d3392b; --osso:#d8d0c4; --cinza:#8d8179;
+  --serif:"IM Fell DW Pica",Georgia,serif; --sans:"Karla",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--osso);font:1.05rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,4,4,.92);border-bottom:1px solid var(--linha)}
+nav .wrap{display:flex;gap:1.75rem;justify-content:flex-end;padding-block:.9rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--cinza)}
+nav a:hover{color:var(--osso)}
+
+/* hero: o ouroboros é o centro da página */
+.hero{min-height:92vh;display:grid;place-items:center;padding:2rem 1rem;text-align:center}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.logo{position:relative;width:min(78vmin,620px);aspect-ratio:1;margin:0 auto;animation:surgir 2.4s ease-out both,respirar 5s ease-in-out 2.4s infinite}
+.cam{position:absolute;inset:0}.cam img{width:100%;height:100%;display:block}
+/* só o anel gira; o nome fica parado */
+.anel{transform-origin:51.8% 50.3%;animation:rodar 36s linear 2.4s infinite}
+@keyframes rodar{to{transform:rotate(360deg)}}
+/* sangue correndo pelo ouroboros: um feixe de luz gira por cima da logo, recortado no formato dela */
+.anel .pulso{-webkit-mask:url(assets/logo-anel.png) center/100% 100% no-repeat;mask:url(assets/logo-anel.png) center/100% 100% no-repeat}
+.texto .pulso{-webkit-mask:url(assets/logo-texto.png) center/100% 100% no-repeat;mask:url(assets/logo-texto.png) center/100% 100% no-repeat}
+.cam .pulso{position:absolute;inset:0;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 72%,rgba(255,70,40,.15) 80%,#ff6a45 99%,transparent 100%);
+  animation:girar 6s linear 2.4s infinite;opacity:0}
+@keyframes girar{0%{opacity:1}to{--a:360deg;opacity:1}}
+@keyframes respirar{0%,100%{filter:drop-shadow(0 0 0 rgba(155,13,6,0))}50%{filter:drop-shadow(0 0 22px rgba(190,25,10,.6))}}
+.hero p{margin-top:-1rem;font-family:var(--serif);font-style:italic;color:var(--cinza);font-size:1.2rem}
+@keyframes surgir{from{opacity:0;filter:blur(14px);transform:scale(.94)}to{opacity:1;filter:none;transform:none}}
+
+section{padding:5rem 0;border-top:1px solid var(--linha)}
+h2{font:400 clamp(2rem,5vw,3.2rem)/1.1 var(--serif);margin-bottom:2rem}
+.sobre .wrap{display:grid;grid-template-columns:1fr 22rem;gap:3rem;align-items:center}
+.sobre p{max-width:38rem;margin-bottom:1rem}
+.sobre img{width:100%;height:auto;display:block;border:1px solid var(--linha)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--linha)}
+
+.lista{list-style:none;padding:0}
+.lista li{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--linha)}
+.lista .t{font:1.35rem var(--serif)}
+.lista small{color:var(--cinza);display:block;font-size:.9rem}
+.lista .d{color:var(--brasa);font-weight:600}
+.btn,button{font:600 1rem var(--sans);background:var(--sangue);color:#fff;border:0;padding:.65rem 1.3rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,button:hover{background:var(--brasa)}
+.vazio{color:var(--cinza);font-style:italic}
+
+form{display:grid;gap:1rem;max-width:34rem}
+label{display:grid;gap:.3rem;color:var(--cinza);font-size:.95rem}
+input,textarea{font:inherit;color:var(--osso);background:var(--painel);border:1px solid var(--linha);padding:.7rem}
+textarea{min-height:8rem;resize:vertical}
+#status{min-height:1.5rem}
+footer{padding:3rem 0;border-top:1px solid var(--linha);color:var(--cinza);text-align:center;font-size:.9rem}
+
+
+@media(max-width:640px){
+  .sobre .wrap{grid-template-columns:1fr}.sobre img{max-width:22rem}
+  .lista li{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.logo,.cam,.cam .pulso{animation:none}.cam .pulso{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#sobre">Sobre</a><a href="#musicas">Músicas</a><a href="#shows">Shows</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+</div></nav>
+
+<header class="hero">
+  <div>
+    <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"></span></div></div>
+    <p>O ciclo não termina. Só muda de forma.</p>
+  </div>
+</header>
+
+<section id="sobre" class="sobre"><div class="wrap">
+  <div>
+    <h2>Sobre a banda</h2>
+    <p>Antes de ser banda, Samsara é um rito. A roda gira desde sempre: nascer, morrer, voltar. Os antigos gravaram esse segredo em pedra, em manuscritos, na pele das serpentes. Nós o gravamos em riffs.</p>
+    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo. Para os alquimistas, era o círculo da grande obra: o que se dissolve renasce transformado. É nesse caldeirão que fundimos hard rock, heavy clássico e sombras alternativas.</p>
+    <p>Cada show é uma invocação: luz baixa, som pesado e uma roda que não para de girar. Quem entra no ritual sai diferente, e volta para o próximo.</p>
+  </div>
+  <img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo, em preto e branco">
+</div></section>
+
+<section id="musicas"><div class="wrap">
+  <h2>Músicas</h2>
+  <ul class="lista" id="lista-musicas"><li class="vazio">Carregando…</li></ul>
+</div></section>
+
+<section id="shows"><div class="wrap">
+  <h2>Shows</h2>
+  <ul class="lista" id="lista-shows"><li class="vazio">Carregando…</li></ul>
+</div></section>
+
+<section id="galeria"><div class="wrap">
+  <h2>Galeria</h2>
+  <div class="galeria">
+    <img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy">
+    <img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados, em preto e branco" loading="lazy">
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <h2>Contato</h2>
+  <form id="form">
+    <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+    <label>Mensagem <textarea name="message" required maxlength="2000"></textarea></label>
+    <div><button type="submit">Enviar mensagem</button></div>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+
+<footer>© <span id="ano"></span> Samsara. Todos os direitos reservados.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// 1) Cole aqui a URL e a chave "anon public" (Supabase > Project Settings > API).
+//    A chave anon é feita para ficar no navegador; quem protege os dados é o RLS do schema.sql.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+
+const db = SUPABASE_URL && SUPABASE_ANON_KEY ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+// Conteúdo de exemplo, usado enquanto o Supabase não estiver configurado
+const DEMO = {
+  tracks: [
+    {title:"Primeira faixa", album:"Ouroboros", year:2026, url:"#"},
+    {title:"Segunda faixa", album:"Ouroboros", year:2026, url:"#"}
+  ],
+  shows: [{date:"2026-12-12", venue:"Nome da casa", city:"Brasília, DF", ticket_url:"#"}]
+};
+
+const $ = id => document.getElementById(id);
+$("ano").textContent = new Date().getFullYear();
+
+function el(tag, text, cls){ const e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
+function preencher(ul, itens, vazio, montar){
+  ul.replaceChildren();
+  if(!itens.length){ ul.append(el("li", vazio, "vazio")); return; }
+  itens.forEach(i => ul.append(montar(i)));
+}
+function linkBtn(texto, href){ const a=el("a",texto,"btn"); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+
+async function carregar(tabela, ordem){
+  if(!db) return DEMO[tabela];
+  const {data, error} = await db.from(tabela).select("*").order(ordem);
+  if(error){ console.error(error); return []; }
+  return data;
+}
+
+(async () => {
+  const musicas = await carregar("tracks","position");
+  preencher($("lista-musicas"), musicas, "Músicas em breve.", m => {
+    const li = el("li"); 
+    li.append(el("span", m.year||"", "d"));
+    const b = el("div"); b.append(el("span", m.title, "t"), el("small", m.album||""));
+    li.append(b);
+    if(m.url) li.append(linkBtn("Ouvir", m.url));
+    return li;
+  });
+
+  const shows = await carregar("shows","date");
+  const hoje = new Date().toISOString().slice(0,10);
+  preencher($("lista-shows"), shows.filter(s => s.date >= hoje), "Nenhum show marcado por enquanto.", s => {
+    const li = el("li");
+    li.append(el("span", new Date(s.date+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}), "d"));
+    const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city));
+    li.append(b);
+    if(s.sold_out) li.append(el("span","Esgotado","vazio"));
+    else if(s.ticket_url) li.append(linkBtn("Ingressos", s.ticket_url));
+    return li;
+  });
+})();
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("status"), f = e.target;
+  if(!db){ st.textContent = "Configure o Supabase no index.html para receber mensagens."; return; }
+  const {error} = await db.from("messages").insert({
+    name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim()
+  });
+  if(error){ st.textContent = "Não foi possível enviar. Tente de novo em instantes."; return; }
+  f.reset(); st.textContent = "Mensagem enviada. Obrigado!";
+});
+</script>
+</body>
+</html>
