@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samsara</title>
-<meta name="description" content="Samsara: rock pesado, ouroboros e o ciclo eterno. Músicas, shows e contato.">
+<title>Samsara | Banda cover de rock</title>
+<meta name="description" content="Samsara: banda cover de rock. Repertório, agenda de shows e contratação.">
+<meta name="theme-color" content="#0d0404">
+<!-- Pré-visualização ao colar o link no WhatsApp, Instagram, etc. (se o endereço do site mudar, atualize og:image) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samsara | Banda cover de rock">
+<meta property="og:description" content="Repertório, agenda de shows e contratação.">
+<meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-vermelha.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +23,23 @@
   --serif:"IM Fell DW Pica",Georgia,serif; --sans:"Karla",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:3.6rem}
 body{background:var(--fundo);color:var(--osso);font:1.05rem/1.65 var(--sans)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-nav{position:sticky;top:0;z-index:5;background:rgba(13,4,4,.92);border-bottom:1px solid var(--linha)}
-nav .wrap{display:flex;gap:1.75rem;justify-content:flex-end;padding-block:.9rem;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--cinza)}
-nav a:hover{color:var(--osso)}
+.wrap.larga{max-width:80rem}
+
+/* menu: lista no computador, painel recolhível no celular */
+nav{position:sticky;top:0;z-index:5;background:rgba(13,4,4,.94);border-bottom:1px solid var(--linha)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:.8rem;position:relative}
+.marca{font:1.25rem var(--serif);letter-spacing:.08em;text-decoration:none}
+.links{display:flex;gap:1.75rem}
+.links a{text-decoration:none;color:var(--cinza)}
+.links a:hover{color:var(--osso)}
+.menu{display:none;background:none;border:1px solid var(--linha);color:var(--osso);padding:.4rem .9rem;font:600 .95rem var(--sans);cursor:pointer}
+.menu:hover{background:none;border-color:var(--sangue)}
 
 /* hero: o ouroboros é o centro da página */
 .hero{min-height:92vh;display:grid;place-items:center;padding:2rem 1rem;text-align:center}
@@ -45,112 +60,221 @@ nav a:hover{color:var(--osso)}
 .hero p{margin-top:-1rem;font-family:var(--serif);font-style:italic;color:var(--cinza);font-size:1.2rem}
 @keyframes surgir{from{opacity:0;filter:blur(14px);transform:scale(.94)}to{opacity:1;filter:none;transform:none}}
 
-section{padding:5rem 0;border-top:1px solid var(--linha)}
+
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+.btn,button.btn{font:600 1rem var(--sans);background:var(--sangue);color:#fff;border:1px solid var(--sangue);padding:.7rem 1.5rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--brasa);border-color:var(--brasa)}
+.btn.vazado{background:none;color:var(--osso);border-color:var(--cinza)}
+.btn.vazado:hover{background:none;border-color:var(--osso)}
+
+/* divisores com os símbolos da banda */
+.divisor{display:flex;align-items:center;gap:1.5rem;max-width:62rem;margin:0 auto;padding:0 1.5rem}
+.divisor::before,.divisor::after{content:"";flex:1;height:1px;background:var(--linha)}
+.divisor img{width:3.6rem;height:auto;opacity:.5}
+
+section{padding:4.5rem 0}
 h2{font:400 clamp(2rem,5vw,3.2rem)/1.1 var(--serif);margin-bottom:2rem}
+.sub{color:var(--cinza);margin:-1rem 0 2rem;max-width:40rem}
+
+/* Sobre: escamas de serpente bem escuras ao fundo */
+.sobre{background:
+  linear-gradient(var(--fundo),rgba(13,4,4,.55) 30%,rgba(13,4,4,.55) 70%,var(--fundo)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%239b0d06' stroke-opacity='.2'%3E%3Ccircle cx='0' cy='0' r='24'/%3E%3Ccircle cx='48' cy='0' r='24'/%3E%3Ccircle cx='24' cy='24' r='24'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3C/g%3E%3C/svg%3E")}
 .sobre .wrap{display:grid;grid-template-columns:1fr 22rem;gap:3rem;align-items:center}
 .sobre p{max-width:38rem;margin-bottom:1rem}
-.sobre img{width:100%;height:auto;display:block;border:1px solid var(--linha)}
-.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
-.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--linha)}
 
-.lista{list-style:none;padding:0}
-.lista li{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--linha)}
-.lista .t{font:1.35rem var(--serif)}
-.lista small{color:var(--cinza);display:block;font-size:.9rem}
-.lista .d{color:var(--brasa);font-weight:600}
-.btn,button{font:600 1rem var(--sans);background:var(--sangue);color:#fff;border:0;padding:.65rem 1.3rem;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover,button:hover{background:var(--brasa)}
+/* fotos: tom vermelho + grão + zoom ao clicar */
+.foto{position:relative;display:block;width:100%;padding:0;border:1px solid var(--linha);background:none;overflow:hidden;cursor:zoom-in;line-height:0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;filter:grayscale(1) contrast(1.08);transition:transform .6s ease}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(155,13,6,.38),rgba(50,3,2,.55));mix-blend-mode:multiply;transition:opacity .4s}
+.foto::before{content:"";position:absolute;inset:0;z-index:1;opacity:.22;mix-blend-mode:overlay;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.foto:hover img{transform:scale(1.03)}
+.foto:hover::after{opacity:.55}
+.sobre .foto{aspect-ratio:3/4}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.galeria .foto{aspect-ratio:4/5}
+
+/* repertório em duas colunas */
+.repertorio{list-style:none;padding:0;columns:2 18rem;column-gap:3rem}
+.repertorio li{break-inside:avoid;padding:.7rem 0;border-bottom:1px solid var(--linha)}
+.repertorio .t{font:1.3rem var(--serif);display:block}
+.repertorio small{color:var(--cinza);font-size:.92rem}
+
+/* shows em formato de ingresso */
+.shows{list-style:none;padding:0}
+.shows li{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--linha)}
+.data{text-align:center;border:1px solid var(--sangue);padding:.55rem 0;line-height:1}
+.data b{display:block;font:400 2.2rem var(--serif);color:var(--brasa);margin-bottom:.25rem}
+.data small{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--cinza)}
+.shows .t{font:1.45rem var(--serif);display:block}
+.shows small.local{color:var(--cinza);font-size:.95rem}
+
+/* ensaios em cartões */
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.cards li{border:1px solid var(--linha);background:var(--painel);padding:1.25rem}
+.cards .d{color:var(--brasa);font-weight:600;font-size:.95rem}
+.cards .t{font:1.35rem var(--serif);display:block;margin:.3rem 0}
+.cards small{color:var(--cinza)}
+
 .vazio{color:var(--cinza);font-style:italic}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.25rem}
+.videos iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--linha);display:block;background:#000}
 
+.contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contato .canais{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.25rem}
 form{display:grid;gap:1rem;max-width:34rem}
 label{display:grid;gap:.3rem;color:var(--cinza);font-size:.95rem}
 input,textarea{font:inherit;color:var(--osso);background:var(--painel);border:1px solid var(--linha);padding:.7rem}
 textarea{min-height:8rem;resize:vertical}
 #status{min-height:1.5rem}
+
 footer{padding:3rem 0;border-top:1px solid var(--linha);color:var(--cinza);text-align:center;font-size:.9rem}
+.social{display:flex;gap:.8rem;justify-content:center;margin-bottom:1.25rem}
+.social a{display:inline-flex;width:2.6rem;height:2.6rem;border:1px solid var(--linha);border-radius:50%;align-items:center;justify-content:center;color:var(--osso)}
+.social a:hover{border-color:var(--brasa);color:var(--brasa)}
+.social svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+dialog{border:0;background:transparent;max-width:94vw;max-height:94vh;padding:0;overflow:visible}
+dialog::backdrop{background:rgba(5,1,1,.92)}
+dialog img{display:block;max-width:94vw;max-height:88vh;object-fit:contain;filter:grayscale(1) contrast(1.05)}
+dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px solid var(--cinza);color:var(--osso);width:2.2rem;height:2.2rem;padding:0;font-size:1.3rem;line-height:1}
 
-@media(max-width:640px){
-  .sobre .wrap{grid-template-columns:1fr}.sobre img{max-width:22rem}
-  .lista li{grid-template-columns:1fr}
+@media(max-width:720px){
+  .menu{display:inline-block}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--fundo);border-bottom:1px solid var(--linha);padding:.5rem 1.5rem 1rem}
+  .links a{padding:.7rem 0;border-bottom:1px solid var(--linha)}
+  nav.aberto .links{display:flex}
+  .sobre .wrap,.contato .wrap{grid-template-columns:1fr}
+  .sobre .foto{max-width:22rem}
+  .galeria{grid-template-columns:1fr}
+  .shows li{grid-template-columns:4.5rem 1fr}
+  .shows li>:last-child{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){.logo,.cam,.cam .pulso{animation:none}.cam .pulso{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  .logo,.cam,.cam .pulso{animation:none}.cam .pulso{display:none}
+  html{scroll-behavior:auto}.foto img{transition:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a href="#sobre">Sobre</a><a href="#musicas">Músicas</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+<nav id="nav"><div class="wrap">
+  <a class="marca" href="#topo">Samsara</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a href="#sobre">Sobre</a><a href="#repertorio">Repertório</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#ao-vivo" id="nav-vivo" hidden>Ao vivo</a><a href="#galeria">Galeria</a><a href="#contato">Contratar</a>
+  </div>
 </div></nav>
 
-<header class="hero">
+<header class="hero" id="topo">
   <div>
     <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"></span></div></div>
     <p>O ciclo não termina. Só muda de forma.</p>
+    <div class="cta">
+      <a class="btn" href="#contato">Contratar a banda</a>
+      <a class="btn vazado" href="#ao-vivo" id="cta-vivo" hidden>Ver ao vivo</a>
+      <a class="btn vazado" href="#shows">Próximos shows</a>
+    </div>
   </div>
 </header>
+
+<div class="divisor"><img src="assets/roda.png" alt=""></div>
 
 <section id="sobre" class="sobre"><div class="wrap">
   <div>
     <h2>Sobre a banda</h2>
-    <p>Antes de ser banda, Samsara é um rito. A roda gira desde sempre: nascer, morrer, voltar. Os antigos gravaram esse segredo em pedra, em manuscritos, na pele das serpentes. Nós o gravamos em riffs.</p>
-    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo. Para os alquimistas, era o círculo da grande obra: o que se dissolve renasce transformado. É nesse caldeirão que fundimos hard rock, heavy clássico e sombras alternativas.</p>
-    <p>Cada show é uma invocação: luz baixa, som pesado e uma roda que não para de girar. Quem entra no ritual sai diferente, e volta para o próximo.</p>
+    <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
+    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
   </div>
-  <img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo, em preto e branco">
+  <button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo"></button>
 </div></section>
 
-<section id="musicas"><div class="wrap">
-  <h2>Músicas</h2>
-  <ul class="lista" id="lista-musicas"><li class="vazio">Carregando…</li></ul>
+<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+
+<section id="repertorio"><div class="wrap">
+  <h2>Repertório</h2>
+  <ul class="repertorio" id="lista-repertorio"><li class="vazio">Carregando&hellip;</li></ul>
 </div></section>
+
+<div class="divisor"><img src="assets/roda.png" alt=""></div>
 
 <section id="shows"><div class="wrap">
   <h2>Shows</h2>
-  <ul class="lista" id="lista-shows"><li class="vazio">Carregando…</li></ul>
+  <ul class="shows" id="lista-shows"><li class="vazio">Carregando&hellip;</li></ul>
 </div></section>
+
+<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
 
 <section id="ensaios"><div class="wrap">
   <h2>Ensaios</h2>
-  <ul class="lista" id="lista-ensaios"><li class="vazio">Carregando&hellip;</li></ul>
+  <ul class="cards" id="lista-ensaios"><li class="vazio">Carregando&hellip;</li></ul>
 </div></section>
 
-<section id="galeria"><div class="wrap">
+<div id="bloco-vivo" hidden>
+  <div class="divisor"><img src="assets/roda.png" alt=""></div>
+  <section id="ao-vivo"><div class="wrap">
+    <h2>Ao vivo</h2>
+    <div class="videos" id="videos"></div>
+  </div></section>
+</div>
+
+<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+
+<section id="galeria"><div class="wrap larga">
   <h2>Galeria</h2>
   <div class="galeria">
-    <img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy">
-    <img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados, em preto e branco" loading="lazy">
+    <button class="foto" type="button" data-zoom><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy"></button>
+    <button class="foto" type="button" data-zoom><img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados" loading="lazy"></button>
   </div>
 </div></section>
 
-<section id="contato"><div class="wrap">
-  <h2>Contato</h2>
+<div class="divisor"><img src="assets/roda.png" alt=""></div>
+
+<section id="contato" class="contato"><div class="wrap">
+  <div>
+    <h2>Contrate a banda</h2>
+    <p class="sub">Bares, festas, festivais e eventos privados. Conte a data, o local e o tipo de evento, que respondemos com a proposta.</p>
+    <div class="canais" id="canais"></div>
+  </div>
   <form id="form">
     <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
     <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
-    <label>Mensagem <textarea name="message" required maxlength="2000"></textarea></label>
-    <div><button type="submit">Enviar mensagem</button></div>
+    <label>Mensagem <textarea name="message" required maxlength="2000" placeholder="Data, local e tipo de evento"></textarea></label>
+    <div><button class="btn" type="submit">Enviar mensagem</button></div>
     <p id="status" role="status"></p>
   </form>
 </div></section>
 
-<footer>© <span id="ano"></span> Samsara. Todos os direitos reservados.</footer>
+<footer>
+  <div class="social" id="social"></div>
+  © <span id="ano"></span> Samsara. Todos os direitos reservados.
+</footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><img id="lb-img" alt=""></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// 1) Cole aqui a URL e a chave "anon public" (Supabase > Project Settings > API).
-//    A chave anon é feita para ficar no navegador; quem protege os dados é o RLS do schema.sql.
+// Supabase: a chave "publishable" pode ficar no navegador (o acesso é limitado pelo RLS do schema.sql).
 const SUPABASE_URL = "https://zdnnumafuttcoplolmrh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_dy0RUG3xRhsxZ3DyZAI1NA_iKt4uw74";
 
+// Preencha o que a banda quiser divulgar. O que ficar vazio não aparece no site.
+const CONTATO = {
+  whatsapp: "",   // só números, com país e DDD. Ex.: "5561999999999"
+  email: "",      // Ex.: "contato@email.com"
+  instagram: "",  // Ex.: "https://instagram.com/samsara"
+  youtube: "",    // link do canal
+  spotify: ""     // link do perfil (se houver)
+};
+const VIDEOS = []; // IDs de vídeos do YouTube de shows ao vivo. Ex.: ["dQw4w9WgXcQ"]
+
 const db = SUPABASE_URL && SUPABASE_ANON_KEY ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-// Conteúdo de exemplo, usado enquanto o Supabase não estiver configurado
+// Conteúdo de exemplo, usado só quando o Supabase não está configurado
 const DEMO = {
-  tracks: [
-    {title:"Primeira faixa", album:"Ouroboros", year:2026, url:"#"},
-    {title:"Segunda faixa", album:"Ouroboros", year:2026, url:"#"}
-  ],
-  shows: [{date:"2026-12-12", venue:"Nome da casa", city:"Brasília, DF", ticket_url:"#"}]
+  tracks: [{title:"Nome da música", artist:"Artista original"}, {title:"Outra música", artist:"Outro artista"}],
+  shows: [{date:"2026-12-12", venue:"Nome da casa", city:"Brasília, DF", ticket_url:""}],
+  rehearsals: [{date:"2026-12-10", place:"Estúdio da banda", notes:"Ensaio aberto, 19h"}]
 };
 
 const $ = id => document.getElementById(id);
@@ -162,7 +286,8 @@ function preencher(ul, itens, vazio, montar){
   if(!itens.length){ ul.append(el("li", vazio, "vazio")); return; }
   itens.forEach(i => ul.append(montar(i)));
 }
-function linkBtn(texto, href){ const a=el("a",texto,"btn"); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+function botao(texto, href, cls){ const a=el("a",texto,"btn"+(cls?" "+cls:"")); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+function dataBR(iso, opc){ return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR", opc); }
 
 async function carregar(tabela, ordem){
   if(!db) return DEMO[tabela];
@@ -172,39 +297,85 @@ async function carregar(tabela, ordem){
 }
 
 (async () => {
-  const musicas = await carregar("tracks","position");
-  preencher($("lista-musicas"), musicas, "Músicas em breve.", m => {
-    const li = el("li"); 
-    li.append(el("span", m.year||"", "d"));
-    const b = el("div"); b.append(el("span", m.title, "t"), el("small", m.album||""));
-    li.append(b);
-    if(m.url) li.append(linkBtn("Ouvir", m.url));
+  // Repertório (cover): música + artista original, em ordem alfabética por artista
+  const faixas = (await carregar("tracks","position")).slice();
+  const art = f => f.artist || f.album || "";
+  faixas.sort((a,b) => art(a).localeCompare(art(b),"pt-BR") || (a.title||"").localeCompare(b.title||"","pt-BR"));
+  preencher($("lista-repertorio"), faixas, "Repertório em breve.", f => {
+    const li = el("li"); li.append(el("span", f.title, "t")); if(art(f)) li.append(el("small", art(f))); return li;
+  });
+
+  const hoje = new Date().toISOString().slice(0,10);
+  const shows = await carregar("shows","date");
+  preencher($("lista-shows"), shows.filter(s => s.date >= hoje), "Nenhum show marcado por enquanto.", s => {
+    const li = el("li"), d = el("div",null,"data");
+    d.append(el("b", dataBR(s.date,{day:"2-digit"})), el("small", dataBR(s.date,{month:"short"}).replace(".","")));
+    const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city, "local"));
+    li.append(d, b);
+    if(s.sold_out) li.append(el("span","Esgotado","vazio"));
+    else if(s.ticket_url) li.append(botao("Ingressos", s.ticket_url));
+    else li.append(el("span"));
     return li;
   });
 
-  const shows = await carregar("shows","date");
-  const hoje = new Date().toISOString().slice(0,10);
-  preencher($("lista-shows"), shows.filter(s => s.date >= hoje), "Nenhum show marcado por enquanto.", s => {
-    const li = el("li");
-    li.append(el("span", new Date(s.date+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}), "d"));
-    const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city));
-    li.append(b);
-    if(s.sold_out) li.append(el("span","Esgotado","vazio"));
-    else if(s.ticket_url) li.append(linkBtn("Ingressos", s.ticket_url));
-    return li;
-  });
-})();
-(async () => {
-  const ensaios = (await carregar("rehearsals","date")) || [];
-  const hoje = new Date().toISOString().slice(0,10);
+  const ensaios = await carregar("rehearsals","date");
   preencher($("lista-ensaios"), ensaios.filter(e => e.date >= hoje), "Nenhum ensaio marcado por enquanto.", e => {
     const li = el("li");
-    li.append(el("span", new Date(e.date+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}), "d"));
-    const b = el("div"); b.append(el("span", e.place, "t"), el("small", e.notes||""));
-    li.append(b);
+    li.append(el("span", dataBR(e.date,{day:"2-digit",month:"short",year:"numeric"}), "d"), el("span", e.place, "t"));
+    if(e.notes) li.append(el("small", e.notes));
     return li;
   });
 })();
+
+// Vídeos ao vivo (a seção só aparece se houver vídeos)
+if(VIDEOS.length){
+  $("bloco-vivo").hidden = false; $("nav-vivo").hidden = false; $("cta-vivo").hidden = false;
+  VIDEOS.forEach(id => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+    f.title = "Vídeo ao vivo da Samsara"; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; encrypted-media; picture-in-picture";
+    $("videos").append(f);
+  });
+}
+
+// Canais de contratação e redes sociais (só os preenchidos)
+const ICONES = {
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
+  youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/>',
+  spotify:'<circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7-.8 10 .8M7.5 12.5c3-.8 6-.6 8.5.8M8 15.3c2.5-.6 5-.4 7 .6"/>',
+  whatsapp:'<path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.2c.5 2 2.4 3.9 4.8 4.8l1.1-1.1-1.7-.9-.8.7c-.8-.4-1.4-1-1.8-1.8l.7-.8-.9-1.7z" fill="currentColor" stroke="none"/>',
+  email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+};
+const links = {
+  whatsapp: CONTATO.whatsapp && "https://wa.me/" + CONTATO.whatsapp.replace(/\D/g,""),
+  email: CONTATO.email && "mailto:" + CONTATO.email,
+  instagram: CONTATO.instagram, youtube: CONTATO.youtube, spotify: CONTATO.spotify
+};
+const rotulo = {whatsapp:"WhatsApp", email:"E-mail", instagram:"Instagram", youtube:"YouTube", spotify:"Spotify"};
+if(links.whatsapp) $("canais").append(botao("Chamar no WhatsApp", links.whatsapp));
+if(links.email) $("canais").append(botao("Enviar e-mail", links.email, "vazado"));
+for(const k of ["instagram","youtube","spotify","whatsapp","email"]){
+  if(!links[k]) continue;
+  const a = document.createElement("a"); a.href = links[k]; a.setAttribute("aria-label", rotulo[k]);
+  if(k!=="email") { a.target="_blank"; a.rel="noopener"; }
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES[k] + '</svg>';
+  $("social").append(a);
+}
+
+// Menu do celular
+const nav = $("nav"), menu = $("menu");
+menu.addEventListener("click", () => { const a = nav.classList.toggle("aberto"); menu.setAttribute("aria-expanded", a); });
+$("links").addEventListener("click", e => { if(e.target.tagName==="A"){ nav.classList.remove("aberto"); menu.setAttribute("aria-expanded","false"); } });
+
+// Zoom das fotos (Esc fecha; setas trocam de foto)
+const lb = $("lb"), fotos = [...document.querySelectorAll("[data-zoom]")];
+let atual = 0;
+function mostrar(i){ atual = (i + fotos.length) % fotos.length; const im = fotos[atual].querySelector("img"); $("lb-img").src = im.src; $("lb-img").alt = im.alt; }
+fotos.forEach((f,i) => f.addEventListener("click", () => { mostrar(i); lb.showModal(); }));
+$("lb-fechar").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if(e.key==="ArrowRight") mostrar(atual+1); if(e.key==="ArrowLeft") mostrar(atual-1); });
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();

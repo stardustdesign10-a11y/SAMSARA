@@ -4,6 +4,7 @@ create table if not exists tracks (
   id bigint generated always as identity primary key,
   title text not null,
   album text,
+  artist text,            -- artista original (banda cover)
   year int,
   url text,               -- link do Spotify / YouTube / Bandcamp
   position int default 0
@@ -39,8 +40,17 @@ create policy "envio publico messages" on messages for insert
   with check (char_length(message) between 1 and 2000);
 
 -- exemplos
-insert into tracks (title, album, year, url, position) values
-  ('Primeira faixa', 'Ouroboros', 2026, 'https://open.spotify.com/', 1),
-  ('Segunda faixa',  'Ouroboros', 2026, 'https://open.spotify.com/', 2);
+insert into tracks (title, artist, position) values
+  ('Nome da música', 'Artista original', 1),
+  ('Outra música', 'Outro artista', 2);
 insert into shows (date, venue, city, ticket_url) values
   ('2026-12-12', 'Nome da casa', 'Brasília, DF', 'https://exemplo.com/ingressos');
+
+create table if not exists rehearsals (
+  id bigint generated always as identity primary key,
+  date date not null,
+  place text not null,
+  notes text
+);
+alter table rehearsals enable row level security;
+create policy "leitura publica rehearsals" on rehearsals for select using (true);
