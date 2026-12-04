@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsara Band | Press kit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0d0404;--painel:#170707;--linha:#3a1210;--sangue:#9b0d06;--brasa:#d3392b;--osso:#d8d0c4;--cinza:#8d8179;--serif:"IM Fell DW Pica",Georgia,serif;--sans:"Karla",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fundo);color:var(--osso);font:1.05rem/1.65 var(--sans)}
+a{color:var(--brasa)}
+.pag{max-width:46rem;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+header{text-align:center;padding-bottom:2rem;border-bottom:1px solid var(--linha)}
+header img{width:min(60vw,260px);height:auto}
+header p{font:italic 1.2rem var(--serif);color:var(--cinza);margin-top:.5rem}
+h1{font:400 2rem var(--serif);margin:2rem 0 .4rem}
+h2{font:400 1.6rem var(--serif);margin:2.2rem 0 .7rem;color:var(--brasa)}
+p{margin-bottom:.9rem}
+dl{display:grid;grid-template-columns:11rem 1fr;gap:.6rem 1.2rem}
+dt{color:var(--cinza)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
+.fotos a{display:block;text-decoration:none;font-size:.95rem}
+.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--linha);filter:grayscale(1);margin-bottom:.4rem}
+.acoes{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{font:600 1rem var(--sans);background:var(--sangue);color:#fff;border:0;padding:.7rem 1.5rem;cursor:pointer;text-decoration:none}
+.btn.vazado{background:none;border:1px solid var(--cinza);color:var(--osso)}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.8rem}}
+@media print{
+  body{background:#fff;color:#000}header img{filter:invert(1) hue-rotate(180deg)}
+  h2{color:#7a0a04}dt,header p{color:#444}.acoes{display:none}.fotos img{filter:grayscale(1)}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main class="pag">
+  <header>
+    <img src="assets/logo-vermelha.png" alt="Samsara">
+    <p>Banda cover de rock</p>
+  </header>
+
+  <h1>Press kit</h1>
+  <p>Informações para contratantes, casas de show, produtores e imprensa.</p>
+
+  <h2>Quem somos</h2>
+  <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
+  <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+
+  <h2>Informações do show</h2>
+  <!-- Edite os valores abaixo com os dados reais da banda -->
+  <dl>
+    <dt>Formação</dt><dd>A definir</dd>
+    <dt>Duração do show</dt><dd>A definir</dd>
+    <dt>Estilo do repertório</dt><dd>Rock clássico e heavy (veja o <a href="index.html#repertorio">repertório completo</a>)</dd>
+    <dt>Estrutura de som</dt><dd>A definir (o que a banda leva e o que precisa do local)</dd>
+    <dt>Espaço de palco</dt><dd>A definir</dd>
+    <dt>Região de atuação</dt><dd>A definir</dd>
+  </dl>
+
+  <h2>Fotos</h2>
+  <div class="fotos">
+    <a href="assets/banda-sobre.jpg" download><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco">Baixar foto 1</a>
+    <a href="assets/banda-palco.jpg" download><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco com a bateria">Baixar foto 2</a>
+    <a href="assets/banda-grupo.jpg" download><img src="assets/banda-grupo.jpg" alt="A banda Samsara com convidados">Baixar foto 3</a>
+  </div>
+  <p style="margin-top:.8rem;color:var(--cinza);font-size:.95rem">Versões para web. Para fotos em alta resolução, peça pelo contato abaixo.</p>
+
+  <h2>Contato</h2>
+  <p>Use o <a href="index.html#contato">formulário do site</a> para pedir proposta. Informe a data, o local e o tipo de evento.</p>
+
+  <div class="acoes">
+    <button class="btn" type="button" onclick="window.print()">Salvar em PDF</button>
+    <a class="btn vazado" href="index.html">Voltar ao site</a>
+  </div>
+</main>
+</body>
+</html>

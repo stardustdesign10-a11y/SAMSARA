@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samsara.walysonandradeeee.workers.dev/sitemap.xml
