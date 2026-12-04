@@ -54,3 +54,22 @@ create table if not exists rehearsals (
 );
 alter table rehearsals enable row level security;
 create policy "leitura publica rehearsals" on rehearsals for select using (true);
+
+-- pedidos de música do público e lista de avisos (só enviar)
+create table if not exists song_requests (
+  id bigint generated always as identity primary key,
+  song text not null check (char_length(song) between 1 and 120),
+  artist text check (artist is null or char_length(artist) <= 120),
+  name text check (name is null or char_length(name) <= 80),
+  created_at timestamptz default now()
+);
+alter table song_requests enable row level security;
+create policy "envio publico pedidos" on song_requests for insert with check (true);
+
+create table if not exists subscribers (
+  id bigint generated always as identity primary key,
+  contact text not null check (char_length(contact) between 5 and 150),
+  created_at timestamptz default now()
+);
+alter table subscribers enable row level security;
+create policy "envio publico avisos" on subscribers for insert with check (true);

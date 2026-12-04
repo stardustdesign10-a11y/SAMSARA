@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samsara | Classic & Alt Rock</title>
+<title>Samsara Band</title>
 <meta name="description" content="Samsara: banda cover de rock. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0d0404">
 <!-- Pré-visualização ao colar o link no WhatsApp, Instagram, etc. (se o endereço do site mudar, atualize og:image) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Samsara | Banda cover de rock">
+<meta property="og:title" content="Samsara Band">
 <meta property="og:description" content="Repertório, agenda de shows e contratação.">
 <meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo-vermelha.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Samsara","genre":"Rock","description":"Banda cover de rock. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","image":"https://samsara.walysonandradeeee.workers.dev/assets/og.jpg"}</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -35,7 +37,7 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:rgba(13,4,4,.94);border-bottom:1px solid var(--linha)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:.8rem;position:relative}
 .marca{font:1.25rem var(--serif);letter-spacing:.08em;text-decoration:none}
-.links{display:flex;gap:1.75rem}
+.links{display:flex;gap:1.4rem}
 .links a{text-decoration:none;color:var(--cinza)}
 .links a:hover{color:var(--osso)}
 .menu{display:none;background:none;border:1px solid var(--linha);color:var(--osso);padding:.4rem .9rem;font:600 .95rem var(--sans);cursor:pointer}
@@ -48,13 +50,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-
 .cam{position:absolute;inset:0}.cam img{width:100%;height:100%;display:block}
 /* só o anel gira; o nome fica parado */
 .anel{transform-origin:51.8% 50.3%;animation:rodar 36s linear 2.4s infinite}
-@keyframes rodar{to{transform:rotate(360deg)}}
+@keyframes rodar{to{transform:rotate(-360deg)}}
 /* sangue correndo pelo ouroboros: um feixe de luz gira por cima da logo, recortado no formato dela */
 .anel .pulso{-webkit-mask:url(assets/logo-anel.png) center/100% 100% no-repeat;mask:url(assets/logo-anel.png) center/100% 100% no-repeat}
 .texto .pulso{-webkit-mask:url(assets/logo-texto.png) center/100% 100% no-repeat;mask:url(assets/logo-texto.png) center/100% 100% no-repeat}
 .cam .pulso{position:absolute;inset:0;pointer-events:none;
   background:conic-gradient(from var(--a),transparent 0 72%,rgba(255,70,40,.15) 80%,#ff6a45 99%,transparent 100%);
-  animation:girar 6s linear 2.4s infinite;opacity:0}
+  animation:girar 6s linear 2.4s infinite reverse;opacity:0}
 @keyframes girar{0%{opacity:1}to{--a:360deg;opacity:1}}
 @keyframes respirar{0%,100%{filter:drop-shadow(0 0 0 rgba(155,13,6,0))}50%{filter:drop-shadow(0 0 22px rgba(190,25,10,.6))}}
 .hero p{margin-top:-1rem;font-family:var(--serif);font-style:italic;color:var(--cinza);font-size:1.2rem}
@@ -140,7 +142,46 @@ dialog::backdrop{background:rgba(5,1,1,.92)}
 dialog img{display:block;max-width:94vw;max-height:88vh;object-fit:contain;filter:grayscale(1) contrast(1.05)}
 dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px solid var(--cinza);color:var(--osso);width:2.2rem;height:2.2rem;padding:0;font-size:1.3rem;line-height:1}
 
+
+/* integrantes e "já tocamos em" */
+.equipe{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.25rem}
+.equipe li{text-align:center}
+.equipe .retrato{position:relative;aspect-ratio:3/4;border:1px solid var(--linha);background:var(--painel);overflow:hidden;margin-bottom:.8rem}
+.equipe .retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(1) contrast(1.08)}
+.equipe .retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(155,13,6,.38),rgba(50,3,2,.55));mix-blend-mode:multiply}
+.equipe .retrato span{position:absolute;inset:0;display:grid;place-items:center;font:4rem var(--serif);color:var(--sangue)}
+.equipe b{font:400 1.35rem var(--serif);display:block}
+.equipe small{color:var(--cinza)}
+.locais{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.locais li{border:1px solid var(--linha);padding:.45rem 1rem;font:1.1rem var(--serif)}
+
+/* próximo show, ações, formulários extras, depoimentos e botão do WhatsApp */
+.proximo{margin:2rem auto 0;max-width:34rem;border:1px solid var(--linha);background:rgba(23,7,7,.7);padding:1rem 1.25rem;text-align:center}
+.proximo .q{color:var(--cinza);font-size:.95rem}
+.proximo .q b{color:var(--brasa);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem}
+.proximo .t{font:1.5rem var(--serif);display:block;margin:.2rem 0}
+.acoes-show{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.35rem;font-size:.92rem;justify-content:inherit}
+.proximo .acoes-show{justify-content:center}
+.acoes-show a,.acoes-show button{background:none;border:0;padding:0;font:inherit;color:var(--brasa);cursor:pointer;text-decoration:underline}
+.mini{margin-top:2.5rem;border-top:1px solid var(--linha);padding-top:1.5rem}
+.mini h3{font:400 1.5rem var(--serif);margin-bottom:.3rem}
+.mini form{display:flex;gap:.7rem;flex-wrap:wrap;max-width:none;align-items:end}
+.mini form label{flex:1 1 11rem}
+.mini .aceite{flex:1 1 100%;display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem}
+.mini .aceite input{width:auto;margin-top:.3rem}
+.armadilha{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+select{font:inherit;color:var(--osso);background:var(--painel);border:1px solid var(--linha);padding:.7rem}
+.depoimentos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.depoimentos li{border:1px solid var(--linha);background:var(--painel);padding:1.4rem}
+.depoimentos q{display:block;font:italic 1.25rem/1.4 var(--serif);quotes:"\201C" "\201D"}
+.depoimentos small{display:block;color:var(--cinza);margin-top:.8rem}
+.whats{position:fixed;right:1.1rem;bottom:1.1rem;z-index:6;width:3.6rem;height:3.6rem;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+.whats:hover{background:#1ebe5b}
+.whats svg{width:2rem;height:2rem;fill:#fff}
+.social svg.cheio{fill:currentColor;stroke:none}
 @media(max-width:720px){
+  .linha2{grid-template-columns:1fr}
   .menu{display:inline-block}
   .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--fundo);border-bottom:1px solid var(--linha);padding:.5rem 1.5rem 1rem}
   .links a{padding:.7rem 0;border-bottom:1px solid var(--linha)}
@@ -162,7 +203,7 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
   <a class="marca" href="#topo">Samsara</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#sobre">Sobre</a><a href="#repertorio">Repertório</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#ao-vivo" id="nav-vivo" hidden>Ao vivo</a><a href="#galeria">Galeria</a><a href="#contato">Contratar</a>
+    <a href="#sobre">Sobre</a><a href="#integrantes" id="nav-integrantes" hidden>Integrantes</a><a href="#repertorio">Repertório</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#ao-vivo" id="nav-vivo" hidden>Ao vivo</a><a href="#galeria">Galeria</a><a href="#contato">Contratar</a>
   </div>
 </div></nav>
 
@@ -175,6 +216,7 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
       <a class="btn vazado" href="#ao-vivo" id="cta-vivo" hidden>Ver ao vivo</a>
       <a class="btn vazado" href="#shows">Próximos shows</a>
     </div>
+    <div class="proximo" id="proximo" hidden></div>
   </div>
 </header>
 
@@ -191,9 +233,29 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
 
 <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
 
+<div id="bloco-integrantes" hidden>
+  <section id="integrantes"><div class="wrap">
+    <h2>Integrantes</h2>
+    <ul class="equipe" id="equipe"></ul>
+  </div></section>
+  <div class="divisor"><img src="assets/roda.png" alt=""></div>
+</div>
+
 <section id="repertorio"><div class="wrap">
   <h2>Repertório</h2>
   <ul class="repertorio" id="lista-repertorio"><li class="vazio">Carregando&hellip;</li></ul>
+  <div class="mini">
+    <h3>Peça uma música</h3>
+    <p class="sub" style="margin:0 0 1rem">Não achou a sua no repertório? Sugira para o próximo show.</p>
+    <form id="form-pedido">
+      <label>Música <input name="song" required maxlength="120"></label>
+      <label>Artista <input name="artist" maxlength="120"></label>
+      <label>Seu nome (opcional) <input name="nome" maxlength="80" autocomplete="name"></label>
+      <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Enviar pedido</button>
+      <p id="status-pedido" role="status" style="flex:1 1 100%;min-height:1.4rem"></p>
+    </form>
+  </div>
 </div></section>
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
@@ -201,6 +263,17 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
 <section id="shows"><div class="wrap">
   <h2>Shows</h2>
   <ul class="shows" id="lista-shows"><li class="vazio">Carregando&hellip;</li></ul>
+  <div class="mini">
+    <h3>Receba os próximos shows</h3>
+    <p class="sub" style="margin:0 0 1rem">Deixe seu e-mail ou WhatsApp e avisamos quando houver show novo.</p>
+    <form id="form-avisos">
+      <label>E-mail ou WhatsApp <input name="contato" required minlength="5" maxlength="150"></label>
+      <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Quero receber</button>
+      <label class="aceite"><input type="checkbox" name="aceite" required> Concordo em receber avisos da banda. Usamos o contato só para isso e removemos quando você pedir.</label>
+      <p id="status-avisos" role="status" style="flex:1 1 100%;min-height:1.4rem"></p>
+    </form>
+  </div>
 </div></section>
 
 <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
@@ -215,6 +288,22 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
   <section id="ao-vivo"><div class="wrap">
     <h2>Ao vivo</h2>
     <div class="videos" id="videos"></div>
+  </div></section>
+</div>
+
+<div id="bloco-locais" hidden>
+  <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+  <section id="locais"><div class="wrap">
+    <h2>Já tocamos em</h2>
+    <ul class="locais" id="lista-locais"></ul>
+  </div></section>
+</div>
+
+<div id="bloco-depoimentos" hidden>
+  <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+  <section id="depoimentos"><div class="wrap">
+    <h2>Quem já contratou</h2>
+    <ul class="depoimentos" id="lista-depoimentos"></ul>
   </div></section>
 </div>
 
@@ -235,20 +324,35 @@ dialog .fechar{position:absolute;top:-2.6rem;right:0;background:none;border:1px 
     <h2>Contrate a banda</h2>
     <p class="sub">Bares, festas, festivais e eventos privados. Conte a data, o local e o tipo de evento, que respondemos com a proposta.</p>
     <div class="canais" id="canais"></div>
+    <p class="sub" style="margin:1.25rem 0 0"><a href="presskit.html">Press kit para contratantes</a></p>
   </div>
   <form id="form">
     <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
     <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
-    <label>Mensagem <textarea name="message" required maxlength="2000" placeholder="Data, local e tipo de evento"></textarea></label>
-    <div><button class="btn" type="submit">Enviar mensagem</button></div>
+    <div class="linha2">
+      <label>Data do evento <input name="data" type="date"></label>
+      <label>Cidade <input name="cidade" maxlength="80"></label>
+    </div>
+    <label>Tipo de evento
+      <select name="tipo">
+        <option value="">Selecione</option><option>Bar ou restaurante</option><option>Festa privada</option>
+        <option>Casamento</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option>
+      </select>
+    </label>
+    <label>Mensagem <textarea name="message" maxlength="1200" placeholder="Conte mais sobre o evento (opcional)"></textarea></label>
+    <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="btn" type="submit">Pedir proposta</button></div>
     <p id="status" role="status"></p>
   </form>
 </div></section>
 
 <footer>
   <div class="social" id="social"></div>
+  <p style="margin-bottom:.6rem"><a href="presskit.html">Press kit</a></p>
   © <span id="ano"></span> Samsara. Todos os direitos reservados.
 </footer>
+
+<a class="whats" id="whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><img id="lb-img" alt=""></dialog>
 
@@ -260,13 +364,16 @@ const SUPABASE_ANON_KEY = "sb_publishable_dy0RUG3xRhsxZ3DyZAI1NA_iKt4uw74";
 
 // Preencha o que a banda quiser divulgar. O que ficar vazio não aparece no site.
 const CONTATO = {
-  whatsapp: "",   // só números, com país e DDD. Ex.: "5561999999999"
+  whatsapp: "5561981640962",   // só números, com país e DDD
   email: "",      // Ex.: "contato@email.com"
   instagram: "",  // Ex.: "https://instagram.com/samsara"
   youtube: "",    // link do canal
   spotify: ""     // link do perfil (se houver)
 };
 const VIDEOS = []; // IDs de vídeos do YouTube de shows ao vivo. Ex.: ["dQw4w9WgXcQ"]
+const INTEGRANTES = []; // Ex.: [{nome:"Nome", instrumento:"Guitarra", foto:"assets/integrantes/nome.jpg"}]
+const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
+const LOCAIS = [];      // Casas e eventos onde a banda já tocou. Ex.: ["Nome da casa", "Outro bar"]
 
 const db = SUPABASE_URL && SUPABASE_ANON_KEY ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -289,6 +396,39 @@ function preencher(ul, itens, vazio, montar){
 function botao(texto, href, cls){ const a=el("a",texto,"btn"+(cls?" "+cls:"")); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
 function dataBR(iso, opc){ return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR", opc); }
 
+const mapa = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.venue + ", " + s.city);
+function baixarICS(s){
+  const esc = t => String(t).replace(/([,;])/g,"\\$1").replace(/\n/g," ");
+  const ini = s.date.replace(/-/g,""), fim = new Date(s.date+"T12:00:00"); fim.setDate(fim.getDate()+1);
+  const f = fim.getFullYear() + String(fim.getMonth()+1).padStart(2,"0") + String(fim.getDate()).padStart(2,"0");
+  const txt = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Samsara//Site//PT","BEGIN:VEVENT",
+    "UID:"+ini+"-"+Math.random().toString(36).slice(2)+"@samsara","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),
+    "DTSTART;VALUE=DATE:"+ini,"DTEND;VALUE=DATE:"+f,"SUMMARY:"+esc("Samsara ao vivo - "+s.venue),"LOCATION:"+esc(s.venue+", "+s.city),
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type:"text/calendar"})); a.download = "samsara-show.ics";
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function acoesShow(s){
+  const d = el("div",null,"acoes-show");
+  const m = document.createElement("a"); m.href = mapa(s); m.target = "_blank"; m.rel = "noopener"; m.textContent = "Como chegar";
+  const c = el("button","Salvar na agenda"); c.type = "button"; c.addEventListener("click", () => baixarICS(s));
+  d.append(m, c); return d;
+}
+function mostrarProximo(s){
+  if(!s) return;
+  const hoje0 = new Date(new Date().toDateString() + " 12:00:00");
+  const dias = Math.round((new Date(s.date+"T12:00:00") - hoje0) / 86400000);
+  const quando = dias <= 0 ? "hoje" : dias === 1 ? "amanhã" : "em " + dias + " dias";
+  const box = $("proximo"); box.replaceChildren();
+  const q = el("p",null,"q"); q.append(el("b","Próximo show"), document.createTextNode(" · " + dataBR(s.date,{day:"2-digit",month:"long"}) + " · " + quando));
+  box.append(q, el("span", s.venue + ", " + s.city, "t"), acoesShow(s)); box.hidden = false;
+}
+// evita enviar o mesmo formulário várias vezes seguidas
+function limitar(chave, ms=30000){
+  try{ const ag = Date.now(), u = +localStorage.getItem("lim_"+chave) || 0; if(ag - u < ms) return true; localStorage.setItem("lim_"+chave, ag); }catch(e){}
+  return false;
+}
+
 async function carregar(tabela, ordem){
   if(!db) return DEMO[tabela];
   const {data, error} = await db.from(tabela).select("*").order(ordem);
@@ -307,10 +447,11 @@ async function carregar(tabela, ordem){
 
   const hoje = new Date().toISOString().slice(0,10);
   const shows = await carregar("shows","date");
-  preencher($("lista-shows"), shows.filter(s => s.date >= hoje), "Nenhum show marcado por enquanto.", s => {
+  const futuros = shows.filter(s => s.date >= hoje); mostrarProximo(futuros[0]);
+  preencher($("lista-shows"), futuros, "Nenhum show marcado por enquanto.", s => {
     const li = el("li"), d = el("div",null,"data");
     d.append(el("b", dataBR(s.date,{day:"2-digit"})), el("small", dataBR(s.date,{month:"short"}).replace(".","")));
-    const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city, "local"));
+    const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city, "local"), acoesShow(s));
     li.append(d, b);
     if(s.sold_out) li.append(el("span","Esgotado","vazio"));
     else if(s.ticket_url) li.append(botao("Ingressos", s.ticket_url));
@@ -339,19 +480,37 @@ if(VIDEOS.length){
   });
 }
 
+// Integrantes e locais onde já tocamos (as seções só aparecem se houver dados)
+if(INTEGRANTES.length){
+  $("bloco-integrantes").hidden = false; $("nav-integrantes").hidden = false;
+  INTEGRANTES.forEach(m => {
+    const li = el("li"), r = el("div",null,"retrato");
+    if(m.foto){ const im = document.createElement("img"); im.src = m.foto; im.alt = m.nome; im.loading = "lazy"; r.append(im); }
+    else r.append(el("span",(m.nome||"?").charAt(0)));
+    li.append(r, el("b",m.nome), el("small",m.instrumento||"")); $("equipe").append(li);
+  });
+}
+if(LOCAIS.length){ $("bloco-locais").hidden = false; LOCAIS.forEach(n => $("lista-locais").append(el("li",n))); }
+
+if(DEPOIMENTOS.length){
+  $("bloco-depoimentos").hidden = false;
+  DEPOIMENTOS.forEach(d => { const li = el("li"); li.append(el("q", d.texto), el("small", d.autor||"")); $("lista-depoimentos").append(li); });
+}
+
 // Canais de contratação e redes sociais (só os preenchidos)
 const ICONES = {
   instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
   youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/>',
   spotify:'<circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7-.8 10 .8M7.5 12.5c3-.8 6-.6 8.5.8M8 15.3c2.5-.6 5-.4 7 .6"/>',
-  whatsapp:'<path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.2c.5 2 2.4 3.9 4.8 4.8l1.1-1.1-1.7-.9-.8.7c-.8-.4-1.4-1-1.8-1.8l.7-.8-.9-1.7z" fill="currentColor" stroke="none"/>',
+  whatsapp:'<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>',
   email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
 };
 const links = {
-  whatsapp: CONTATO.whatsapp && "https://wa.me/" + CONTATO.whatsapp.replace(/\D/g,""),
+  whatsapp: CONTATO.whatsapp && "https://wa.me/" + CONTATO.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent("Olá! Vim pelo site da Samsara e gostaria de um orçamento."),
   email: CONTATO.email && "mailto:" + CONTATO.email,
   instagram: CONTATO.instagram, youtube: CONTATO.youtube, spotify: CONTATO.spotify
 };
+if(links.whatsapp){ $("whats").href = links.whatsapp; $("whats").hidden = false; }
 const rotulo = {whatsapp:"WhatsApp", email:"E-mail", instagram:"Instagram", youtube:"YouTube", spotify:"Spotify"};
 if(links.whatsapp) $("canais").append(botao("Chamar no WhatsApp", links.whatsapp));
 if(links.email) $("canais").append(botao("Enviar e-mail", links.email, "vazado"));
@@ -359,7 +518,7 @@ for(const k of ["instagram","youtube","spotify","whatsapp","email"]){
   if(!links[k]) continue;
   const a = document.createElement("a"); a.href = links[k]; a.setAttribute("aria-label", rotulo[k]);
   if(k!=="email") { a.target="_blank"; a.rel="noopener"; }
-  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES[k] + '</svg>';
+  a.innerHTML = '<svg class="' + (k==="whatsapp" ? "cheio" : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONES[k] + '</svg>';
   $("social").append(a);
 }
 
@@ -377,15 +536,43 @@ $("lb-fechar").addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if(e.key==="ArrowRight") mostrar(atual+1); if(e.key==="ArrowLeft") mostrar(atual-1); });
 
+// Pedido de música
+$("form-pedido").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, st = $("status-pedido");
+  if(f.site.value) return;
+  if(!db){ st.textContent = "Configure o Supabase no index.html para receber pedidos."; return; }
+  if(limitar("pedido")){ st.textContent = "Aguarde um instante antes de enviar outro pedido."; return; }
+  const {error} = await db.from("song_requests").insert({song: f.song.value.trim(), artist: f.artist.value.trim() || null, name: f.nome.value.trim() || null});
+  if(error){ console.error(error); st.textContent = "Não foi possível enviar o pedido. Tente de novo em instantes."; return; }
+  f.reset(); st.textContent = "Pedido enviado. Valeu!";
+});
+
+// Lista de avisos
+$("form-avisos").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, st = $("status-avisos");
+  if(f.site.value) return;
+  if(!db){ st.textContent = "Configure o Supabase no index.html para receber cadastros."; return; }
+  if(limitar("avisos")){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
+  const {error} = await db.from("subscribers").insert({contact: f.contato.value.trim()});
+  if(error){ console.error(error); st.textContent = "Não foi possível cadastrar. Tente de novo em instantes."; return; }
+  f.reset(); st.textContent = "Pronto! Você vai receber os avisos dos próximos shows.";
+});
+
+// Pedido de proposta (os detalhes do evento vão junto na mensagem)
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const st = $("status"), f = e.target;
+  if(f.site.value) return;
   if(!db){ st.textContent = "Configure o Supabase no index.html para receber mensagens."; return; }
-  const {error} = await db.from("messages").insert({
-    name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim()
-  });
-  if(error){ st.textContent = "Não foi possível enviar. Tente de novo em instantes."; return; }
-  f.reset(); st.textContent = "Mensagem enviada. Obrigado!";
+  if(limitar("contato", 20000)){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
+  const partes = [];
+  if(f.data.value) partes.push("Data do evento: " + dataBR(f.data.value,{day:"2-digit",month:"2-digit",year:"numeric"}));
+  if(f.cidade.value.trim()) partes.push("Cidade: " + f.cidade.value.trim());
+  if(f.tipo.value) partes.push("Tipo de evento: " + f.tipo.value);
+  const msg = (partes.join("\n") + (partes.length && f.message.value.trim() ? "\n\n" : "") + f.message.value.trim()).trim() || "(sem detalhes)";
+  const {error} = await db.from("messages").insert({name: f.name.value.trim(), email: f.email.value.trim(), message: msg});
+  if(error){ console.error(error); st.textContent = "Não foi possível enviar. Tente de novo em instantes."; return; }
+  f.reset(); st.textContent = "Mensagem enviada. Respondemos em breve!";
 });
 </script>
 </body>
