@@ -421,7 +421,7 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
   <a class="marca" href="#topo">Samsara</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <div class="links" id="links">
-    <a href="#sobre">Sobre</a><a href="#integrantes" id="nav-integrantes" hidden>Integrantes</a><a href="#repertorio">Repertório</a><a href="#shows">Shows</a><a href="#ensaios">Ensaios</a><a href="#ao-vivo" id="nav-vivo" hidden>Ao vivo</a><a href="#galeria">Galeria</a><a href="#contato">Contratar</a>
+    <a href="#sobre">Sobre</a><a href="#integrantes" id="nav-integrantes" hidden>Integrantes</a><a href="#repertorio">Repertório</a><a href="#shows">Shows</a><a href="#ao-vivo" id="nav-vivo" hidden>Ao vivo</a><a href="#galeria">Galeria</a><a href="#contato">Contratar</a>
   </div>
 </div></nav>
 
@@ -498,12 +498,7 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
   </div>
 </div></section>
 
-<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-
-<section id="ensaios"><div class="wrap selo">
-  <h2>Ensaios</h2>
-  <ul class="cards" id="lista-ensaios"><li class="vazio">Carregando&hellip;</li></ul>
-</div></section>
+<!-- Ensaios: seção retirada do site em 08/12/2026 por decisão da banda (agenda interna). Os dados continuam na tabela rehearsals. -->
 
 <div id="bloco-vivo" hidden>
   <div class="divisor"><img src="assets/roda.png" alt=""></div>
@@ -578,6 +573,8 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
 
 <dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><img id="lb-img" alt=""></dialog>
 
+<!-- SAM-017: biblioteca do Supabase, versão fixa 2.45.4, com verificação de integridade (o navegador recusa o arquivo se ele for alterado no CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 // Supabase: a chave "publishable" pode ficar no navegador (o acesso é limitado pelo RLS do schema.sql).
 const SUPABASE_URL = "https://zdnnumafuttcoplolmrh.supabase.co";
@@ -596,13 +593,15 @@ const INTEGRANTES = []; // Ex.: [{nome:"Nome", instrumento:"Guitarra", foto:"ass
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
 const LOCAIS = [];      // Casas e eventos onde a banda já tocou. Ex.: ["Nome da casa", "Outro bar"]
 
-const db = null;
+// Se a biblioteca não carregar (CDN fora do ar), db fica null e o site não quebra.
+const db = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+// Conteúdo de exemplo só aparece rodando o site no próprio computador, nunca no site publicado (SAM-006)
+const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
-// Conteúdo de exemplo, usado só quando o Supabase não está configurado
+// Conteúdo de exemplo: só em ambiente local e sem Supabase (ver LOCAL)
 const DEMO = {
   tracks: [{title:"Nome da música", artist:"Artista original"}, {title:"Outra música", artist:"Outro artista"}],
-  shows: [{date:"2026-12-12", venue:"Nome da casa", city:"Brasília, DF", ticket_url:""}],
-  rehearsals: [{date:"2026-12-10", place:"Estúdio da banda", notes:"Ensaio aberto, 19h"}]
+  shows: [{date:"2026-12-12", venue:"Nome da casa", city:"Brasília, DF", ticket_url:""}]
 };
 
 const $ = id => document.getElementById(id);
@@ -651,7 +650,7 @@ function limitar(chave, ms=30000){
 }
 
 async function carregar(tabela, ordem){
-  if(!db) return DEMO[tabela];
+  if(!db) return LOCAL ? (DEMO[tabela] || []) : [];
   const {data, error} = await db.from(tabela).select("*").order(ordem);
   if(error){ console.error(error); return []; }
   return data;
@@ -683,13 +682,6 @@ async function carregar(tabela, ordem){
     return li;
   });
 
-  const ensaios = await carregar("rehearsals","date");
-  preencher($("lista-ensaios"), ensaios.filter(e => e.date >= hoje), "Nenhum ensaio marcado por enquanto.", e => {
-    const li = el("li");
-    li.append(el("span", dataBR(e.date,{day:"2-digit",month:"short",year:"numeric"}), "d"), el("span", e.place, "t"));
-    if(e.notes) li.append(el("small", e.notes));
-    return li;
-  });
 })();
 
 // Vídeos ao vivo (a seção só aparece se houver vídeos)
@@ -791,7 +783,7 @@ lb.addEventListener("keydown", e => { if(e.key==="ArrowRight") mostrar(atual+1);
 $("form-pedido").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, st = $("status-pedido");
   if(f.site.value) return;
-  if(!db){ st.textContent = "Configure o Supabase no index.html para receber pedidos."; return; }
+  if(!db){ st.textContent = "Não foi possível enviar o pedido agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
   if(limitar("pedido")){ st.textContent = "Aguarde um instante antes de enviar outro pedido."; return; }
   const {error} = await db.from("song_requests").insert({song: f.song.value.trim(), artist: f.artist.value.trim() || null, name: f.nome.value.trim() || null});
   if(error){ console.error(error); st.textContent = "Não foi possível enviar o pedido. Tente de novo em instantes."; return; }
@@ -802,7 +794,7 @@ $("form-pedido").addEventListener("submit", async e => {
 $("form-avisos").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, st = $("status-avisos");
   if(f.site.value) return;
-  if(!db){ st.textContent = "Configure o Supabase no index.html para receber cadastros."; return; }
+  if(!db){ st.textContent = "Não foi possível enviar o cadastro agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
   if(limitar("avisos")){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
   const {error} = await db.from("subscribers").insert({contact: f.contato.value.trim()});
   if(error){ console.error(error); st.textContent = "Não foi possível cadastrar. Tente de novo em instantes."; return; }
@@ -814,7 +806,7 @@ $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const st = $("status"), f = e.target;
   if(f.site.value) return;
-  if(!db){ st.textContent = "Configure o Supabase no index.html para receber mensagens."; return; }
+  if(!db){ st.textContent = "Não foi possível enviar a mensagem agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
   if(limitar("contato", 20000)){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
   const partes = [];
   if(f.data.value) partes.push("Data do evento: " + dataBR(f.data.value,{day:"2-digit",month:"2-digit",year:"numeric"}));
