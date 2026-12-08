@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SAM-019: só carrega scripts do próprio site e do jsDelivr (Supabase) e só envia dados para o Supabase da banda -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co; frame-src https://www.youtube-nocookie.com https://www.instagram.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Samsara Band</title>
 <meta name="description" content="Samsara: banda cover de rock. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0a0707">
@@ -448,6 +448,35 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 .selo .equipe .ig:hover{color:#f6dc8f;text-decoration:underline}
 @media(max-width:760px){.selo .equipe{grid-template-columns:repeat(2,1fr);gap:1.6rem .8rem}.selo .equipe .retrato.sem-foto{width:5.2rem}.selo .equipe b{font-size:1.05em}}
 /* ===== telas de toque (Android, iPhone, tablets): animações leves, só com transformação e opacidade ===== */
+/* Ao vivo: capas dos reels do Instagram (o vídeo só carrega ao clicar) */
+.videos.reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.moldura.reel{padding:10px;--c:38px}
+.reel-capa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:9/14;padding:1.1rem 1rem 1.2rem;
+  text-decoration:none;color:var(--osso);border:1px solid rgba(216,166,74,.55);overflow:hidden;background:#0b0303}
+.reel-capa::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/banda-palco.jpg) var(--pos,50% 40%)/cover no-repeat;
+  filter:grayscale(1) contrast(1.15) brightness(.5);transition:transform .6s ease,filter .6s ease}
+.reel-capa::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 70% at 50% 38%,rgba(179,18,12,.08),rgba(60,4,2,.55) 60%,rgba(5,2,2,.95)),linear-gradient(180deg,rgba(110,10,7,.35),transparent 35%,rgba(0,0,0,.85) 78%);mix-blend-mode:normal}
+.capa-0{--pos:50% 35%}.capa-1::before{background-image:url(assets/banda-sobre.jpg)}.capa-1{--pos:45% 30%}
+.capa-2{--pos:20% 45%}.capa-3::before{background-image:url(assets/banda-grupo.jpg)}.capa-3{--pos:60% 30%}
+.reel-sinal{position:absolute;left:50%;top:40%;width:clamp(3.6rem,9vw,4.6rem);transform:translate(-50%,-50%)}
+.reel-sinal svg{display:block;width:100%;fill:none;stroke:var(--selo-ouro);stroke-width:1.6;transition:filter .4s ease}
+.reel-sinal path{fill:rgba(216,166,74,.12);stroke-linejoin:round;transition:fill .4s ease}
+.reel-t{font:400 clamp(1.25rem,1rem + .7vw,1.6rem)/1.08 var(--serif);color:var(--osso);text-shadow:0 2px 8px #000}
+.reel-a{margin-top:.35rem;font:400 .95rem/1.2 var(--sans);letter-spacing:.08em;color:var(--selo-ouro)}
+.reel-capa:hover::before,.reel-capa:focus-visible::before{transform:scale(1.05);filter:grayscale(.55) sepia(.35) contrast(1.15) brightness(.62)}
+.reel-capa:hover .reel-sinal svg,.reel-capa:focus-visible .reel-sinal svg{filter:drop-shadow(0 0 10px rgba(216,166,74,.55))}
+.reel-capa:hover .reel-sinal path,.reel-capa:focus-visible .reel-sinal path{fill:rgba(179,18,12,.7)}
+.reel-capa:focus-visible{outline:2px solid #d8a64a;outline-offset:5px}
+#reel-dlg{border:1px solid rgba(216,166,74,.55);background:#070303;padding:3rem .9rem .9rem;width:min(26rem,94vw);max-height:94vh;overflow:auto;color:var(--osso)}
+#reel-dlg::backdrop{background:rgba(0,0,0,.86)}
+#reel-dlg .fechar{position:absolute;top:.35rem;right:.5rem;width:44px;height:44px;background:none;border:0;color:var(--osso);font-size:2rem;line-height:1;cursor:pointer}
+.reel-palco iframe{display:block;width:100%;height:540px;border:0;background:#fff;border-radius:2px}
+@media(max-width:60rem){.videos.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:40rem){.reel-capa{aspect-ratio:9/16;padding:.9rem .8rem 1rem}.reel-sinal{top:28%;width:2.9rem}
+  .reel-t{font-size:1.08rem;line-height:1.12}.reel-a{font-size:.82rem;letter-spacing:.05em}}
+@media(max-width:24rem){.videos.reels{gap:.8rem}.moldura.reel{padding:7px;--c:30px}.reel-capa{padding:.75rem .65rem .85rem}.reel-t{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.reel-capa::before,.reel-sinal svg,.reel-sinal path{transition:none}.reel-capa:hover::before{transform:none}}
 @media (hover:none),(pointer:coarse){
   .hero::before{animation:none}
   #roda{animation:none}
@@ -550,6 +579,7 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
   <div class="divisor"><img src="assets/roda.png" alt=""></div>
   <section id="ao-vivo"><div class="wrap selo">
     <h2>Ao vivo</h2>
+    <p class="sub" id="videos-sub" hidden>Trechos da banda tocando. Escolha um vídeo: ele abre aqui mesmo, direto do nosso Instagram.</p>
     <div class="videos" id="videos"></div>
   </div></section>
 </div>
@@ -619,6 +649,7 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 
 <a class="whats" id="whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
+<dialog id="reel-dlg" aria-label="Vídeo da Samsara"><button class="fechar" type="button" id="reel-fechar" aria-label="Fechar vídeo">&times;</button><div class="reel-palco" id="reel-palco"></div></dialog>
 <dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><button class="lb-nav lb-ant" type="button" id="lb-ant" aria-label="Foto anterior">&#8249;</button><img id="lb-img" alt=""><button class="lb-nav lb-prox" type="button" id="lb-prox" aria-label="Próxima foto">&#8250;</button></dialog>
 
 <!-- SAM-017: biblioteca do Supabase, versão fixa 2.45.4, com verificação de integridade (o navegador recusa o arquivo se ele for alterado no CDN) -->
@@ -636,7 +667,14 @@ const CONTATO = {
   youtube: "",    // link do canal
   spotify: ""     // link do perfil (se houver)
 };
-const VIDEOS = []; // IDs de vídeos do YouTube de shows ao vivo. Ex.: ["dQw4w9WgXcQ"]
+// Vídeos da seção "Ao vivo". YouTube: só o ID ("dQw4w9WgXcQ").
+// Instagram: {instagram:"código do reel", musica:"…", artista:"…"} (o código vem do link instagram.com/reel/CÓDIGO/).
+const VIDEOS = [
+  {instagram:"DchNlC9zICu", musica:"Black",                         artista:"Pearl Jam"},
+  {instagram:"DMsf_5DuWFW", musica:"Safari Song",                   artista:"Greta Van Fleet"},
+  {instagram:"DONmtCxjjff", musica:"You Shook Me All Night Long",   artista:"AC/DC"},
+  {instagram:"DcplaZatFHK", musica:"Say My Name / Cry Me a River",  artista:"The Neighbourhood"}
+];
 // Formação informada pela banda em 08/12/2026. Para pôr foto: foto:"assets/integrantes/arquivo.jpg"
 const INTEGRANTES = [
   {nome:"Wallyson Andrade",   instrumento:"Guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/"},
@@ -798,14 +836,63 @@ mostrarShows();
 // Vídeos ao vivo (a seção só aparece se houver vídeos)
 if(VIDEOS.length){
   $("bloco-vivo").hidden = false; $("nav-vivo").hidden = false; $("cta-vivo").hidden = false;
-  VIDEOS.forEach(id => {
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
-    f.title = "Vídeo ao vivo da Samsara"; f.loading = "lazy"; f.allowFullscreen = true;
-    f.allow = "accelerometer; encrypted-media; picture-in-picture";
-    $("videos").append(f);
+  const reels = VIDEOS.filter(v => v && typeof v === "object" && /^[\w-]{5,40}$/.test(v.instagram || ""));
+  if(reels.length){ $("videos").classList.add("reels"); $("videos-sub").hidden = false; }
+  VIDEOS.forEach((v, i) => {
+    if(typeof v === "string"){
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v);
+      f.title = "Vídeo ao vivo da Samsara"; f.loading = "lazy"; f.allowFullscreen = true;
+      f.allow = "accelerometer; encrypted-media; picture-in-picture";
+      $("videos").append(f);
+      return;
+    }
+    if(!reels.includes(v)) return;
+    // Capa própria: nada do Instagram carrega até a pessoa pedir o vídeo.
+    const m = document.createElement("div"); m.className = "moldura reel";
+    const a = document.createElement("a"); a.className = "reel-capa capa-" + (i % 4);
+    a.href = "https://www.instagram.com/reel/" + v.instagram + "/"; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Assistir: " + v.musica + (v.artista ? ", " + v.artista : "") + " (vídeo do Instagram)");
+    a.innerHTML = '<span class="reel-sinal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="23" opacity=".45"/><path d="M25 19.5 47 32 25 44.5Z"/></svg></span><span class="reel-t"></span><span class="reel-a"></span>';
+    a.querySelector(".reel-t").textContent = v.musica || "Ao vivo";
+    a.querySelector(".reel-a").textContent = v.artista || "";
+    a.addEventListener("click", e => {
+      if(e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // abrir em nova aba continua funcionando
+      e.preventDefault(); abrirReel(v, a);
+    });
+    m.append(a); $("videos").append(m);
   });
 }
+
+// Janela do vídeo do Instagram: o iframe só existe enquanto ela está aberta.
+let reelOrigem = null;
+function abrirReel(v, origem){
+  const d = $("reel-dlg"), palco = $("reel-palco");
+  palco.textContent = "";
+  const f = document.createElement("iframe");
+  f.src = "https://www.instagram.com/reel/" + encodeURIComponent(v.instagram) + "/embed/";
+  f.title = "Samsara tocando " + (v.musica || "ao vivo") + " (Instagram)";
+  f.allow = "encrypted-media; picture-in-picture; fullscreen"; f.setAttribute("scrolling", "no");
+  palco.append(f);
+  reelOrigem = origem;
+  if(typeof d.showModal === "function") d.showModal(); else window.open(origem.href, "_blank", "noopener");
+}
+window.addEventListener("message", e => {
+  if(e.origin !== "https://www.instagram.com") return;
+  const f = $("reel-palco").querySelector("iframe");
+  if(!f || e.source !== f.contentWindow) return;
+  try{
+    const dado = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+    const h = dado && dado.type === "MEASURE" && Number(dado.details && dado.details.height);
+    if(h > 200 && h < 2000) f.style.height = Math.round(h) + "px";
+  }catch(_){}
+});
+$("reel-fechar").addEventListener("click", () => $("reel-dlg").close());
+$("reel-dlg").addEventListener("click", e => { if(e.target === $("reel-dlg")) $("reel-dlg").close(); });
+$("reel-dlg").addEventListener("close", () => {
+  $("reel-palco").textContent = "";          // para o vídeo
+  if(reelOrigem){ reelOrigem.focus(); reelOrigem = null; }
+});
 
 // Integrantes e locais onde já tocamos (as seções só aparecem se houver dados)
 if(INTEGRANTES.length){
