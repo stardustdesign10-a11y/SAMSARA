@@ -306,6 +306,24 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
   .logo,.cam,.cam .pulso{animation:none}.cam .pulso{display:none}
   html{scroll-behavior:auto}.foto img{transition:none}
 }
+/* ===== CORPO: legibilidade dos textos sobre as escamas ===== */
+/* a Breathe Fire tem minúsculas em versalete (metade da altura), então o texto corrido precisa ser maior */
+section p,section li,.sub{font-size:clamp(1.3rem,1.1rem + .6vw,1.55rem);line-height:1.6;letter-spacing:.025em;color:#f4ede2;
+  text-shadow:0 1px 2px #000,0 0 10px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.7)}
+.sub{color:#d9cfc2;margin:-.6rem 0 2rem}
+section small,label,.repertorio small,.shows small.local,.data small,.cards small,.equipe small,.mini .aceite{font-size:1.05rem;letter-spacing:.06em;color:#d2c8bb;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.9)}
+.repertorio .t,.shows .t,.cards .t{text-shadow:0 1px 2px #000,0 0 12px rgba(0,0,0,.9)}
+/* véu escuro atrás do texto: separa a leitura das escamas sem esconder o fundo */
+.veu{position:relative;padding:2.2rem 2.4rem 1.6rem;background:linear-gradient(160deg,rgba(14,5,5,.86),rgba(6,2,2,.78));
+  border:1px solid rgba(216,210,196,.14);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.veu::before{content:"";position:absolute;inset:6px;border:1px solid rgba(216,166,74,.16);pointer-events:none}
+.sobre .wrap{max-width:74rem;grid-template-columns:1fr 24rem;gap:3.5rem}
+.veu h2{font-size:clamp(2.4rem,4.6vw,4rem);white-space:nowrap}
+.sobre .veu p{line-height:1.5}
+.sobre .veu p{max-width:none;margin-bottom:1.1rem}
+.sobre .veu p:first-of-type::first-letter{float:left;font:400 4.2em/.8 var(--disp);color:#e02a1c;margin:.08em .12em 0 0;text-shadow:0 0 18px rgba(224,42,28,.45)}
+@media(max-width:720px){.veu{padding:1.6rem 1.3rem 1rem}.sobre .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -337,7 +355,7 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
 <section id="sobre" class="sobre papel"><div class="wrap">
-  <div>
+  <div class="veu">
     <h2>Sobre a banda</h2>
     <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
     <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
