@@ -376,6 +376,8 @@ section{padding:2.2rem 0}
 .selo .cards li::before{content:"";position:absolute;left:1.2rem;top:1.45rem;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M12%203%2021%2019H3Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;opacity:.9}
 .selo .cards .d{font-size:.8em;color:var(--selo-ouro);letter-spacing:.06em;font-weight:400}
 .selo .vazio{color:var(--selo-apagado);font-size:.95em}
+.selo .erro-carga{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;font-style:normal;columns:auto;grid-column:1/-1;border:0!important;break-inside:avoid}
+.selo .erro-carga .btn{font-size:.9rem;padding:.55rem 1.2rem}
 /* GALERIA */
 .selo .galeria{grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.5vw,2rem)}
 .selo .galeria .foto{aspect-ratio:4/5}
@@ -630,14 +632,28 @@ function diasEntre(deISO, ateISO){
 function somarDias(iso, n){ const [a,m,d] = iso.split("-").map(Number); return new Date(Date.UTC(a, m-1, d+n)).toISOString().slice(0,10); }
 
 const mapa = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.venue + ", " + s.city);
+// SAM-009: arquivo de agenda no padrão iCalendar (RFC 5545): texto escapado, linhas de até 75 bytes,
+// UID estável (baixar de novo atualiza o mesmo evento) e nome de arquivo com a data.
 function baixarICS(s){
-  const esc = t => String(t).replace(/([,;])/g,"\\$1").replace(/\n/g," ");
-  const ini = s.date.replace(/-/g,""), f = somarDias(s.date, 1).replace(/-/g,"");
-  const txt = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Samsara//Site//PT","BEGIN:VEVENT",
-    "UID:"+ini+"-"+Math.random().toString(36).slice(2)+"@samsara","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),
-    "DTSTART;VALUE=DATE:"+ini,"DTEND;VALUE=DATE:"+f,"SUMMARY:"+esc("Samsara ao vivo - "+s.venue),"LOCATION:"+esc(s.venue+", "+s.city),
-    "END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type:"text/calendar"})); a.download = "samsara-show.ics";
+  const esc = t => String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  const dobrar = linha => {
+    const enc = new TextEncoder(), partes = []; let atual = "", n = 0;
+    for(const ch of linha){
+      const b = enc.encode(ch).length, max = partes.length ? 74 : 75;
+      if(n + b > max){ partes.push(atual); atual = ch; n = b; } else { atual += ch; n += b; }
+    }
+    partes.push(atual); return partes.join("\r\n ");
+  };
+  const slug = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "show";
+  const ini = s.date.replace(/-/g,""), fim = somarDias(s.date, 1).replace(/-/g,"");
+  const txt = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Samsara//Site//PT","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+    "UID:show-"+ini+"-"+slug(s.venue)+"@samsara",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),
+    "DTSTART;VALUE=DATE:"+ini, "DTEND;VALUE=DATE:"+fim,
+    "SUMMARY:"+esc("Samsara ao vivo - "+s.venue), "LOCATION:"+esc(s.venue+", "+s.city),
+    "END:VEVENT","END:VCALENDAR"].map(dobrar).join("\r\n") + "\r\n";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));
+  a.download = "samsara-show-" + s.date + ".ics";
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 }
 function acoesShow(s){
@@ -655,40 +671,75 @@ function mostrarProximo(s){
   box.append(q, el("span", s.venue + ", " + s.city, "t"), acoesShow(s)); box.hidden = false;
 }
 
+// SAM-005: a consulta devolve {dados} ou {erro}. Falha não é mais mostrada como "lista vazia".
 async function carregar(tabela, ordem){
-  if(!db) return LOCAL ? (DEMO[tabela] || []) : [];
-  const {data, error} = await db.from(tabela).select("*").order(ordem);
-  if(error){ console.error(error); return []; }
-  return data;
+  if(!db) return LOCAL ? {dados: DEMO[tabela] || []} : {erro: "sem conexão com o banco"};
+  try{
+    const {data, error} = await db.from(tabela).select("*").order(ordem);
+    if(error) throw error;
+    return {dados: data || []};
+  }catch(e){ console.error(e); return {erro: e}; }
+}
+function mostrarErro(ul, texto, tentarDeNovo){
+  const li = el("li", null, "vazio erro-carga"), bt = el("button", "Tentar de novo", "btn vazado");
+  bt.type = "button"; bt.addEventListener("click", tentarDeNovo);
+  li.append(el("span", texto + " "), bt); ul.replaceChildren(li);
+}
+// SAM-008: só entra no site o registro com dados completos; link de ingresso só se for http/https
+const textoOk = t => typeof t === "string" && t.trim().length > 0;
+const dataOk = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + "T12:00:00Z"));
+function urlSegura(u){
+  if(!textoOk(u)) return "";
+  try{ const x = new URL(u.trim()); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : ""; }catch(e){ return ""; }
+}
+function descartarInvalidos(lista, valido, nome){
+  const ok = lista.filter(valido);
+  if(ok.length < lista.length) console.warn(nome + ": " + (lista.length - ok.length) + " registro(s) ignorado(s) por dados incompletos");
+  return ok;
 }
 
-(async () => {
-  // Repertório (cover): música + artista original, em ordem alfabética por artista
-  const faixas = (await carregar("tracks","position")).slice();
+// Repertório (cover): música + artista original, em ordem alfabética por artista
+async function mostrarRepertorio(){
+  const ul = $("lista-repertorio");
+  ul.replaceChildren(el("li", "Carregando…", "vazio"));
+  const {dados, erro} = await carregar("tracks","position");
+  if(erro) return mostrarErro(ul, "Não foi possível carregar o repertório agora.", mostrarRepertorio);
+  const faixas = descartarInvalidos(dados, f => f && textoOk(f.title), "Repertório");
   const art = f => f.artist || f.album || "";
   faixas.sort((a,b) => art(a).localeCompare(art(b),"pt-BR") || (a.title||"").localeCompare(b.title||"","pt-BR"));
   let k = 0; const meio = Math.ceil(faixas.length / 2);
-  preencher($("lista-repertorio"), faixas, "Repertório em breve.", f => {
+  preencher(ul, faixas, "Repertório em breve.", f => {
     const i = k++, lado = (i < meio ? "A" : "B") + ((i < meio ? i : i - meio) + 1);
     const li = el("li"); li.append(el("span", lado, "n"), el("span", f.title, "t"), el("span", null, "pontos"));
     if(art(f)) li.append(el("small", art(f))); return li;
   });
+}
 
+// Shows futuros (a partir de hoje, no fuso de Brasília)
+async function mostrarShows(){
+  const ul = $("lista-shows");
+  ul.replaceChildren(el("li", "Carregando…", "vazio"));
+  const {dados, erro} = await carregar("shows","date");
+  if(erro){ $("proximo").hidden = true; return mostrarErro(ul, "Não foi possível carregar a agenda agora.", mostrarShows); }
   const hoje = hojeISO();
-  const shows = await carregar("shows","date");
-  const futuros = shows.filter(s => s.date >= hoje); mostrarProximo(futuros[0]);
-  preencher($("lista-shows"), futuros, "Nenhum show marcado por enquanto.", s => {
+  const validos = descartarInvalidos(dados, s => s && dataOk(s.date) && textoOk(s.venue) && textoOk(s.city), "Shows");
+  const futuros = validos.filter(s => s.date >= hoje).sort((a,b) => a.date.localeCompare(b.date));
+  mostrarProximo(futuros[0]);
+  preencher(ul, futuros, "Nenhum show marcado por enquanto.", s => {
     const li = el("li"), d = el("div",null,"data");
     d.append(el("b", dataBR(s.date,{day:"2-digit"})), el("small", dataBR(s.date,{month:"short"}).replace(".","")));
     const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city, "local"), acoesShow(s));
     li.append(d, b);
-    if(s.sold_out) li.append(el("span","Esgotado","vazio"));
-    else if(s.ticket_url) li.append(botao("Ingressos", s.ticket_url));
+    const ingresso = urlSegura(s.ticket_url);
+    if(s.sold_out === true) li.append(el("span","Esgotado","vazio"));
+    else if(ingresso) li.append(botao("Ingressos", ingresso));
     else li.append(el("span"));
     return li;
   });
+}
 
-})();
+mostrarRepertorio();
+mostrarShows();
 
 // Vídeos ao vivo (a seção só aparece se houver vídeos)
 if(VIDEOS.length){
