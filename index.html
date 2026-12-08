@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- SAM-019: só carrega scripts do próprio site e do jsDelivr (Supabase) e só envia dados para o Supabase da banda -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Samsara Band</title>
 <meta name="description" content="Samsara: banda cover de rock. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0a0707">
 <!-- Pré-visualização ao colar o link no WhatsApp, Instagram, etc. (se o endereço do site mudar, atualize og:image) -->
+<link rel="canonical" href="https://samsara.walysonandradeeee.workers.dev/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://samsara.walysonandradeeee.workers.dev/">
+<meta property="og:site_name" content="Samsara">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Samsara Band">
 <meta property="og:description" content="Repertório, agenda de shows e contratação.">
 <meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og.jpg">
