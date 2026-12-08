@@ -260,6 +260,8 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 @keyframes surge{from{opacity:0;transform:translateY(14px)}}
 .faixa-hero p{margin:0;font:italic 400 1.6rem/1.2 var(--serif);color:var(--osso);text-shadow:none}
 .faixa-hero .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:0}
+/* a faixa ocupa a largura toda da tela; o conteúdo fica alinhado com a largura das seções (68rem) */
+.faixa-hero{justify-self:stretch;align-self:end;width:calc(100% + 2rem);margin:0 -1rem -2rem;box-sizing:border-box;padding-inline:max(5vw,calc((100% - 68rem) / 2 + 1.5rem))}
 .proximo{margin:0;flex:1 1 100%;max-width:none;padding:.6rem 0 0;border:0;background:none;text-align:left;border-top:1px dashed rgba(216,210,196,.22)}
 .proximo .q{display:inline;font:400 1rem var(--sans);letter-spacing:.14em;text-transform:none;color:var(--brasa)}
 .proximo .q b{font-weight:400}
