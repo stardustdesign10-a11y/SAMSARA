@@ -407,6 +407,29 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
   .moldura{--c:40px}
 }
 
+/* ===== SAM-010 / SAM-011: acessibilidade e toque ===== */
+.pular{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--osso);color:#140605;padding:.75rem 1.2rem;text-decoration:none;font:400 1.05rem var(--sans)}
+.pular:focus{top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+main:focus{outline:none}
+.foto:focus-visible{outline:2px solid #d8a64a;outline-offset:5px}
+.selo input:focus-visible,.selo textarea:focus-visible,.selo select:focus-visible{border-color:#d8a64a;box-shadow:0 0 0 3px rgba(216,166,74,.45)}
+/* alvos de toque com pelo menos 44 px */
+.acoes-show{gap:.2rem 1.2rem;margin-top:.1rem}
+.acoes-show a,.acoes-show button{display:inline-flex;align-items:center;min-height:44px}
+.menu{min-height:44px;min-width:44px}
+.marca{display:inline-flex;align-items:center;min-height:44px}
+.selo input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin-top:.1rem;accent-color:#9b0d06;padding:0}
+@media (hover:hover) and (pointer:fine){.links a{display:inline-block;padding-block:.6rem}}
+/* galeria ampliada: botões de anterior/próxima (no celular não há setas do teclado) */
+dialog .fechar{width:44px;height:44px;top:-3.2rem}
+.lb-nav{position:absolute;z-index:2;top:50%;translate:0 -50%;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(216,166,74,.6);background:rgba(6,2,2,.72);color:var(--osso);font-size:1.7rem;line-height:1;cursor:pointer;padding:0}
+.lb-nav:hover{border-color:#d8a64a}
+.lb-ant{left:.5rem}.lb-prox{right:.5rem}
+.btn,button.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.social a{width:44px;height:44px}
+.selo .sub a,footer p a{display:inline-block;padding-block:.75rem;min-height:44px;line-height:1.6}
+
 /* ===== telas de toque (Android, iPhone, tablets): animações leves, só com transformação e opacidade ===== */
 @media (hover:none),(pointer:coarse){
   .hero::before{animation:none}
@@ -418,6 +441,7 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <canvas class="escamas" aria-hidden="true"></canvas>
 <nav id="nav"><div class="wrap">
   <a class="marca" href="#topo">Samsara</a>
@@ -428,6 +452,7 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
 </div></nav>
 
 <header class="hero" id="topo">
+  <h1 class="sr-only">Samsara, banda cover de rock</h1>
   <div class="palco">
     <div id="roda" aria-hidden="true"><svg class="c1" viewBox="-500 -500 1000 1000"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#f6dc8f"/><stop offset=".18" stop-color="#d8a64a"/><stop offset=".34" stop-color="#a0281a"/><stop offset=".5" stop-color="#e02a1c"/><stop offset=".66" stop-color="#ffd27a"/><stop offset=".82" stop-color="#b8862c"/><stop offset="1" stop-color="#f6dc8f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g></svg><svg class="c2" viewBox="-500 -500 1000 1000"><g id="r2"></g></svg></div>
     <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div></div>
@@ -442,6 +467,8 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
     <div class="proximo" id="proximo" hidden></div>
   </div>
 </header>
+
+<main id="conteudo" tabindex="-1">
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
@@ -565,6 +592,8 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
   </form>
 </div></section>
 
+</main>
+
 <footer>
   <div class="social" id="social"></div>
   <p style="margin-bottom:.6rem"><a href="presskit.html">Press kit</a></p>
@@ -573,7 +602,7 @@ footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.
 
 <a class="whats" id="whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
-<dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><img id="lb-img" alt=""></dialog>
+<dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><button class="lb-nav lb-ant" type="button" id="lb-ant" aria-label="Foto anterior">&#8249;</button><img id="lb-img" alt=""><button class="lb-nav lb-prox" type="button" id="lb-prox" aria-label="Próxima foto">&#8250;</button></dialog>
 
 <!-- SAM-017: biblioteca do Supabase, versão fixa 2.45.4, com verificação de integridade (o navegador recusa o arquivo se ele for alterado no CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
@@ -826,6 +855,9 @@ for(const k of ["instagram","youtube","spotify","whatsapp","email"]){
 const nav = $("nav"), menu = $("menu");
 menu.addEventListener("click", () => { const a = nav.classList.toggle("aberto"); menu.setAttribute("aria-expanded", a); });
 $("links").addEventListener("click", e => { if(e.target.tagName==="A"){ nav.classList.remove("aberto"); menu.setAttribute("aria-expanded","false"); } });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && nav.classList.contains("aberto")){ nav.classList.remove("aberto"); menu.setAttribute("aria-expanded","false"); menu.focus(); }
+});
 
 // Zoom das fotos (Esc fecha; setas trocam de foto)
 const lb = $("lb"), fotos = [...document.querySelectorAll("[data-zoom]")];
@@ -835,6 +867,9 @@ fotos.forEach((f,i) => f.addEventListener("click", () => { mostrar(i); lb.showMo
 $("lb-fechar").addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if(e.key==="ArrowRight") mostrar(atual+1); if(e.key==="ArrowLeft") mostrar(atual-1); });
+$("lb-ant").addEventListener("click", () => mostrar(atual-1));
+$("lb-prox").addEventListener("click", () => mostrar(atual+1));
+if(fotos.length < 2){ $("lb-ant").hidden = true; $("lb-prox").hidden = true; }
 
 // SAM-001: envio dos formulários com estado "Enviando…", bloqueio de clique duplo,
 // tratamento de falha de rede e campos preservados quando o envio falha.
