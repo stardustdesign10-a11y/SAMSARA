@@ -10,32 +10,74 @@
 <link rel="preload" href="assets/fonts/BreatheFire.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Breathe Fire";src:url(assets/fonts/BreatheFire.woff2) format("woff2");font-display:swap}
-
-:root{--fundo:#0d0404;--painel:#170707;--linha:#3a1210;--sangue:#9b0d06;--brasa:#d3392b;--osso:#d8d0c4;--cinza:#8d8179;--serif:"Breathe Fire",Georgia,serif;--sans:"Breathe Fire",Georgia,serif}
+:root{--fundo:#0d0404;--painel:#170707;--linha:#3a1210;--sangue:#9b0d06;--brasa:#d3392b;--osso:#d8d0c4;--cinza:#8d8179;
+  --ouro:#d8a64a;--tinta:#efe3cc;--apagado:#cbbda6;--fio:rgba(216,166,74,.22);--f:"Breathe Fire",Georgia,serif;
+  --canto-tl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-tr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%2864%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-bl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%280%2064%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-br:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%2864%2064%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--sinete:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%2022%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M0%2011H86M134%2011H220%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2211%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M110%202.5%20117.4%2015.3H102.6Z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2211%22%20r%3D%221.6%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M92%2011l-4-3v6zM128%2011l4-3v6z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
 html{font-synthesis:none}
 *{box-sizing:border-box;margin:0}
-body{background:var(--fundo);color:var(--osso);font:1.05rem/1.65 var(--sans)}
-a{color:var(--brasa)}
-.pag{max-width:46rem;margin:0 auto;padding:2.5rem 1.5rem 4rem}
-header{text-align:center;padding-bottom:2rem;border-bottom:1px solid var(--linha)}
-header img{width:min(60vw,260px);height:auto}
-header p{font:italic 1.2rem var(--serif);color:var(--cinza);margin-top:.5rem}
-h1{font:400 2rem var(--serif);margin:2rem 0 .4rem}
-h2{font:400 1.6rem var(--serif);margin:2.2rem 0 .7rem;color:var(--brasa)}
+body{background:radial-gradient(ellipse at 50% 0,#2a0805,var(--fundo) 60%) fixed,var(--fundo);color:var(--tinta);font:400 clamp(1.1rem,1rem + .35vw,1.3rem)/1.55 var(--f);letter-spacing:.02em}
+a{color:var(--ouro)}
+.pag{max-width:52rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+header{text-align:center;padding:1rem 0 1.5rem}
+header img{width:min(60vw,250px);height:auto}
+header p{color:var(--apagado);margin-top:.4rem}
+h1{font:400 clamp(2.6rem,6vw,4rem)/1 var(--f);text-align:center;margin:.6rem 0 .4rem}
+.intro{text-align:center;color:var(--apagado);max-width:36rem;margin:0 auto}
+.pag>.intro::after{content:"";display:block;width:220px;height:22px;margin:2rem auto 0;background:var(--sinete) center/contain no-repeat}
+/* selo: o mesmo das seções do site */
+.selo{position:relative;margin:2rem 0;padding:clamp(2rem,5vw,3rem) clamp(1.3rem,5vw,3rem);background:rgba(10,3,3,.72);box-shadow:inset 0 0 0 1px rgba(216,166,74,.08)}
+.selo::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--canto-tl) top left/52px no-repeat,var(--canto-tr) top right/52px no-repeat,var(--canto-bl) bottom left/52px no-repeat,var(--canto-br) bottom right/52px no-repeat}
+h2{font:400 clamp(1.9rem,4.5vw,2.6rem)/1.05 var(--f);color:var(--osso);margin-bottom:1.3rem}
+h2::after{content:"";display:block;width:8rem;height:2px;margin-top:.8rem;background:linear-gradient(90deg,var(--ouro),#a0281a 45%,transparent)}
 p{margin-bottom:.9rem}
-dl{display:grid;grid-template-columns:11rem 1fr;gap:.6rem 1.2rem}
-dt{color:var(--cinza)}
+.quem>p:first-of-type::first-letter{float:left;font:400 3.8em/.8 var(--f);color:#e02a1c;margin:.06em .12em 0 0}
+/* formação */
+.formacao{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.formacao li{display:grid;gap:.1rem;padding:.9rem 1rem;border:1px solid var(--fio);background:rgba(12,4,4,.7)}
+.formacao b{font-weight:400;font-size:1.15em;color:var(--osso)}
+.formacao span{color:var(--apagado);font-size:.85em}
+.formacao a{font-size:.8em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;width:max-content}
+.formacao a:hover{text-decoration:underline}
+/* ficha técnica */
+dl{display:grid;grid-template-columns:11rem 1fr;gap:0 1.4rem}
+dt,dd{padding:.8rem 0;border-bottom:1px solid var(--fio)}
+dt{color:var(--ouro);font-size:.9em}
+dd{margin:0}
+/* setlists no Spotify */
+.setlists{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;margin-top:.4rem}
+.setlist{position:relative;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:center;padding:1.3rem 1.4rem;text-decoration:none;color:var(--tinta);
+  background:linear-gradient(150deg,rgba(60,10,6,.55),rgba(10,3,3,.85));border:1px solid rgba(216,166,74,.45);box-shadow:inset 0 0 0 4px rgba(6,2,2,.9),inset 0 0 0 5px rgba(216,166,74,.12);transition:border-color .2s,transform .2s}
+.setlist:hover,.setlist:focus-visible{border-color:var(--ouro);transform:translateY(-2px)}
+.setlist svg{grid-row:span 2;width:2.6rem;height:2.6rem;color:var(--ouro)}
+.setlist b{font-weight:400;font-size:1.25em;line-height:1.1}
+.setlist span{font-size:.8em;color:var(--apagado)}
+.setlist span::after{content:" ›";color:var(--ouro)}
+/* locais */
+.locais{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.locais li{padding:.5rem 1rem;border:1px solid var(--fio);background:rgba(12,4,4,.6)}
+/* fotos */
 .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
-.fotos a{display:block;text-decoration:none;font-size:.95rem}
-.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--linha);filter:grayscale(1);margin-bottom:.4rem}
-.acoes{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-.btn{font:600 1rem var(--sans);background:var(--sangue);color:#fff;border:0;padding:.7rem 1.5rem;cursor:pointer;text-decoration:none}
-.btn.vazado{background:none;border:1px solid var(--cinza);color:var(--osso)}
-@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.8rem}}
+.fotos a{display:block;text-decoration:none;font-size:.85em}
+.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid rgba(216,166,74,.5);filter:grayscale(1);margin-bottom:.4rem}
+.obs{margin-top:.8rem;color:var(--apagado);font-size:.85em}
+/* contato */
+.contato{list-style:none;padding:0;display:grid;gap:.4rem}
+.contato a{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;text-decoration:none}
+.contato a:hover{text-decoration:underline}
+.legivel{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em;font-size:.95em}
+.contato svg{width:1.4rem;height:1.4rem}
+.acoes{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem}
+.btn{font:400 1rem var(--f);letter-spacing:.1em;min-height:44px;display:inline-flex;align-items:center;color:#fff3e6;background:linear-gradient(135deg,#c4160d,#6e0a07);border:0;border-radius:999px;padding:.8rem 1.8rem;cursor:pointer;text-decoration:none}
+.btn.vazado{background:none;box-shadow:inset 0 0 0 1px rgba(216,210,196,.7);color:var(--osso)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}.selo::after{background-size:40px,40px,40px,40px}}
 @media print{
-  body{background:#fff;color:#000}header img{filter:invert(1) hue-rotate(180deg)}
-  h2{color:#7a0a04}dt,header p{color:#444}.acoes{display:none}.fotos img{filter:grayscale(1)}
-  a{color:#000;text-decoration:none}
+  body{background:#fff;color:#000;font-size:11pt}header img{filter:none}.formacao b,h1,dd{color:#000}
+  .selo{background:none;box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:1rem 1.2rem;margin:1rem 0}.selo::after,.pag>.intro::after{display:none}
+  h2{color:#7a0a04}h2::after{background:#7a0a04}dt,header p,.intro,.formacao span,.setlist span,.obs{color:#444}
+  a,.setlist{color:#000;text-decoration:none}.setlist{background:none;box-shadow:none;border:1px solid #ccc}.setlist svg{color:#000}
+  .setlist span::after{content:" — " attr(href);font-size:9pt;word-break:break-all}
+  .formacao li,.locais li{background:none;border-color:#ccc}.acoes{display:none}.fotos img{filter:grayscale(1)}
 }
 </style>
 </head>
@@ -43,37 +85,77 @@ dt{color:var(--cinza)}
 <main class="pag">
   <header>
     <img src="assets/logo-vermelha.png" alt="Samsara">
-    <p>Banda cover de rock</p>
+    <p>Banda cover de rock · Brasília e entorno</p>
   </header>
 
   <h1>Press kit</h1>
-  <p>Informações para contratantes, casas de show, produtores e imprensa.</p>
+  <p class="intro">Informações para contratantes, casas de show, produtores e imprensa.</p>
 
-  <h2>Quem somos</h2>
-  <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
-  <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+  <section class="selo quem">
+    <h2>Quem somos</h2>
+    <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
+    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+  </section>
 
-  <h2>Informações do show</h2>
-  <!-- Edite os valores abaixo com os dados reais da banda -->
-  <dl>
-    <dt>Formação</dt><dd>A definir</dd>
-    <dt>Duração do show</dt><dd>A definir</dd>
-    <dt>Estilo do repertório</dt><dd>Rock clássico e heavy (veja o <a href="index.html#repertorio">repertório completo</a>)</dd>
-    <dt>Estrutura de som</dt><dd>A definir (o que a banda leva e o que precisa do local)</dd>
-    <dt>Espaço de palco</dt><dd>A definir</dd>
-    <dt>Região de atuação</dt><dd>A definir</dd>
-  </dl>
+  <section class="selo">
+    <h2>Formação</h2>
+    <ul class="formacao">
+      <li><b>Wallyson Andrade</b><span>Guitarra solo</span><a href="https://www.instagram.com/wallysonandradee/" target="_blank" rel="noopener" aria-label="Instagram de Wallyson Andrade"><span class="legivel">@wallysonandradee</span></a></li>
+      <li><b>Brenno Duranez</b><span>Baixo</span><a href="https://www.instagram.com/brennoduranez/" target="_blank" rel="noopener" aria-label="Instagram de Brenno Duranez"><span class="legivel">@brennoduranez</span></a></li>
+      <li><b>Guilherme Souza</b><span>Bateria</span><a href="https://www.instagram.com/guisouz4l/" target="_blank" rel="noopener" aria-label="Instagram de Guilherme Souza"><span class="legivel">@guisouz4l</span></a></li>
+      <li><b>Jeremias Gonçalves</b><span>Vocal</span><a href="https://www.instagram.com/soujeremiasg/" target="_blank" rel="noopener" aria-label="Instagram de Jeremias Gonçalves"><span class="legivel">@soujeremiasg</span></a></li>
+      <li><b>Luciano Dias</b><span>Guitarra base</span><a href="https://www.instagram.com/luciano.dias.144/" target="_blank" rel="noopener" aria-label="Instagram de Luciano Dias"><span class="legivel">@luciano.dias.144</span></a></li>
+    </ul>
+  </section>
 
-  <h2>Fotos</h2>
-  <div class="fotos">
-    <a href="assets/banda-sobre.jpg" download><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco">Baixar foto 1</a>
-    <a href="assets/banda-palco.jpg" download><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco com a bateria">Baixar foto 2</a>
-    <a href="assets/banda-grupo.jpg" download><img src="assets/banda-grupo.jpg" alt="A banda Samsara com convidados">Baixar foto 3</a>
-  </div>
-  <p style="margin-top:.8rem;color:var(--cinza);font-size:.95rem">Versões para web. Para fotos em alta resolução, peça pelo contato abaixo.</p>
+  <section class="selo">
+    <h2>O show</h2>
+    <dl>
+      <dt>Duração</dt><dd>Sets de 1 h, 2 h ou 3 h.</dd>
+      <dt>Repertório</dt><dd>Rock clássico e heavy. Ouça os setlists abaixo ou veja o <a href="index.html#repertorio">repertório no site</a>.</dd>
+      <dt>Estrutura de som</dt><dd>A banda leva instrumentos, amplificadores, pedais, bateria (acústica ou eletrônica) e microfones. Do local, precisa apenas de mesa de som.</dd>
+      <dt>Energia</dt><dd>Tomadas próximas ao palco: cerca de 8 pontos, de preferência sem extensões, e no mínimo 2 a 3 tomadas para ligar todos os equipamentos.</dd>
+      <dt>Espaço de palco</dt><dd>A combinar com a banda.</dd>
+      <dt>Região</dt><dd>Brasília e entorno. Para eventos fora do DF, o contratante arca com passagem, hospedagem e consumo; a depender do evento, a banda não cobra cachê.</dd>
+    </dl>
+  </section>
 
-  <h2>Contato</h2>
-  <p>Use o <a href="index.html#contato">formulário do site</a> para pedir proposta. Informe a data, o local e o tipo de evento.</p>
+  <section class="selo">
+    <h2>Ouça os setlists</h2>
+    <p>As músicas que fazem o ritual, do jeito que elas aparecem no palco.</p>
+    <div class="setlists">
+      <a class="setlist" href="https://open.spotify.com/playlist/0Svp8cYoLqBWOIQENEMVmB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7-.8 10 .8M7.5 12.5c3-.8 6-.6 8.5.8M8 15.3c2.5-.6 5-.4 7 .6"/></svg><b>Samsara's 1º Setlist</b><span>Ouvir no Spotify</span></a>
+      <a class="setlist" href="https://open.spotify.com/playlist/5ruA2KVT0ImFqMDbyT8JRH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7-.8 10 .8M7.5 12.5c3-.8 6-.6 8.5.8M8 15.3c2.5-.6 5-.4 7 .6"/></svg><b>Samsara's 2º Setlist</b><span>Ouvir no Spotify</span></a>
+    </div>
+  </section>
+
+  <section class="selo">
+    <h2>Já tocamos em</h2>
+    <ul class="locais">
+      <li>Porks Ceilândia</li>
+      <li>Porks Planaltina</li>
+      <li>FACUP · Feira de Arte e Cultura de Planaltina</li>
+    </ul>
+  </section>
+
+  <section class="selo">
+    <h2>Fotos</h2>
+    <div class="fotos">
+      <a href="assets/banda-sobre.jpg" download><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco">Baixar foto 1</a>
+      <a href="assets/banda-palco.jpg" download><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco com a bateria">Baixar foto 2</a>
+      <a href="assets/banda-grupo.jpg" download><img src="assets/banda-grupo.jpg" alt="A banda Samsara com convidados">Baixar foto 3</a>
+    </div>
+    <p class="obs">Versões para web. Para fotos em alta resolução, peça pelo contato abaixo.</p>
+  </section>
+
+  <section class="selo">
+    <h2>Contato</h2>
+    <ul class="contato">
+      <li><a href="mailto:thesamsarabandtt@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span class="legivel">thesamsarabandtt@gmail.com</span></a></li>
+      <li><a href="https://www.instagram.com/samsarabandt/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span class="legivel">@samsarabandt</span></a></li>
+    </ul>
+    <p style="margin-top:1rem">Ou use o <a href="index.html#contato">formulário do site</a> e informe a data, o local e o tipo de evento.</p>
+  </section>
 
   <div class="acoes">
     <button class="btn" type="button" onclick="window.print()">Salvar em PDF</button>

@@ -18,7 +18,7 @@
 <meta property="og:description" content="Repertório, agenda de shows e contratação.">
 <meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Samsara","genre":"Rock","description":"Banda cover de rock. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","image":"https://samsara.walysonandradeeee.workers.dev/assets/og.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Samsara","genre":"Rock","description":"Banda cover de rock. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","sameAs":["https://www.instagram.com/samsarabandt/"],"image":"https://samsara.walysonandradeeee.workers.dev/assets/og.jpg"}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BreatheFire.woff2" as="font" type="font/woff2" crossorigin>
@@ -436,6 +436,15 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 .social a{width:44px;height:44px}
 .selo .sub a,footer p a{display:inline-block;padding-block:.75rem;min-height:44px;line-height:1.6}
 
+/* integrantes sem foto: medalhão dourado com a inicial, no estilo dos selos */
+.selo .equipe{grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:2rem 1.25rem}
+.selo .equipe .retrato.sem-foto{aspect-ratio:1;width:6.5rem;margin:0 auto 1rem;border-radius:50%;border:1px solid rgba(216,166,74,.6);background:radial-gradient(circle at 50% 40%,#2a0c08,#0b0303 70%);box-shadow:0 0 0 6px rgba(6,2,2,.85),0 0 0 7px rgba(216,166,74,.22),0 0 26px rgba(224,42,28,.25)}
+.selo .equipe .retrato.sem-foto::after{display:none}
+.selo .equipe .retrato.sem-foto span{font:400 3rem var(--disp);color:#d8a64a;text-shadow:0 0 18px rgba(224,42,28,.45)}
+.selo .equipe small{display:block;color:var(--selo-apagado);font-size:.85em;letter-spacing:.06em}
+.selo .equipe .ig{display:inline-flex;align-items:center;min-height:44px;font-size:.78em;font-family:Georgia,"Times New Roman",serif;color:#d8a64a;text-decoration:none;letter-spacing:.04em}
+.selo .equipe .ig:hover{color:#f6dc8f;text-decoration:underline}
+@media(max-width:760px){.selo .equipe{grid-template-columns:repeat(2,1fr);gap:1.6rem .8rem}.selo .equipe .retrato.sem-foto{width:5.2rem}.selo .equipe b{font-size:1.05em}}
 /* ===== telas de toque (Android, iPhone, tablets): animações leves, só com transformação e opacidade ===== */
 @media (hover:none),(pointer:coarse){
   .hero::before{animation:none}
@@ -620,15 +629,23 @@ const SUPABASE_ANON_KEY = "sb_publishable_dy0RUG3xRhsxZ3DyZAI1NA_iKt4uw74";
 // Preencha o que a banda quiser divulgar. O que ficar vazio não aparece no site.
 const CONTATO = {
   whatsapp: "5561981640962",   // só números, com país e DDD
-  email: "",      // Ex.: "contato@email.com"
-  instagram: "",  // Ex.: "https://instagram.com/samsara"
+  email: "thesamsarabandtt@gmail.com",
+  instagram: "https://www.instagram.com/samsarabandt/",
   youtube: "",    // link do canal
   spotify: ""     // link do perfil (se houver)
 };
 const VIDEOS = []; // IDs de vídeos do YouTube de shows ao vivo. Ex.: ["dQw4w9WgXcQ"]
-const INTEGRANTES = []; // Ex.: [{nome:"Nome", instrumento:"Guitarra", foto:"assets/integrantes/nome.jpg"}]
+// Formação informada pela banda em 08/12/2026. Para pôr foto: foto:"assets/integrantes/arquivo.jpg"
+const INTEGRANTES = [
+  {nome:"Wallyson Andrade",   instrumento:"Guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/"},
+  {nome:"Brenno Duranez",     instrumento:"Baixo",         instagram:"https://www.instagram.com/brennoduranez/"},
+  {nome:"Guilherme Souza",    instrumento:"Bateria",       instagram:"https://www.instagram.com/guisouz4l/"},
+  {nome:"Jeremias Gonçalves", instrumento:"Vocal",         instagram:"https://www.instagram.com/soujeremiasg/"},
+  {nome:"Luciano Dias",       instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/"}
+];
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
-const LOCAIS = [];      // Casas e eventos onde a banda já tocou. Ex.: ["Nome da casa", "Outro bar"]
+// Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
+const LOCAIS = ["Porks Ceilândia", "Porks Planaltina", "FACUP · Feira de Arte e Cultura de Planaltina"];
 
 // Se a biblioteca não carregar (CDN fora do ar), db fica null e o site não quebra.
 const db = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
@@ -794,8 +811,15 @@ if(INTEGRANTES.length){
   INTEGRANTES.forEach(m => {
     const li = el("li"), r = el("div",null,"retrato");
     if(m.foto){ const im = document.createElement("img"); im.src = m.foto; im.alt = m.nome; im.loading = "lazy"; r.append(im); }
-    else r.append(el("span",(m.nome||"?").charAt(0)));
-    li.append(r, el("b",m.nome), el("small",m.instrumento||"")); $("equipe").append(li);
+    else { r.classList.add("sem-foto"); r.setAttribute("aria-hidden","true"); r.append(el("span",(m.nome||"?").charAt(0))); }
+    li.append(r, el("b",m.nome), el("small",m.instrumento||""));
+    const ig = urlSegura(m.instagram);
+    if(ig){
+      const a = el("a", "@" + ig.replace(/\/+$/,"").split("/").pop(), "ig");
+      a.href = ig; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Instagram de " + m.nome);
+      li.append(a);
+    }
+    $("equipe").append(li);
   });
 }
 if(LOCAIS.length){ $("bloco-locais").hidden = false; LOCAIS.forEach(n => $("lista-locais").append(el("li",n))); }
