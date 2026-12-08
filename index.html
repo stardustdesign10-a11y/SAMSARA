@@ -654,11 +654,6 @@ function mostrarProximo(s){
   const q = el("p",null,"q"); q.append(el("b","Próximo show"), document.createTextNode(" · " + dataBR(s.date,{day:"2-digit",month:"long"}) + " · " + quando));
   box.append(q, el("span", s.venue + ", " + s.city, "t"), acoesShow(s)); box.hidden = false;
 }
-// evita enviar o mesmo formulário várias vezes seguidas
-function limitar(chave, ms=30000){
-  try{ const ag = Date.now(), u = +localStorage.getItem("lim_"+chave) || 0; if(ag - u < ms) return true; localStorage.setItem("lim_"+chave, ag); }catch(e){}
-  return false;
-}
 
 async function carregar(tabela, ordem){
   if(!db) return LOCAL ? (DEMO[tabela] || []) : [];
@@ -790,43 +785,71 @@ $("lb-fechar").addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if(e.key==="ArrowRight") mostrar(atual+1); if(e.key==="ArrowLeft") mostrar(atual-1); });
 
+// SAM-001: envio dos formulários com estado "Enviando…", bloqueio de clique duplo,
+// tratamento de falha de rede e campos preservados quando o envio falha.
+const SEM_CONEXAO = "Não foi possível enviar agora. Tente de novo em instantes ou chame a banda no WhatsApp.";
+function intervaloLivre(chave, ms){ try{ return Date.now() - (+localStorage.getItem("lim_"+chave) || 0) >= ms; }catch(e){ return true; } }
+function marcarEnvio(chave){ try{ localStorage.setItem("lim_"+chave, String(Date.now())); }catch(e){} }
+function ligarFormulario(form, o){
+  const st = o.status, botao = form.querySelector('button[type="submit"]'), rotulo = botao.textContent;
+  let enviando = false;
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if(enviando) return;                                        // clique duplo
+    if(form.site && form.site.value) return;                    // armadilha anti-robô
+    const invalido = o.validar ? o.validar(form) : "";
+    if(invalido){ st.textContent = invalido; return; }
+    if(!db){ st.textContent = SEM_CONEXAO; return; }
+    if(!intervaloLivre(o.chave, o.ms)){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
+    enviando = true; botao.disabled = true; botao.textContent = "Enviando…"; form.setAttribute("aria-busy", "true"); st.textContent = "";
+    try{
+      let q = db.from(o.tabela).insert(o.dados(form));
+      if(window.AbortSignal && AbortSignal.timeout) q = q.abortSignal(AbortSignal.timeout(15000));   // rede travada não prende o botão
+      const {error} = await q;
+      if(error) throw error;
+      marcarEnvio(o.chave); form.reset(); st.textContent = o.sucesso;
+    }catch(err){
+      console.error(err);
+      st.textContent = o.falha;                                  // os campos continuam preenchidos
+    }finally{
+      enviando = false; botao.disabled = false; botao.textContent = rotulo; form.removeAttribute("aria-busy");
+    }
+  });
+}
+const preenchido = v => v.trim().length > 0;
+
 // Pedido de música
-$("form-pedido").addEventListener("submit", async e => {
-  e.preventDefault(); const f = e.target, st = $("status-pedido");
-  if(f.site.value) return;
-  if(!db){ st.textContent = "Não foi possível enviar o pedido agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
-  if(limitar("pedido")){ st.textContent = "Aguarde um instante antes de enviar outro pedido."; return; }
-  const {error} = await db.from("song_requests").insert({song: f.song.value.trim(), artist: f.artist.value.trim() || null, name: f.nome.value.trim() || null});
-  if(error){ console.error(error); st.textContent = "Não foi possível enviar o pedido. Tente de novo em instantes."; return; }
-  f.reset(); st.textContent = "Pedido enviado. Valeu!";
+ligarFormulario($("form-pedido"), {
+  status: $("status-pedido"), chave: "pedido", ms: 30000, tabela: "song_requests",
+  validar: f => preenchido(f.song.value) ? "" : "Escreva o nome da música.",
+  dados: f => ({song: f.song.value.trim(), artist: f.artist.value.trim() || null, name: f.nome.value.trim() || null}),
+  sucesso: "Pedido enviado. Valeu!",
+  falha: "Não foi possível enviar o pedido. Tente de novo em instantes."
 });
 
 // Lista de avisos
-$("form-avisos").addEventListener("submit", async e => {
-  e.preventDefault(); const f = e.target, st = $("status-avisos");
-  if(f.site.value) return;
-  if(!db){ st.textContent = "Não foi possível enviar o cadastro agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
-  if(limitar("avisos")){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
-  const {error} = await db.from("subscribers").insert({contact: f.contato.value.trim()});
-  if(error){ console.error(error); st.textContent = "Não foi possível cadastrar. Tente de novo em instantes."; return; }
-  f.reset(); st.textContent = "Pronto! Você vai receber os avisos dos próximos shows.";
+ligarFormulario($("form-avisos"), {
+  status: $("status-avisos"), chave: "avisos", ms: 30000, tabela: "subscribers",
+  validar: f => f.contato.value.trim().length >= 5 ? "" : "Informe um e-mail ou WhatsApp válido.",
+  dados: f => ({contact: f.contato.value.trim()}),
+  sucesso: "Pronto! Você vai receber os avisos dos próximos shows.",
+  falha: "Não foi possível cadastrar. Tente de novo em instantes."
 });
 
 // Pedido de proposta (os detalhes do evento vão junto na mensagem)
-$("form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const st = $("status"), f = e.target;
-  if(f.site.value) return;
-  if(!db){ st.textContent = "Não foi possível enviar a mensagem agora. Tente de novo em instantes ou chame a banda no WhatsApp."; return; }
-  if(limitar("contato", 20000)){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
-  const partes = [];
-  if(f.data.value) partes.push("Data do evento: " + dataBR(f.data.value,{day:"2-digit",month:"2-digit",year:"numeric"}));
-  if(f.cidade.value.trim()) partes.push("Cidade: " + f.cidade.value.trim());
-  if(f.tipo.value) partes.push("Tipo de evento: " + f.tipo.value);
-  const msg = (partes.join("\n") + (partes.length && f.message.value.trim() ? "\n\n" : "") + f.message.value.trim()).trim() || "(sem detalhes)";
-  const {error} = await db.from("messages").insert({name: f.name.value.trim(), email: f.email.value.trim(), message: msg});
-  if(error){ console.error(error); st.textContent = "Não foi possível enviar. Tente de novo em instantes."; return; }
-  f.reset(); st.textContent = "Mensagem enviada. Respondemos em breve!";
+ligarFormulario($("form"), {
+  status: $("status"), chave: "contato", ms: 20000, tabela: "messages",
+  validar: f => !preenchido(f.name.value) ? "Informe seu nome." : !preenchido(f.email.value) ? "Informe seu e-mail." : "",
+  dados: f => {
+    const partes = [];
+    if(f.data.value) partes.push("Data do evento: " + dataBR(f.data.value,{day:"2-digit",month:"2-digit",year:"numeric"}));
+    if(f.cidade.value.trim()) partes.push("Cidade: " + f.cidade.value.trim());
+    if(f.tipo.value) partes.push("Tipo de evento: " + f.tipo.value);
+    const msg = (partes.join("\n") + (partes.length && f.message.value.trim() ? "\n\n" : "") + f.message.value.trim()).trim() || "(sem detalhes)";
+    return {name: f.name.value.trim(), email: f.email.value.trim(), message: msg};
+  },
+  sucesso: "Mensagem enviada. Respondemos em breve!",
+  falha: "Não foi possível enviar. Tente de novo em instantes."
 });
 </script>
 <script>
