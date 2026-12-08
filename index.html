@@ -310,6 +310,101 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
   .logo,.cam,.cam .pulso,.cam .pulso>i{animation:none}
   html{scroll-behavior:auto}.foto img{transition:none}
 }
+
+/* =====================================================================
+   SELO ALQUÍMICO: estrutura padrão de todas as seções do corpo
+   cada seção = um selo (mesma largura, bordas esfumadas, cantos de ouro)
+   cabeçalho padrão: título > linha ouro/sangue > texto de abertura
+   sub-blocos (formulários) separados pelo sinete (círculo + triângulo)
+   ===================================================================== */
+:root{--selo-ouro:#d8a64a;--selo-tinta:#efe3cc;--selo-apagado:#cbbda6;--selo-fundo:rgba(6,2,2,.86);--selo-linha:rgba(216,166,74,.22);
+  --canto-tl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-tr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%2864%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-bl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%280%2064%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--canto-br:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.2%22%3E%3Cg%20transform%3D%22translate%2864%2064%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M3%2046V3h43%22%2F%3E%3Cpath%20d%3D%22M10%2034V10h24%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M46%200l3%203-3%203-3-3zM0%2046l3%203%203-3-3-3z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M18%2022%2022%2015%2026%2022Z%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--sinete:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%2022%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M0%2011H86M134%2011H220%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2211%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M110%202.5%20117.4%2015.3H102.6Z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2211%22%20r%3D%221.6%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M92%2011l-4-3v6zM128%2011l4-3v6z%22%20fill%3D%22%23d8a64a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
+section{padding:2.2rem 0}
+.wrap.selo{position:relative;isolation:isolate;max-width:68rem;width:calc(100% - 2rem);margin:0 auto;
+  padding:clamp(2.6rem,5vw,4.2rem) clamp(1.4rem,5.5vw,4.4rem) clamp(2.4rem,4.5vw,3.6rem);
+  font-size:clamp(1.12rem,1rem + .42vw,1.38rem);line-height:1.55;letter-spacing:.02em;color:var(--selo-tinta)}
+/* fundo escuro com bordas esfumadas: as escamas somem aos poucos por trás do texto */
+.wrap.selo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--selo-fundo);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 3.5rem,#000 calc(100% - 3.5rem),transparent),linear-gradient(180deg,transparent,#000 3rem,#000 calc(100% - 3rem),transparent);
+  -webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 3.5rem,#000 calc(100% - 3.5rem),transparent),linear-gradient(180deg,transparent,#000 3rem,#000 calc(100% - 3rem),transparent);mask-composite:intersect}
+/* os quatro cantos de ouro */
+.wrap.selo::after,.moldura::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--canto-tl) top left/var(--c,62px) no-repeat,var(--canto-tr) top right/var(--c,62px) no-repeat,var(--canto-bl) bottom left/var(--c,62px) no-repeat,var(--canto-br) bottom right/var(--c,62px) no-repeat}
+.selo p,.selo li{text-shadow:0 1px 2px #000}
+/* cabeçalho padrão */
+.selo h2{font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.05;margin-bottom:1.4rem;color:var(--osso)}
+.selo h2::after{width:9rem;height:2px;margin-top:1rem;background:linear-gradient(90deg,var(--selo-ouro),#a0281a 45%,transparent)}
+.selo .sub{font-size:1em;color:var(--selo-apagado);margin:0 0 2.2rem;max-width:44rem}
+.selo p{margin-bottom:1em}
+/* sinete entre sub-blocos */
+.selo .mini{margin-top:2.6rem;padding-top:0;border:0}
+.selo .mini::before{content:"";display:block;width:220px;height:22px;margin:0 auto 2.2rem;background:var(--sinete) center/contain no-repeat}
+.selo .mini h3{font-size:1.55em;line-height:1.1;margin-bottom:.4rem}
+.selo .mini .sub{margin:0 0 1.4rem!important}
+/* formulários */
+.selo label{font-size:.82em;letter-spacing:.08em;color:var(--selo-apagado);gap:.45rem}
+.selo input,.selo textarea,.selo select{font-size:1.05rem;color:var(--selo-tinta);background:rgba(0,0,0,.55);border:1px solid var(--selo-linha);padding:.8rem .9rem;border-radius:0}
+.selo input:focus,.selo textarea:focus,.selo select:focus{outline:none;border-color:var(--selo-ouro);box-shadow:0 0 0 3px rgba(216,166,74,.15)}
+.selo .mini form{gap:1rem 1.1rem}
+.selo .mini .aceite{font-size:.8em;line-height:1.45;color:var(--selo-apagado)}
+.selo .btn{font-size:1rem}
+/* moldura das fotos */
+.moldura{position:relative;padding:14px;--c:48px}
+.moldura .foto{border:1px solid rgba(216,166,74,.6);width:100%}
+/* SOBRE */
+.sobre .wrap.selo{display:grid;grid-template-columns:1fr minmax(15rem,22rem);gap:clamp(2rem,4vw,4rem);align-items:center}
+.sobre .selo p:first-of-type::first-letter{float:left;font:400 4.2em/.78 var(--disp);color:#e02a1c;margin:.06em .14em 0 0;text-shadow:0 0 22px rgba(224,42,28,.55),0 0 1px #f6dc8f}
+.sobre .selo p+p::before{content:"";display:block;width:200px;height:20px;margin:1.6rem 0 1.6rem;background:var(--sinete) left center/contain no-repeat}
+/* REPERTÓRIO: duas colunas, lado A e lado B */
+.selo .repertorio{columns:2 18rem;column-gap:3.5rem;margin:0}
+.selo .repertorio li{display:grid;grid-template-columns:2.8rem 1fr;column-gap:.6rem;align-items:baseline;padding:.75rem 0;border-bottom:1px solid var(--selo-linha)}
+.selo .repertorio .n{font-size:.8em;color:var(--selo-ouro);letter-spacing:.06em}
+.selo .repertorio .t{font-size:1.2em;line-height:1.2}
+.selo .repertorio small{grid-column:2;font-size:.8em;color:var(--selo-apagado);letter-spacing:.05em}
+.selo .repertorio .pontos{display:none}
+/* SHOWS e ENSAIOS: placas com data em destaque */
+.selo .shows li,.selo .cards li{background:rgba(12,4,4,.7);border:1px solid var(--selo-linha);border-radius:0;box-shadow:inset 0 0 0 4px rgba(6,2,2,.9),inset 0 0 0 5px rgba(216,166,74,.1)}
+.selo .shows li{grid-template-columns:5.5rem 1fr auto;padding:1.1rem 1.4rem;margin-bottom:1rem}
+.selo .data{border-right:1px solid var(--selo-linha);padding:0 1.2rem 0 0}
+.selo .data b{font-size:2.6em;color:var(--selo-ouro);line-height:1}
+.selo .data small{font-size:.75em;color:var(--selo-apagado)}
+.selo .shows .t,.selo .cards .t{font-size:1.35em;line-height:1.2}
+.selo .shows small.local,.selo .cards small{font-size:.82em;color:var(--selo-apagado);display:block;margin-top:.2rem}
+.selo .acoes-show{font-size:.8em}
+.selo .cards{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.1rem}
+.selo .cards li{padding:1.3rem 1.4rem 1.2rem 3.4rem;position:relative}
+.selo .cards li::before{content:"";position:absolute;left:1.2rem;top:1.45rem;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d8a64a%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M12%203%2021%2019H3Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;opacity:.9}
+.selo .cards .d{font-size:.8em;color:var(--selo-ouro);letter-spacing:.06em;font-weight:400}
+.selo .vazio{color:var(--selo-apagado);font-size:.95em}
+/* GALERIA */
+.selo .galeria{grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.5vw,2rem)}
+.selo .galeria .foto{aspect-ratio:4/5}
+/* INTEGRANTES, LOCAIS, DEPOIMENTOS (aparecem quando têm conteúdo) */
+.selo .equipe .retrato{border-color:rgba(216,166,74,.5)}
+.selo .equipe b{font-size:1.2em}
+.selo .locais li{border-color:var(--selo-linha);background:rgba(12,4,4,.6);font-size:1em}
+.selo .depoimentos li{background:rgba(12,4,4,.7);border-color:var(--selo-linha)}
+/* CONTATO */
+.contato{background:none}
+.contato .wrap.selo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:start}
+.contato .selo form{max-width:none}
+.contato .selo h2{font-size:clamp(2.2rem,3.8vw,3.4rem);white-space:nowrap}
+@media(max-width:420px){.contato .selo h2{white-space:normal}}
+.contato .selo .sub a{color:var(--selo-ouro)}
+/* RODAPÉ */
+footer{border-top:0;padding:2rem 0 3rem}
+footer::before{content:"";display:block;width:220px;height:22px;margin:0 auto 1.8rem;background:var(--sinete) center/contain no-repeat}
+/* celular */
+@media(max-width:760px){
+  .wrap.selo{width:calc(100% - 1rem);--c:44px}
+  .sobre .wrap.selo,.contato .wrap.selo{grid-template-columns:1fr}
+  .sobre .moldura{max-width:22rem}
+  .selo .shows li{grid-template-columns:4.4rem 1fr;padding:1rem}
+  .selo .shows li>:last-child{grid-column:1/-1}
+  .selo .galeria{grid-template-columns:1fr}
+  .moldura{--c:40px}
+}
+
 /* ===== telas de toque (Android, iPhone, tablets): animações leves, só com transformação e opacidade ===== */
 @media (hover:none),(pointer:coarse){
   .hero::before{animation:none}
@@ -348,26 +443,26 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
-<section id="sobre" class="sobre papel"><div class="wrap">
+<section id="sobre" class="sobre papel"><div class="wrap selo">
   <div>
     <h2>Sobre a banda</h2>
     <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
     <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
   </div>
-  <button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo"></button>
+  <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo"></button></div>
 </div></section>
 
 <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
 
 <div id="bloco-integrantes" hidden>
-  <section id="integrantes"><div class="wrap">
+  <section id="integrantes"><div class="wrap selo">
     <h2>Integrantes</h2>
     <ul class="equipe" id="equipe"></ul>
   </div></section>
   <div class="divisor"><img src="assets/roda.png" alt=""></div>
 </div>
 
-<section id="repertorio"><div class="wrap">
+<section id="repertorio"><div class="wrap selo">
   <h2>Repertório</h2>
   <p class="sub">Lado A e lado B, como em um disco.</p>
   <ul class="repertorio" id="lista-repertorio"><li class="vazio">Carregando&hellip;</li></ul>
@@ -387,7 +482,7 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
-<section id="shows" class="papel"><div class="wrap">
+<section id="shows" class="papel"><div class="wrap selo">
   <h2>Shows</h2>
   <ul class="shows" id="lista-shows"><li class="vazio">Carregando&hellip;</li></ul>
   <div class="mini">
@@ -405,14 +500,14 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
 
-<section id="ensaios"><div class="wrap">
+<section id="ensaios"><div class="wrap selo">
   <h2>Ensaios</h2>
   <ul class="cards" id="lista-ensaios"><li class="vazio">Carregando&hellip;</li></ul>
 </div></section>
 
 <div id="bloco-vivo" hidden>
   <div class="divisor"><img src="assets/roda.png" alt=""></div>
-  <section id="ao-vivo"><div class="wrap">
+  <section id="ao-vivo"><div class="wrap selo">
     <h2>Ao vivo</h2>
     <div class="videos" id="videos"></div>
   </div></section>
@@ -420,7 +515,7 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div id="bloco-locais" hidden>
   <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-  <section id="locais"><div class="wrap">
+  <section id="locais"><div class="wrap selo">
     <h2>Já tocamos em</h2>
     <ul class="locais" id="lista-locais"></ul>
   </div></section>
@@ -428,7 +523,7 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div id="bloco-depoimentos" hidden>
   <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-  <section id="depoimentos"><div class="wrap">
+  <section id="depoimentos"><div class="wrap selo">
     <h2>Quem já contratou</h2>
     <ul class="depoimentos" id="lista-depoimentos"></ul>
   </div></section>
@@ -436,17 +531,17 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
 
-<section id="galeria" class="papel"><div class="wrap larga">
+<section id="galeria" class="papel"><div class="wrap selo">
   <h2>Galeria</h2>
   <div class="galeria">
-    <button class="foto" type="button" data-zoom><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy"></button>
-    <button class="foto" type="button" data-zoom><img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados" loading="lazy"></button>
+    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy"></button></div>
+    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados" loading="lazy"></button></div>
   </div>
 </div></section>
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
-<section id="contato" class="contato"><div class="wrap">
+<section id="contato" class="contato"><div class="wrap selo">
   <div>
     <h2>Contrate a banda</h2>
     <p class="sub">Bares, festas, festivais e eventos privados. Conte a data, o local e o tipo de evento, que respondemos com a proposta.</p>
