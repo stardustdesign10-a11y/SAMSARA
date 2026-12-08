@@ -6,9 +6,12 @@
 <title>Samsara Band | Press kit</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BreatheFire.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--fundo:#0d0404;--painel:#170707;--linha:#3a1210;--sangue:#9b0d06;--brasa:#d3392b;--osso:#d8d0c4;--cinza:#8d8179;--serif:"IM Fell DW Pica",Georgia,serif;--sans:"Karla",system-ui,sans-serif}
+@font-face{font-family:"Breathe Fire";src:url(assets/fonts/BreatheFire.woff2) format("woff2");font-display:swap}
+
+:root{--fundo:#0d0404;--painel:#170707;--linha:#3a1210;--sangue:#9b0d06;--brasa:#d3392b;--osso:#d8d0c4;--cinza:#8d8179;--serif:"Breathe Fire",Georgia,serif;--sans:"Breathe Fire",Georgia,serif}
+html{font-synthesis:none}
 *{box-sizing:border-box;margin:0}
 body{background:var(--fundo);color:var(--osso);font:1.05rem/1.65 var(--sans)}
 a{color:var(--brasa)}
