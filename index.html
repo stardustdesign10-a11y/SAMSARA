@@ -615,12 +615,24 @@ function preencher(ul, itens, vazio, montar){
 }
 function botao(texto, href, cls){ const a=el("a",texto,"btn"+(cls?" "+cls:"")); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
 function dataBR(iso, opc){ return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR", opc); }
+// SAM-007: "hoje" é a data civil em Brasília (onde a banda toca), não a data UTC.
+// Antes, às 21h do dia do show o UTC já era o dia seguinte e o show sumia do site.
+const FUSO_BANDA = "America/Sao_Paulo";
+function hojeISO(agora = new Date()){
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone: FUSO_BANDA, year:"numeric", month:"2-digit", day:"2-digit"}).format(agora); }
+  catch(e){ const d = agora; return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+}
+// diferença em dias entre duas datas "AAAA-MM-DD", sem horário nem fuso
+function diasEntre(deISO, ateISO){
+  const u = iso => { const [a,m,d] = iso.split("-").map(Number); return Date.UTC(a, m-1, d); };
+  return Math.round((u(ateISO) - u(deISO)) / 86400000);
+}
+function somarDias(iso, n){ const [a,m,d] = iso.split("-").map(Number); return new Date(Date.UTC(a, m-1, d+n)).toISOString().slice(0,10); }
 
 const mapa = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.venue + ", " + s.city);
 function baixarICS(s){
   const esc = t => String(t).replace(/([,;])/g,"\\$1").replace(/\n/g," ");
-  const ini = s.date.replace(/-/g,""), fim = new Date(s.date+"T12:00:00"); fim.setDate(fim.getDate()+1);
-  const f = fim.getFullYear() + String(fim.getMonth()+1).padStart(2,"0") + String(fim.getDate()).padStart(2,"0");
+  const ini = s.date.replace(/-/g,""), f = somarDias(s.date, 1).replace(/-/g,"");
   const txt = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Samsara//Site//PT","BEGIN:VEVENT",
     "UID:"+ini+"-"+Math.random().toString(36).slice(2)+"@samsara","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),
     "DTSTART;VALUE=DATE:"+ini,"DTEND;VALUE=DATE:"+f,"SUMMARY:"+esc("Samsara ao vivo - "+s.venue),"LOCATION:"+esc(s.venue+", "+s.city),
@@ -636,8 +648,7 @@ function acoesShow(s){
 }
 function mostrarProximo(s){
   if(!s) return;
-  const hoje0 = new Date(new Date().toDateString() + " 12:00:00");
-  const dias = Math.round((new Date(s.date+"T12:00:00") - hoje0) / 86400000);
+  const dias = diasEntre(hojeISO(), s.date);
   const quando = dias <= 0 ? "hoje" : dias === 1 ? "amanhã" : "em " + dias + " dias";
   const box = $("proximo"); box.replaceChildren();
   const q = el("p",null,"q"); q.append(el("b","Próximo show"), document.createTextNode(" · " + dataBR(s.date,{day:"2-digit",month:"long"}) + " · " + quando));
@@ -668,7 +679,7 @@ async function carregar(tabela, ordem){
     if(art(f)) li.append(el("small", art(f))); return li;
   });
 
-  const hoje = new Date().toISOString().slice(0,10);
+  const hoje = hojeISO();
   const shows = await carregar("shows","date");
   const futuros = shows.filter(s => s.date >= hoje); mostrarProximo(futuros[0]);
   preencher($("lista-shows"), futuros, "Nenhum show marcado por enquanto.", s => {
