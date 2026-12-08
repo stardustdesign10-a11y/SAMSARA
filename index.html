@@ -233,6 +233,38 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 @keyframes estrela{0%{opacity:0;transform:rotate(-60deg) scale(1.5)}35%{opacity:1;transform:rotate(-60deg) scale(1)}100%{transform:none}}
 @keyframes aparece{from{opacity:0}}
 @keyframes brota{from{opacity:0;transform:scale(0) rotate(-120deg)}}
+/* bala de luz: depois que o ouroboros se fecha, um brilho vermelho fica dando voltas no anel dourado (r = 256 da roda)
+   e, junto com ele, um feixe percorre todas as linhas do selo (camadas .luz, recortadas no formato da geometria) */
+#roda .bala{position:absolute;left:50%;top:50%;width:51.2%;aspect-ratio:1;translate:-50% -50%;opacity:0;pointer-events:none;
+  animation:luz-entra 1s ease-out calc(var(--t0) + 2.5s) both,volta var(--volta) linear calc(var(--t0) + 2.5s) infinite}
+#roda .bala i{position:absolute;display:block}
+#roda .rastro{inset:0;border-radius:50%;
+  background:conic-gradient(transparent 0 64%,rgba(160,20,12,.22) 76%,rgba(224,42,28,.72) 93%,rgba(255,140,110,1) 99.3%,transparent 99.6%);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 97.8%,#000 98.6%,#000 99.6%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 97.8%,#000 98.6%,#000 99.6%,transparent 100%)}
+#roda .aura{inset:-9%;border-radius:50%;opacity:.55;
+  background:conic-gradient(transparent 0 80%,rgba(179,18,12,.22) 92%,rgba(224,42,28,.6) 99.4%,transparent 99.7%);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 72%,#000 91.6%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 72%,#000 91.6%,transparent 100%)}
+#roda .ponta{left:50%;top:0;width:11%;height:2.6%;translate:-58% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,#fff7f0 0,rgba(255,150,120,.95) 22%,rgba(224,42,28,.45) 55%,transparent 100%)}
+#roda .ponta::after{content:"";position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(224,42,28,.28),rgba(224,42,28,.08) 55%,transparent)}
+@keyframes volta{from{transform:rotate(-95deg)}to{transform:rotate(265deg)}}
+@keyframes luz-entra{from{opacity:0}to{opacity:1}}
+/* cada camada gira junto com a sua roda (c1 ou c2); a .contra desfaz esse giro, então o feixe fica alinhado com a bala */
+#roda{--volta:2.8s}
+#roda .luz{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask-image:var(--mascara);mask-image:var(--mascara);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#roda .l1{animation:luz-entra 1.2s ease-out calc(var(--t0) + 2.5s) both,horario 420s linear infinite}
+#roda .l2{animation:luz-entra 1.2s ease-out calc(var(--t0) + 2.5s) both,horario 300s linear infinite reverse}
+#roda .contra{position:absolute;inset:0}
+#roda .l1 .contra{animation:horario 420s linear infinite reverse}
+#roda .l2 .contra{animation:horario 300s linear infinite}
+#roda .feixe{position:absolute;inset:0;display:block;
+  background:conic-gradient(transparent 0 70%,rgba(140,14,8,.35) 82%,rgba(224,42,28,.85) 95%,rgba(255,170,140,1) 99.4%,transparent 99.8%);
+  animation:volta var(--volta) linear calc(var(--t0) + 2.5s) infinite}
+/* fora da tela, a luz pausa (não gasta bateria); em telas de toque fica só a camada principal, mais leve */
+.hero.parado #roda .luz,.hero.parado #roda .contra,.hero.parado #roda .feixe,.hero.parado #roda .bala{animation-play-state:paused}
+@media (hover:none),(pointer:coarse){#roda .l2{display:none}}
+@media(prefers-reduced-motion:reduce){#roda .bala,#roda .luz{display:none}}
 /* quando o ouroboros se fecha, a geometria acende por um instante */
 #roda{animation:acende 1.6s ease-out calc(var(--t0) + 1.9s) both}
 @keyframes acende{0%,100%{filter:none}25%{filter:brightness(2.2) saturate(1.4)}}
@@ -500,7 +532,7 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 <header class="hero" id="topo">
   <h1 class="sr-only">Samsara, banda cover de rock</h1>
   <div class="palco">
-    <div id="roda" aria-hidden="true"><svg class="c1" viewBox="-500 -500 1000 1000"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#f6dc8f"/><stop offset=".18" stop-color="#d8a64a"/><stop offset=".34" stop-color="#a0281a"/><stop offset=".5" stop-color="#e02a1c"/><stop offset=".66" stop-color="#ffd27a"/><stop offset=".82" stop-color="#b8862c"/><stop offset="1" stop-color="#f6dc8f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g></svg><svg class="c2" viewBox="-500 -500 1000 1000"><g id="r2"></g></svg></div>
+    <div id="roda" aria-hidden="true"><svg class="c1" viewBox="-500 -500 1000 1000"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#f6dc8f"/><stop offset=".18" stop-color="#d8a64a"/><stop offset=".34" stop-color="#a0281a"/><stop offset=".5" stop-color="#e02a1c"/><stop offset=".66" stop-color="#ffd27a"/><stop offset=".82" stop-color="#b8862c"/><stop offset="1" stop-color="#f6dc8f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g></svg><svg class="c2" viewBox="-500 -500 1000 1000"><g id="r2"></g></svg><div class="luz l1"><div class="contra"><i class="feixe"></i></div></div><div class="luz l2"><div class="contra"><i class="feixe"></i></div></div><div class="bala"><i class="rastro"></i><i class="aura"></i><i class="ponta"></i></div></div>
     <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div></div>
   </div>
   <div class="faixa-hero">
@@ -968,6 +1000,14 @@ for(const k of ["instagram","youtube","spotify","whatsapp","email"]){
   }
   b += G("tri2", poli([30,150,270].map(v=>P(440,v)),"fl") + poli([90,210,330].map(v=>P(440,v)),"fl"));
   $("r1").innerHTML = a; $("r2").innerHTML = b;
+  // máscara das camadas de luz: as mesmas linhas, um pouco mais grossas, em branco
+  const mascara = g => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" fill="none" stroke="#fff" stroke-width="2.6">' + g.replace(/ class="[^"]*"/g, "").replace(/ style="[^"]*"/g, "") + '</svg>') + '")';
+  document.querySelector("#roda .l1").style.setProperty("--mascara", mascara(a));
+  document.querySelector("#roda .l2").style.setProperty("--mascara", mascara(b));
+  if("IntersectionObserver" in window){
+    const hero = document.querySelector(".hero");
+    new IntersectionObserver(([e]) => hero.classList.toggle("parado", !e.isIntersecting)).observe(hero);
+  }
 })();
 
 // Menu do celular
