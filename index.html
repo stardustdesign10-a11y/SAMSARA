@@ -195,34 +195,52 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 .menu{font:400 1rem var(--sans);letter-spacing:.12em;text-transform:none;border-color:rgba(216,210,196,.4)}
 .fita{display:none}
 /* ---------- abertura ---------- */
-.hero{--t0:1.5s;--L:min(66vmin,600px);position:relative;overflow:hidden;min-height:calc(100svh - 3.4rem);display:grid;grid-template-rows:1fr auto;background:radial-gradient(80% 75% at 50% 42%,transparent 0,rgba(0,0,0,.5) 68%,#000 100%)}
+.hero{--t0:1.6s;--L:min(66vmin,600px);position:relative;overflow:hidden;min-height:calc(100svh - 3.4rem);display:grid;grid-template-rows:1fr auto;background:radial-gradient(80% 75% at 50% 42%,transparent 0,rgba(0,0,0,.5) 68%,#000 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.3;background:linear-gradient(115deg,#ff3b2a,#9a0f33,#c4160d,#ff7a4d,#6e0814,#ff3b2a) 0 0/300% 100%;-webkit-mask:url(assets/escamas-mascara.png) 0 0/460px,radial-gradient(60% 55% at 50% 45%,#000,transparent);-webkit-mask-composite:source-in;mask:url(assets/escamas-mascara.png) 0 0/460px,radial-gradient(60% 55% at 50% 45%,#000,transparent);mask-composite:intersect;animation:reflexo 20s linear infinite}
 @keyframes reflexo{to{background-position:300% 0}}
 .palco{position:relative;z-index:2;display:grid;place-items:center;padding:2rem 0 1rem}
-#roda{position:absolute;left:50%;top:50%;width:calc(var(--L)*2.1);aspect-ratio:1;translate:-50% -50%;fill:none;stroke:var(--ouro);stroke-width:1.1;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 0,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 0,#000 50%,transparent 70%)}
-#roda .d{stroke-dasharray:1;stroke-opacity:.34;animation:traco 2.2s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.1s + var(--i)*.16s)}
-#roda .fl{stroke-opacity:.22}
-#roda .es{stroke-opacity:.4}
-#roda .se{stroke-opacity:.32}
-#roda .pt{fill:var(--ouro);fill-opacity:.55;stroke:none;animation:ponto 1s ease-out both;animation-delay:calc(.1s + var(--i)*.16s)}
-@keyframes ponto{from{opacity:0;transform:scale(0)}}
-#roda .pt{transform-box:fill-box;transform-origin:center}
-@keyframes traco{from{stroke-dashoffset:1}}
+#roda{position:absolute;left:50%;top:50%;width:calc(var(--L)*2.1);aspect-ratio:1;translate:-50% -50%;fill:none;stroke:url(#iri);stroke-width:1.3;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 0,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 0,#000 50%,transparent 70%)}
+/* geometria iridescente: o traço usa um gradiente "óleo na água" que gira devagar */
+#roda .ln{stroke-opacity:.42}
+#roda .fl{stroke-opacity:.3}
+#roda .es{stroke-opacity:.55}
+#roda .se{stroke-opacity:.45}
+#roda .pt{fill:url(#iri);fill-opacity:.8;stroke:none}
+/* entrada da geometria: construída do centro para fora, como num traçado de compasso */
+#roda .gp{transform-origin:0 0;animation:var(--an) var(--du,1.8s) cubic-bezier(.2,.8,.2,1) var(--dl) both}
+#roda .aneis{--an:expande;--dl:.1s}
+#roda .flor{--an:floresce;--dl:.4s;--du:2.2s}
+#roda .tri-a{--an:triangulo;--dl:.9s}
+#roda .tri-b{--an:estrela;--dl:.9s;--du:2.3s}
+#roda .hexa{--an:aparece;--dl:1.7s}
+#roda .tri2{--an:triangulo;--dl:1.9s}
+#roda .semente,#roda .no{transform-box:fill-box;transform-origin:center}
+#roda .semente{--an:brota;--dl:calc(1.5s + var(--k)*.12s);--du:1.4s}
+#roda .no{--an:brota;--dl:calc(1.9s + var(--k)*.08s);--du:.9s}
+@keyframes expande{from{opacity:0;transform:scale(.15)}}
+@keyframes floresce{from{opacity:0;transform:rotate(-140deg) scale(.45)}}
+@keyframes triangulo{from{opacity:0;transform:scale(1.5)}}
+@keyframes estrela{0%{opacity:0;transform:rotate(-60deg) scale(1.5)}35%{opacity:1;transform:rotate(-60deg) scale(1)}100%{transform:none}}
+@keyframes aparece{from{opacity:0}}
+@keyframes brota{from{opacity:0;transform:scale(0) rotate(-120deg)}}
+/* quando o ouroboros se fecha, a geometria acende por um instante */
+#roda{animation:acende 1.6s ease-out calc(var(--t0) + 1.9s) both}
+@keyframes acende{0%,100%{filter:none}25%{filter:brightness(2.2) saturate(1.4)}}
 #r1{transform-origin:0 0;animation:horario 420s linear infinite}
 #r2{transform-origin:0 0;animation:horario 300s linear infinite reverse}
 @keyframes horario{to{transform:rotate(360deg)}}
 /* logo iridescente, sem brilho: as cores deslizam sobre as escamas como numa cobra de verdade */
 .logo{position:relative;z-index:2;width:var(--L);filter:none;animation:none}
 .cam img{opacity:0}
-/* entrada: a serpente nasce do centro da geometria girando, um anel de energia se expande e o nome se condensa da névoa */
-.anel{animation:serpente 2.4s cubic-bezier(.16,1,.3,1) var(--t0) both,rodar 36s linear calc(var(--t0) + 2.4s) infinite}
-@keyframes serpente{0%{opacity:0;transform:rotate(-260deg) scale(.35);filter:blur(14px) brightness(2.2)}45%{opacity:1;filter:blur(2px) brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
+/* entrada: o ouroboros chega de fora, enorme e enevoado, girando ao contrário, e se fecha em volta do centro; ao travar, solta uma onda de energia */
+.anel{animation:serpente 2.2s cubic-bezier(.7,0,.25,1) var(--t0) both,rodar 36s linear calc(var(--t0) + 2.2s) infinite}
+@keyframes serpente{0%{opacity:0;transform:rotate(150deg) scale(2.1);filter:blur(18px) drop-shadow(0 0 0 rgba(224,42,28,0))}50%{opacity:.85;filter:blur(5px) drop-shadow(0 0 30px rgba(224,42,28,.9))}86%{opacity:1;transform:rotate(-5deg) scale(.96);filter:blur(0) drop-shadow(0 0 26px rgba(255,60,40,.9))}100%{opacity:1;transform:none;filter:none}}
 .logo::before,.logo::after{content:"";position:absolute;left:51.8%;top:50.3%;width:86%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;pointer-events:none;opacity:0}
-.logo::before{border:2px solid rgba(255,90,60,.85);box-shadow:0 0 28px rgba(224,42,28,.7),inset 0 0 28px rgba(224,42,28,.5);animation:onda 1.6s cubic-bezier(.2,.6,.3,1) calc(var(--t0) + 1s) both}
-.logo::after{background:radial-gradient(circle,rgba(255,120,80,.45),rgba(224,42,28,.18) 40%,transparent 68%);animation:clarao 1.8s ease-out calc(var(--t0) + .9s) both}
+.logo::before{border:2px solid rgba(255,90,60,.85);box-shadow:0 0 28px rgba(224,42,28,.7),inset 0 0 28px rgba(224,42,28,.5);animation:onda 1.6s cubic-bezier(.2,.6,.3,1) calc(var(--t0) + 1.9s) both}
+.logo::after{background:radial-gradient(circle,rgba(255,120,80,.45),rgba(224,42,28,.18) 40%,transparent 68%);animation:clarao 1.8s ease-out calc(var(--t0) + 1.85s) both}
 @keyframes onda{0%{opacity:0;scale:.55}15%{opacity:1}100%{opacity:0;scale:1.9}}
 @keyframes clarao{0%{opacity:0;scale:.4}25%{opacity:1}100%{opacity:0;scale:1.3}}
-.texto{transform-origin:51.8% 51%;transform:scale(1.2);animation:nome 2s cubic-bezier(.2,.7,.2,1) calc(var(--t0) + 1.5s) both}
+.texto{transform-origin:51.8% 51%;transform:scale(1.2);animation:nome 2s cubic-bezier(.2,.7,.2,1) calc(var(--t0) + 2s) both}
 @keyframes nome{0%{opacity:0;transform:scale(1.55);filter:blur(12px)}60%{opacity:1}100%{opacity:1;transform:scale(1.2);filter:none}}
 .anel .pulso{opacity:1;background:conic-gradient(from calc(var(--a) + 30deg) at 51.8% 50.3%,transparent 0 10%,rgba(255,226,214,.3) 13%,transparent 17%,transparent 58%,rgba(255,226,214,.22) 61%,transparent 65%),conic-gradient(from var(--a) at 51.8% 50.3%,#6e0814,#c4160d,#ff3b2a,#ff7a4d,#c4160d,#9a0f33,#4a050f,#a50f0d,#ff4a30,#6e0814);animation:girar 22s linear infinite reverse}
 .texto .pulso{opacity:1;background:linear-gradient(100deg,#9e1a10,#d94a32,#b8735c,#c22a19,#e06a4c,#8c140c,#9e1a10) 0 0/300% 100%;animation:perola 12s linear infinite}
@@ -301,7 +319,7 @@ footer{border-top:1px solid rgba(216,210,196,.22);font:400 .95rem var(--sans);le
 
 <header class="hero" id="topo">
   <div class="palco">
-    <svg id="roda" viewBox="-500 -500 1000 1000" aria-hidden="true"><g id="r1"></g><g id="r2"></g></svg>
+    <svg id="roda" viewBox="-500 -500 1000 1000" aria-hidden="true"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#ff4a32"/><stop offset=".18" stop-color="#ffb04a"/><stop offset=".34" stop-color="#f2e6a6"/><stop offset=".5" stop-color="#55dcc8"/><stop offset=".66" stop-color="#7b6cff"/><stop offset=".82" stop-color="#e14ccf"/><stop offset="1" stop-color="#ff4a32"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g><g id="r2"></g></svg>
     <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"></span></div></div>
   </div>
   <div class="faixa-hero">
@@ -620,31 +638,30 @@ for(const k of ["instagram","youtube","spotify","whatsapp","email"]){
   $("social").append(a);
 }
 
-// Geometria sagrada em volta da logo, em fios de ouro:
-// corrente de 18 círculos (flor da vida), estrela de seis pontas (hexagrama) com o hexágono de Metatron,
-// e seis sementes da vida. Duas camadas giram em sentidos opostos. Nada passa por dentro do ouroboros.
+// Geometria sagrada em volta da logo, com traço iridescente:
+// anéis, corrente de 18 círculos (flor da vida), estrela de seis pontas que se abre a partir de um triângulo,
+// hexágono de Metatron e seis sementes da vida. Duas camadas giram em sentidos opostos. Nada passa por dentro do ouroboros.
 (function(){
   const P = (r,a) => [r*Math.cos((a-90)*Math.PI/180), r*Math.sin((a-90)*Math.PI/180)];
   const f = n => n.toFixed(1);
-  const d = (el,g,c="") => el.replace("/>", ' class="d '+c+'" pathLength="1" style="--i:'+g+'"/>');
-  const C = (r,x=0,y=0) => '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'"/>';
-  const poli = (pts) => '<path d="M'+pts.map(p=>f(p[0])+' '+f(p[1])).join('L')+'Z"/>';
-  let a = "", b = "";
-  // camada 1
-  a += d(C(250),0) + d(C(256),0);
-  for(let k=0;k<18;k++){ const [x,y] = P(332,k*20); a += d(C(82,x,y),1,"fl"); }
-  a += d(C(414),2) + d(C(482),2);
-  a += d(poli([0,120,240].map(t=>P(482,t))),3,"es") + d(poli([60,180,300].map(t=>P(482,t))),3,"es");
-  a += d(poli([0,60,120,180,240,300].map(t=>P(482,t))),4,"es");
-  for(let k=0;k<6;k++){ const [x,y] = P(482,k*60); a += '<circle class="pt" cx="'+f(x)+'" cy="'+f(y)+'" r="7" style="--i:5"/>' + d(C(16,x,y),5,"es"); }
-  // camada 2: sementes da vida (7 círculos) entre as pontas da estrela
+  const C = (r,x=0,y=0,c="ln") => '<circle class="'+c+'" cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'"/>';
+  const poli = (pts,c) => '<path class="'+c+'" d="M'+pts.map(p=>f(p[0])+' '+f(p[1])).join('L')+'Z"/>';
+  const G = (cls,body,k) => '<g class="gp '+cls+'"'+(k!==undefined?' style="--k:'+k+'"':'')+'>'+body+'</g>';
+  let a = "", b = "", t = "";
+  a += G("aneis", C(250)+C(256)+C(414)+C(482));
+  for(let k=0;k<18;k++){ const [x,y] = P(332,k*20); t += C(82,x,y,"fl"); }
+  a += G("flor", t);
+  a += G("tri-a", poli([0,120,240].map(v=>P(482,v)),"es"));
+  a += G("tri-b", poli([60,180,300].map(v=>P(482,v)),"es"));
+  a += G("hexa", poli([0,60,120,180,240,300].map(v=>P(482,v)),"es"));
+  for(let k=0;k<6;k++){ const [x,y] = P(482,k*60); a += G("no", '<circle class="pt" cx="'+f(x)+'" cy="'+f(y)+'" r="7"/>'+C(16,x,y,"es"), k); }
   for(let k=0;k<6;k++){
-    const [cx,cy] = P(440,30+k*60), r = 17;
-    b += d(C(r,cx,cy),6,"se");
-    for(let j=0;j<6;j++){ const [x,y] = P(r,j*60); b += d(C(r,cx+x,cy+y),6,"se"); }
-    b += d(C(r*2,cx,cy),7,"se");
+    const [cx,cy] = P(440,30+k*60), r = 17; let m = C(r,cx,cy,"se");
+    for(let j=0;j<6;j++){ const [x,y] = P(r,j*60); m += C(r,cx+x,cy+y,"se"); }
+    m += C(r*2,cx,cy,"se");
+    b += G("semente", m, k);
   }
-  b += d(poli([30,150,270].map(t=>P(440,t))),7,"fl") + d(poli([90,210,330].map(t=>P(440,t))),7,"fl");
+  b += G("tri2", poli([30,150,270].map(v=>P(440,v)),"fl") + poli([90,210,330].map(v=>P(440,v)),"fl"));
   $("r1").innerHTML = a; $("r2").innerHTML = b;
 })();
 
