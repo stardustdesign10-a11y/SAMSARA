@@ -251,7 +251,7 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 @keyframes volta{from{transform:rotate(-95deg)}to{transform:rotate(265deg)}}
 @keyframes luz-entra{from{opacity:0}to{opacity:1}}
 /* cada camada gira junto com a sua roda (c1 ou c2); a .contra desfaz esse giro, então o feixe fica alinhado com a bala */
-#roda{--volta:2.8s}
+#roda{--volta:6s}
 #roda .luz{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask-image:var(--mascara);mask-image:var(--mascara);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #roda .l1{animation:luz-entra 1.2s ease-out calc(var(--t0) + 2.5s) both,horario 420s linear infinite}
 #roda .l2{animation:luz-entra 1.2s ease-out calc(var(--t0) + 2.5s) both,horario 300s linear infinite reverse}
