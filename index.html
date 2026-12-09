@@ -749,6 +749,14 @@ main .ed-lead.curto{max-width:44em}
 .depoimentos .depo-autor{display:block;font-weight:400;color:#d8a64a}
 .depoimentos figcaption small{margin-top:.2rem}
 .depoimentos .depo-fonte{display:inline-block;margin-top:.5rem;font-size:.85em;color:#d8a64a}
+
+/* Logo principal em vermelho vivo, como a arte de divulgação (09/12/2026): mesmo movimento, só a cor muda.
+   Brilho de fundo estático (gradiente parado, sem filtro), para não pesar a tela. */
+.anel .pulso>i{background:conic-gradient(from 30deg at 51.29% 50.21%,transparent 0 10%,rgba(255,70,40,.22) 13%,transparent 17%,transparent 58%,rgba(255,70,40,.15) 61%,transparent 65%),conic-gradient(from 0deg at 51.29% 50.21%,#5a0302 0,#a80a04 10%,#e0140a 20%,#e4160b 26%,#ee1c0e 30%,#ff2a18 32%,#ee1c10 35%,#c40d06 45%,#6e0503 56%,#b80c06 66%,#e8180c 75%,#f42212 81%,#e8180c 85%,#9a0804 93%,#5a0302 100%)}
+.texto .pulso>i{background:linear-gradient(100deg,#c80e07,#ee1c10,#f2200f,#e0140a,#a80a04,#e8180c,#ee1c0e,#c80e07) 0 0/50% 100% repeat-x}
+.anel::before,.texto::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.anel::before{background:radial-gradient(circle closest-side at 51.8% 50.3%,transparent 58%,rgba(224,26,12,.30) 76%,rgba(224,26,12,.12) 86%,transparent 98%)}
+.texto::before{background:radial-gradient(ellipse 30% 15% at 51.8% 51%,rgba(224,26,12,.30),rgba(224,26,12,.10) 60%,transparent)}
 </style>
 </head>
 <body>
@@ -954,15 +962,30 @@ main .ed-lead.curto{max-width:44em}
         <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
         <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
         <div class="linha2">
+          <label>WhatsApp (opcional) <input name="whatsapp" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(61) 90000-0000"></label>
           <label>Data do evento <input name="data" type="date"></label>
-          <label>Cidade <input name="cidade" maxlength="80"></label>
         </div>
-        <label>Tipo de evento
-          <select name="tipo">
-            <option value="">Selecione</option><option>Bar ou restaurante</option><option>Festa privada</option>
-            <option>Casamento</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option>
-          </select>
-        </label>
+        <div class="linha2">
+          <label>Cidade <input name="cidade" maxlength="80" placeholder="Ex.: Taguatinga"></label>
+          <label>Tipo de evento
+            <select name="tipo">
+              <option value="">Selecione</option><option>Bar ou restaurante</option><option>Festa privada</option>
+              <option>Casamento</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option>
+            </select>
+          </label>
+        </div>
+        <div class="linha2">
+          <label>Duração do show
+            <select name="duracao">
+              <option value="">Selecione</option><option>1 hora</option><option>2 horas</option><option>3 horas</option><option>Ainda não sei</option>
+            </select>
+          </label>
+          <label>O local tem mesa de som?
+            <select name="som">
+              <option value="">Selecione</option><option>Sim</option><option>Não</option><option>Não sei</option>
+            </select>
+          </label>
+        </div>
         <label>Mensagem <textarea name="message" maxlength="1200" placeholder="Conte mais sobre o evento (opcional)"></textarea></label>
         <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div><button class="btn" type="submit">Pedir proposta</button></div>
@@ -1605,15 +1628,22 @@ ligarFormulario($("form-avisos"), {
   falha: "Não foi possível cadastrar. Tente de novo em instantes."
 });
 
-// Pedido de proposta (os detalhes do evento vão junto na mensagem)
+// Pedido de proposta (os detalhes do evento vão junto na mensagem; o banco não muda)
+$("form").data.min = hojeISO();
 ligarFormulario($("form"), {
   status: $("status"), chave: "contato", ms: 20000, tabela: "messages",
-  validar: f => !preenchido(f.name.value) ? "Informe seu nome." : !preenchido(f.email.value) ? "Informe seu e-mail." : "",
+  validar: f => !preenchido(f.name.value) ? "Informe seu nome." : !preenchido(f.email.value) ? "Informe seu e-mail."
+    : (f.whatsapp.value.trim() && f.whatsapp.value.replace(/\D/g, "").length < 10) ? "Confira o WhatsApp: use DDD e número (ou deixe em branco)."
+    : (f.data.value && f.data.value < hojeISO()) ? "A data do evento já passou. Confira a data." : "",
   dados: f => {
     const partes = [];
     if(f.data.value) partes.push("Data do evento: " + dataBR(f.data.value,{day:"2-digit",month:"2-digit",year:"numeric"}));
     if(f.cidade.value.trim()) partes.push("Cidade: " + f.cidade.value.trim());
     if(f.tipo.value) partes.push("Tipo de evento: " + f.tipo.value);
+    if(f.duracao.value) partes.push("Duração do show: " + f.duracao.value);
+    if(f.som.value) partes.push("Mesa de som no local: " + f.som.value);
+    const zap = f.whatsapp.value.replace(/[^\d+() -]/g, "").trim();
+    if(zap.replace(/\D/g, "").length >= 10) partes.unshift("WhatsApp: " + zap);
     const msg = (partes.join("\n") + (partes.length && f.message.value.trim() ? "\n\n" : "") + f.message.value.trim()).trim() || "(sem detalhes)";
     return {name: f.name.value.trim(), email: f.email.value.trim(), message: msg};
   },
