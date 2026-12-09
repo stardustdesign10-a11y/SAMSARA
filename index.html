@@ -591,7 +591,7 @@ main .ed-lead.curto{max-width:44em}
 
 @media(max-width:900px){
   .ess-grade{grid-template-columns:1fr}
-  .essencia .foto-slot{position:relative;top:auto;max-width:26rem;width:100%;margin:0 auto}
+  .essencia .foto-slot{position:relative;top:auto;max-width:min(26rem,70vw);width:100%;margin:0 auto}
   .ficha{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ficha>div:nth-child(3){border-left:0;padding-left:0}
   .ficha>div:nth-child(n+3){border-top:1px solid rgba(216,166,74,.2)}
@@ -699,8 +699,8 @@ main .ed-lead.curto{max-width:44em}
 .mosaico-leg{margin:.55rem 0 0;font-size:.95rem;letter-spacing:.05em;color:var(--selo-ouro)}
 .mosaico-mais{margin-top:2rem}
 .mosaico .foto:focus-visible{outline:2px solid #d8a64a;outline-offset:4px}
-@media(max-width:900px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.mosaico{grid-template-columns:1fr}.mosaico-item.destaque{grid-column:auto;grid-row:auto}.mosaico-item.destaque .foto{aspect-ratio:3/4;flex:none}}
+@media(max-width:900px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaico-item.destaque{grid-row:auto}.mosaico-item.destaque .foto{flex:none;aspect-ratio:4/5;height:auto}}
+@media(max-width:520px){.mosaico{gap:.7rem}.mosaico-leg{font-size:.8rem;letter-spacing:.03em}}
 /* 03 · Trajetória: linha do tempo vertical (aparece só com registros) */
 .linha-tempo{list-style:none;padding:0;margin:0;position:relative}
 .linha-tempo::before{content:"";position:absolute;left:5.4rem;top:.5rem;bottom:.5rem;width:1px;background:linear-gradient(var(--selo-ouro),rgba(216,166,74,.15))}
@@ -710,6 +710,17 @@ main .ed-lead.curto{max-width:44em}
 .lt-evento{margin:0;font:400 clamp(1.4rem,1rem + 1.2vw,2rem)/1.15 var(--disp);color:var(--osso)}
 .lt-local{margin:.3rem 0 0;color:var(--selo-ouro);letter-spacing:.05em}
 .lt-desc{margin:.6rem 0 0;color:var(--selo-tinta);max-width:40em}
+
+/* ETAPA 5 · navegação. Nada disso aparece na primeira tela:
+   o destaque do menu e o botão de voltar ao topo só surgem depois que o topo sai da tela. */
+#links a.atual{color:#f6dc8f;text-decoration:underline;text-decoration-color:var(--selo-ouro);text-decoration-thickness:1px;text-underline-offset:.45em}
+.topo-btn{position:fixed;right:calc(1.1rem + 3.6rem + .8rem);bottom:1.35rem;z-index:6;width:3.1rem;height:3.1rem;display:grid;place-items:center;border-radius:50%;
+  background:rgba(6,2,2,.82);box-shadow:0 4px 18px rgba(0,0,0,.55);color:var(--selo-ouro);text-decoration:none;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.topo-btn.visivel{opacity:1;transform:none}
+.topo-btn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.topo-btn:hover{color:#f6dc8f}
+.topo-btn:focus-visible{outline:2px solid #d8a64a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.topo-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -941,6 +952,7 @@ main .ed-lead.curto{max-width:44em}
   © <span id="ano"></span> Samsara. Todos os direitos reservados.
 </footer>
 
+<a class="topo-btn" id="topo-btn" href="#topo" aria-label="Voltar ao topo" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="16.5" opacity=".45"/><path d="M24 33V16M16.5 23.5 24 16l7.5 7.5"/></svg></a>
 <a class="whats" id="whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <dialog id="reel-dlg" aria-label="Vídeo da Samsara"><button class="fechar" type="button" id="reel-fechar" aria-label="Fechar vídeo">&times;</button><div class="reel-palco" id="reel-palco"></div></dialog>
@@ -1522,6 +1534,53 @@ ligarFormulario($("form"), {
   sucesso: "Mensagem enviada. Respondemos em breve!",
   falha: "Não foi possível enviar. Tente de novo em instantes."
 });
+
+// ETAPA 5 · navegação: seção atual no menu, voltar ao topo e rolagem suave
+(function(){
+  const hero = document.querySelector(".hero"), btn = $("topo-btn");
+  const reduz = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const links = [...document.querySelectorAll("#links a[href^='#']")];
+  const alvos = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  let foraDoTopo = false;
+  function marcar(){
+    let atual = null;
+    if(foraDoTopo){
+      const linha = innerHeight * 0.35;
+      alvos.forEach(sec => { if(!sec.closest("[hidden]") && sec.getBoundingClientRect().top <= linha) atual = sec; });
+    }
+    links.forEach(a => {
+      const ativo = !!atual && a.getAttribute("href") === "#" + atual.id;
+      a.classList.toggle("atual", ativo);
+      if(ativo) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
+    });
+  }
+  function estado(){
+    const fora = !!hero && hero.getBoundingClientRect().bottom < innerHeight * 0.35;
+    if(fora !== foraDoTopo){
+      foraDoTopo = fora;
+      if(fora){ btn.hidden = false; requestAnimationFrame(() => btn.classList.add("visivel")); }
+      else { btn.classList.remove("visivel"); btn.hidden = true; }
+    }
+    marcar();
+  }
+  estado();
+  let pedido = false;
+  addEventListener("scroll", () => { if(!pedido){ pedido = true; requestAnimationFrame(() => { pedido = false; estado(); }); } }, {passive:true});
+  addEventListener("resize", estado);
+  // rolagem suave para links internos (desligada para quem reduz animações)
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    const id = a.getAttribute("href"); if(id.length < 2) return;
+    const alvo = document.querySelector(id); if(!alvo || alvo.closest("[hidden]")) return;
+    e.preventDefault();
+    if(id === "#topo") scrollTo({top:0, behavior: reduz() ? "auto" : "smooth"});
+    else alvo.scrollIntoView({behavior: reduz() ? "auto" : "smooth", block:"start"});
+    history.replaceState(null, "", id);
+    if(id === "#topo"){ const pular = document.querySelector(".pular"); (pular || document.body).focus({preventScroll:true}); }
+    else { if(!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex","-1"); alvo.focus({preventScroll:true}); }
+  });
+})();
 </script>
 <script>
 /* Escamas de cobra no site todo: escamas orgânicas e irregulares, brilho vermelho nas frestas; ao passar o mouse elas levantam e ganham glow iridescente */
@@ -1688,6 +1747,7 @@ ligarFormulario($("form"), {
 
   montar();
 })();
+
 </script>
 </body>
 </html>
