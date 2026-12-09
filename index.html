@@ -608,6 +608,43 @@ main .ed-lead.curto{max-width:44em}
   .contrate-form form>label:nth-of-type(1),.contrate-form form>label:nth-of-type(2){grid-column:1/-1}
   .selo .galeria:has(>:nth-child(3)){grid-template-columns:1fr}
 }
+/* 02 · Formação: medalhões como abas + perfil logo abaixo (etapa 2) */
+.elenco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:0 0 clamp(2rem,4vw,3rem)}
+.membro{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.6rem .4rem .9rem;background:none;border:0;border-bottom:2px solid transparent;color:var(--osso);cursor:pointer;font:inherit;text-align:center;opacity:.55;transition:opacity .3s,border-color .3s}
+.membro:hover,.membro[aria-selected="true"]{opacity:1}
+.membro[aria-selected="true"]{border-bottom-color:var(--selo-ouro)}
+.membro:focus-visible{outline:2px solid #d8a64a;outline-offset:4px}
+.medalhao{position:relative;display:grid;place-items:center;width:clamp(4.6rem,7vw,6.2rem);aspect-ratio:1;margin-bottom:.55rem;border-radius:50%;overflow:hidden;
+  border:1px solid rgba(216,166,74,.6);background:radial-gradient(circle at 50% 40%,#2a0c08,#0b0303 70%);box-shadow:0 0 0 6px rgba(6,2,2,.85),0 0 0 7px rgba(216,166,74,.22);transition:box-shadow .3s}
+.membro[aria-selected="true"] .medalhao{box-shadow:0 0 0 6px rgba(6,2,2,.85),0 0 0 7px rgba(216,166,74,.75),0 0 26px rgba(224,42,28,.45)}
+.medalhao span{font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--disp);color:#d8a64a;text-shadow:0 0 18px rgba(224,42,28,.45)}
+.medalhao img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.membro b{font:400 clamp(1.05rem,.9rem + .5vw,1.3rem)/1.15 var(--disp);letter-spacing:.02em}
+.membro small{font-size:.92rem;letter-spacing:.06em;color:var(--selo-apagado)}
+.perfil{display:grid;grid-template-columns:minmax(14rem,20rem) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;outline:none}
+.perfil.troca{animation:perfil-entra .35s ease-out}
+@keyframes perfil-entra{from{opacity:0;transform:translateY(8px)}}
+.perfil .foto-slot{width:100%}
+.perfil-inst{margin:0 0 .4rem;font-size:1.1rem;letter-spacing:.1em;color:var(--selo-ouro)}
+.perfil-nome{margin:0;font:400 clamp(2.4rem,1.6rem + 3.4vw,4.4rem)/1 var(--disp);color:var(--osso)}
+.perfil-bio{margin:1.4rem 0 0;font-size:clamp(1.12rem,1rem + .4vw,1.35rem);line-height:1.6;color:var(--selo-tinta);max-width:36em}
+.perfil-ficha{margin:1.6rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.4rem;max-width:40em}
+.perfil-ficha dt{font:400 1.1rem/1.5 var(--disp);color:var(--selo-ouro)}
+.perfil-ficha dd{margin:0;font-size:1.08rem;line-height:1.5;color:var(--selo-tinta)}
+.perfil-ig{display:inline-flex;align-items:center;min-height:44px;margin-top:1.2rem;font:1.05rem Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#d8a64a;text-decoration:none;border-bottom:1px solid rgba(216,166,74,.45)}
+.perfil-ig:hover{color:#f6dc8f;border-bottom-color:#f6dc8f}
+@media(max-width:760px){
+  .elenco{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.4rem;margin-inline:calc(-1 * clamp(1.25rem,5vw,3rem));padding:0 clamp(1.25rem,5vw,3rem) .4rem;scrollbar-width:none}
+  .elenco::-webkit-scrollbar{display:none}
+  .membro{flex:0 0 6.6rem;scroll-snap-align:center}
+  .perfil{grid-template-columns:1fr;gap:1.6rem}
+  .perfil .foto-slot{max-width:12.5rem;margin:0 auto;--c:36px;padding:10px}
+  .perfil .foto-slot.vazio-slot::before,.perfil .foto-slot>img{inset:10px}
+  .perfil-texto{text-align:center}
+  .perfil-ficha{grid-template-columns:1fr;gap:.2rem;text-align:left}
+  .perfil-ficha dd{margin-bottom:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.perfil.troca{animation:none}.membro,.medalhao{transition:none}}
 </style>
 </head>
 <body>
@@ -675,10 +712,16 @@ main .ed-lead.curto{max-width:44em}
 
 <!-- 02 · Formação -->
 <div id="bloco-integrantes" hidden>
-  <section id="integrantes"><div class="wrap selo">
-    <h2>Integrantes</h2>
-    <ul class="equipe" id="equipe"></ul>
-  </div></section>
+  <section id="integrantes" class="editorial formacao">
+    <div class="ed-wrap">
+      <header class="ed-cab">
+        <h2>Formação</h2>
+        <p class="ed-sub">Cinco músicos, um só ciclo. Escolha um integrante para conhecê-lo.</p>
+      </header>
+      <div class="elenco" id="equipe" role="tablist" aria-label="Integrantes da Samsara"></div>
+      <div class="perfil" id="perfil" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
 </div>
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
@@ -840,12 +883,16 @@ const VIDEOS = [
   {instagram:"DcplaZatFHK", musica:"Say My Name / Cry Me a River",  artista:"The Neighbourhood"}
 ];
 // Formação informada pela banda em 08/12/2026. Para pôr foto: foto:"assets/integrantes/arquivo.jpg"
+// Perfis da Formação. Preencher SÓ com textos enviados pelos próprios integrantes (nada inventado).
+//   foto: retrato oficial 4:5 (ex.: "assets/fotos/integrantes/wallyson.jpg"); foco: ponto focal (ex.: "50% 25%")
+//   bio: biografia curta · papel: o que ele traz para o som da Samsara · influencias: lista de artistas
+// Campo vazio não aparece no site.
 const INTEGRANTES = [
-  {nome:"Wallyson Andrade",   instrumento:"Guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/"},
-  {nome:"Brenno Duranez",     instrumento:"Baixo",         instagram:"https://www.instagram.com/brennoduranez/"},
-  {nome:"Guilherme Souza",    instrumento:"Bateria",       instagram:"https://www.instagram.com/guisouz4l/"},
-  {nome:"Jeremias Gonçalves", instrumento:"Vocal",         instagram:"https://www.instagram.com/soujeremiasg/"},
-  {nome:"Luciano Dias",       instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/"}
+  {nome:"Wallyson Andrade",   instrumento:"Guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"", bio:"", papel:"", influencias:[]},
+  {nome:"Brenno Duranez",     instrumento:"Baixo",         instagram:"https://www.instagram.com/brennoduranez/",   foto:"", bio:"", papel:"", influencias:[]},
+  {nome:"Guilherme Souza",    instrumento:"Bateria",       instagram:"https://www.instagram.com/guisouz4l/",       foto:"", bio:"", papel:"", influencias:[]},
+  {nome:"Jeremias Gonçalves", instrumento:"Vocal",         instagram:"https://www.instagram.com/soujeremiasg/",    foto:"", bio:"", papel:"", influencias:[]},
+  {nome:"Luciano Dias",       instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"", bio:"", papel:"", influencias:[]}
 ];
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
 // Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
@@ -1066,19 +1113,51 @@ $("reel-dlg").addEventListener("close", () => {
 // Integrantes e locais onde já tocamos (as seções só aparecem se houver dados)
 if(INTEGRANTES.length){
   $("bloco-integrantes").hidden = false; $("nav-integrantes").hidden = false;
-  INTEGRANTES.forEach(m => {
-    const li = el("li"), r = el("div",null,"retrato");
-    if(m.foto){ const im = document.createElement("img"); im.src = m.foto; im.alt = m.nome; im.loading = "lazy"; r.append(im); }
-    else { r.classList.add("sem-foto"); r.setAttribute("aria-hidden","true"); r.append(el("span",(m.nome||"?").charAt(0))); }
-    li.append(r, el("b",m.nome), el("small",m.instrumento||""));
+  const abas = [], slug = t => (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+  INTEGRANTES.forEach((m, i) => {
+    const b = el("button", null, "membro"); b.type = "button";
+    b.id = "aba-" + slug(m.nome); b.setAttribute("role","tab"); b.setAttribute("aria-controls","perfil");
+    const med = el("span", null, "medalhao"); med.setAttribute("aria-hidden","true");
+    const foto = urlLocal(m.foto);
+    if(foto){ const im = el("img"); im.src = foto; im.alt = ""; im.loading = "lazy"; med.append(im); }
+    else med.append(el("span",(m.nome||"?").charAt(0)));
+    b.append(med, el("b", m.nome), el("small", m.instrumento || ""));
+    b.addEventListener("click", () => mostrarPerfil(i, true));
+    b.addEventListener("keydown", e => {
+      const ir = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key];
+      let alvo = null;
+      if(ir) alvo = (i + ir + abas.length) % abas.length; else if(e.key === "Home") alvo = 0; else if(e.key === "End") alvo = abas.length - 1;
+      if(alvo !== null){ e.preventDefault(); mostrarPerfil(alvo, true); abas[alvo].focus(); }
+    });
+    abas.push(b); $("equipe").append(b);
+  });
+  function mostrarPerfil(i, rolar){
+    const m = INTEGRANTES[i], p = $("perfil");
+    abas.forEach((a, k) => { a.setAttribute("aria-selected", String(k === i)); a.tabIndex = k === i ? 0 : -1; });
+    p.setAttribute("aria-labelledby", abas[i].id);
+    const fig = el("figure", null, "moldura foto-slot");
+    fig.style.setProperty("--proporcao","4/5"); fig.dataset.src = urlLocal(m.foto) || ""; fig.dataset.alt = "Retrato de " + m.nome;
+    fig.dataset.inicial = (m.nome||"?").charAt(0); if(m.foco) fig.dataset.foco = m.foco;
+    montarFotoSlot(fig);
+    const txt = el("div", null, "perfil-texto");
+    txt.append(el("p", m.instrumento || "", "perfil-inst"), el("h3", m.nome, "perfil-nome"));
+    if(textoOk(m.bio)) txt.append(el("p", m.bio, "perfil-bio"));
+    const ficha = el("dl", null, "perfil-ficha");
+    if(textoOk(m.papel)){ ficha.append(el("dt","No som da Samsara"), el("dd", m.papel)); }
+    const inf = (Array.isArray(m.influencias) ? m.influencias : []).filter(textoOk);
+    if(inf.length){ ficha.append(el("dt","Influências"), el("dd", inf.join(" · "))); }
+    if(ficha.children.length) txt.append(ficha);
     const ig = urlSegura(m.instagram);
     if(ig){
-      const a = el("a", "@" + ig.replace(/\/+$/,"").split("/").pop(), "ig");
-      a.href = ig; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Instagram de " + m.nome);
-      li.append(a);
+      const a = el("a", "@" + ig.replace(/\/+$/,"").split("/").pop(), "perfil-ig");
+      a.href = ig; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Instagram de " + m.nome + " (abre em nova aba)");
+      txt.append(a);
     }
-    $("equipe").append(li);
-  });
+    p.replaceChildren(fig, txt);
+    p.classList.remove("troca"); void p.offsetWidth; p.classList.add("troca");
+    if(rolar) abas[i].scrollIntoView({block:"nearest", inline:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
+  mostrarPerfil(0, false);
 }
 if(LOCAIS.length){
   $("bloco-locais").hidden = false;
@@ -1091,13 +1170,15 @@ if(LOCAIS.length){
   });
 }
 // Espaços de foto (foto-slot): com data-src vira foto; sem, fica a composição da identidade (ouroboros + escamas)
-document.querySelectorAll(".foto-slot").forEach(f => {
-  const src = (f.dataset.src || "").trim();
+function urlLocal(u){ u = (u || "").trim(); return /^assets\/[\w\/.-]+\.(jpe?g|png|webp|avif)$/i.test(u) ? u : ""; }
+function montarFotoSlot(f){
+  const src = urlLocal(f.dataset.src);
   if(!src) { f.classList.add("vazio-slot"); f.setAttribute("aria-hidden","true"); f.append(el("span",null,"slot-selo")); if(f.dataset.inicial) f.append(el("span",f.dataset.inicial,"slot-inicial")); return; }
   const img = el("img"); img.src = src; img.alt = f.dataset.alt || ""; img.loading = "lazy"; img.decoding = "async";
   if(f.dataset.foco) img.style.objectPosition = f.dataset.foco;
   f.append(img);
-});
+}
+document.querySelectorAll(".foto-slot").forEach(montarFotoSlot);
 
 if(DEPOIMENTOS.length){
   $("bloco-depoimentos").hidden = false;
