@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SAM-019: só carrega scripts do próprio site e do jsDelivr (Supabase) e só envia dados para o Supabase da banda -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co; frame-src https://www.youtube-nocookie.com https://www.instagram.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Samsara Band</title>
-<meta name="description" content="Samsara: banda cover de rock. Repertório, agenda de shows e contratação.">
+<title>Samsara Band | Banda cover de rock em Brasília</title>
+<meta name="description" content="Samsara, banda cover de rock de Brasília e entorno: hard rock, rock clássico e rock alternativo ao vivo. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0a0707">
 <!-- Pré-visualização ao colar o link no WhatsApp, Instagram, etc. (se o endereço do site mudar, atualize og:image) -->
 <link rel="canonical" href="https://samsara.walysonandradeeee.workers.dev/">
@@ -14,11 +14,20 @@
 <meta property="og:url" content="https://samsara.walysonandradeeee.workers.dev/">
 <meta property="og:site_name" content="Samsara">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Samsara Band">
-<meta property="og:description" content="Repertório, agenda de shows e contratação.">
-<meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og.jpg">
+<meta property="og:title" content="Samsara Band | Banda cover de rock em Brasília">
+<meta property="og:description" content="Hard rock, rock clássico e rock alternativo ao vivo em Brasília e entorno. Repertório, agenda de shows e contratação.">
+<meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo da Samsara sobre foto da banda no palco: banda cover de rock, Brasília e entorno">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Samsara","genre":"Rock","description":"Banda cover de rock. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","sameAs":["https://www.instagram.com/samsarabandt/"],"image":"https://samsara.walysonandradeeee.workers.dev/assets/og.jpg"}</script>
+<meta name="twitter:title" content="Samsara Band | Banda cover de rock em Brasília">
+<meta name="twitter:description" content="Hard rock, rock clássico e rock alternativo ao vivo em Brasília e entorno.">
+<meta name="twitter:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg">
+<meta name="geo.region" content="BR-DF">
+<meta name="geo.placename" content="Brasília">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","@id":"https://samsara.walysonandradeeee.workers.dev/#banda","name":"Samsara","alternateName":"Samsara Band","genre":["Hard rock","Rock clássico","Rock alternativo"],"description":"Banda cover de rock de Brasília e entorno. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","logo":"https://samsara.walysonandradeeee.workers.dev/assets/logo-vermelha.png","image":"https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg","email":"thesamsarabandtt@gmail.com","sameAs":["https://www.instagram.com/samsarabandt/"],"location":{"@type":"Place","name":"Brasília","address":{"@type":"PostalAddress","addressLocality":"Brasília","addressRegion":"DF","addressCountry":"BR"}},"areaServed":{"@type":"AdministrativeArea","name":"Distrito Federal e entorno"},"member":[{"@type":"OrganizationRole","roleName":"Fundador e guitarra solo","member":{"@type":"Person","name":"Wallyson Andrade","sameAs":"https://www.instagram.com/wallysonandradee/"}},{"@type":"OrganizationRole","roleName":"Baixo","member":{"@type":"Person","name":"Brenno Duranez","sameAs":"https://www.instagram.com/brennoduranez/"}},{"@type":"OrganizationRole","roleName":"Bateria","member":{"@type":"Person","name":"Guilherme Souza","sameAs":"https://www.instagram.com/guisouz4l/"}},{"@type":"OrganizationRole","roleName":"Vocal","member":{"@type":"Person","name":"Jeremias Gonçalves","sameAs":"https://www.instagram.com/soujeremiasg/"}},{"@type":"OrganizationRole","roleName":"Guitarra base","member":{"@type":"Person","name":"Luciano Dias","sameAs":"https://www.instagram.com/luciano.dias.144/"}}]}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BreatheFire.woff2" as="font" type="font/woff2" crossorigin>
@@ -732,6 +741,14 @@ main .ed-lead.curto{max-width:44em}
 .capa-3::before{background-image:image-set(url(assets/banda-grupo-720.webp) type("image/webp"),url(assets/banda-grupo.jpg) type("image/jpeg"))}
 .reel-capa:not(.perto)::before{background-image:none}
 .selo .repertorio li.vazio:not(.erro-carga)::before,.selo .shows li.vazio:not(.erro-carga)::before,.selo .repertorio-grupos li.vazio:not(.erro-carga)::before,.linha-tempo li::before{background-image:image-set(url(assets/ouroboros.webp) type("image/webp"),url(assets/ouroboros.png) type("image/png"))}
+
+/* Depoimentos reais (estrutura pronta; a seção só aparece com conteúdo) */
+.depoimentos figure{margin:0;display:flex;flex-direction:column;height:100%}
+.depoimentos blockquote{margin:0;flex:1}
+.depoimentos figcaption{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--selo-linha,var(--linha))}
+.depoimentos .depo-autor{display:block;font-weight:400;color:#d8a64a}
+.depoimentos figcaption small{margin-top:.2rem}
+.depoimentos .depo-fonte{display:inline-block;margin-top:.5rem;font-size:.85em;color:#d8a64a}
 </style>
 </head>
 <body>
@@ -1021,7 +1038,11 @@ const INTEGRANTES = [
 ];
 // Influências de Brenno, Guilherme, Jeremias e Luciano: sugeridas pela banda em 08/12/2026 e publicadas
 // a pedido do proprietário; cada integrante ainda pode trocar a própria lista.
-const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
+// DEPOIMENTOS: só reais e com autorização de quem falou. A seção "Quem já contratou" aparece sozinha quando houver um.
+//   texto: o que a pessoa disse (sem editar o sentido)    autor: nome de quem falou
+//   papel: função e casa/evento (ex.: "Produção, Porks de Ceilândia")    data: "AAAA-MM-DD" do show (opcional)
+//   fonte: link público onde a fala foi publicada, se houver (opcional)
+const DEPOIMENTOS = [];
 // Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
 // Galeria: registros de palco. local/data viram legenda. As 3 primeiras fotos antigas não têm local confirmado.
 const GALERIA = [
@@ -1195,6 +1216,26 @@ function filtrarRepertorio(){
 }
 $("rep-q").addEventListener("input", filtrarRepertorio);
 
+// Agenda para o Google: os shows futuros viram dados estruturados (MusicEvent), só com o que está cadastrado
+function publicarEventos(futuros){
+  const antigo = document.getElementById("ld-shows"); if(antigo) antigo.remove();
+  if(!futuros.length) return;
+  const base = "https://samsara.walysonandradeeee.workers.dev/";
+  const eventos = futuros.slice(0, 20).map(s => {
+    const ev = {"@type":"MusicEvent", name:"Samsara ao vivo · " + s.venue, startDate:s.date,
+      eventStatus:"https://schema.org/EventScheduled", eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",
+      location:{"@type":"Place", name:s.venue, address:{"@type":"PostalAddress", addressLocality:s.city, addressCountry:"BR"}},
+      performer:{"@type":"MusicGroup", "@id":base + "#banda", name:"Samsara"},
+      organizer:{"@type":"MusicGroup", "@id":base + "#banda", name:"Samsara", url:base},
+      image:base + "assets/og-samsara.jpg", url:base + "#shows"};
+    const ingresso = urlSegura(s.ticket_url);
+    if(ingresso) ev.offers = {"@type":"Offer", url:ingresso, availability:"https://schema.org/" + (s.sold_out === true ? "SoldOut" : "InStock")};
+    return ev;
+  });
+  const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.id = "ld-shows";
+  sc.textContent = JSON.stringify({"@context":"https://schema.org", "@graph":eventos});
+  document.head.append(sc);
+}
 // Shows futuros (a partir de hoje, no fuso de Brasília)
 async function mostrarShows(){
   const ul = $("lista-shows");
@@ -1206,6 +1247,7 @@ async function mostrarShows(){
   const futuros = validos.filter(s => s.date >= hoje).sort((a,b) => a.date.localeCompare(b.date));
   const passados = validos.filter(s => s.date < hoje).sort((a,b) => b.date.localeCompare(a.date));
   mostrarProximo(futuros[0]);
+  publicarEventos(futuros);
   $("anteriores").hidden = !passados.length; $("anteriores-n").textContent = "(" + passados.length + ")";
   $("lista-anteriores").replaceChildren(...passados.map(s => {
     const li = el("li");
@@ -1419,7 +1461,17 @@ document.querySelectorAll(".foto-slot").forEach(montarFotoSlot);
 
 if(DEPOIMENTOS.length){
   $("bloco-depoimentos").hidden = false;
-  DEPOIMENTOS.forEach(d => { const li = el("li"); li.append(el("q", d.texto), el("small", d.autor||"")); $("lista-depoimentos").append(li); });
+  DEPOIMENTOS.filter(d => d && textoOk(d.texto) && textoOk(d.autor)).forEach(d => {
+    const li = el("li"), fig = el("figure", null, "depo"), bq = el("blockquote");
+    bq.append(el("q", d.texto)); fig.append(bq);
+    const cap = el("figcaption"); cap.append(el("b", d.autor, "depo-autor"));
+    const extra = [textoOk(d.papel) ? d.papel : "", d.data && dataOk(d.data) ? dataBR(d.data,{month:"long",year:"numeric"}) : ""].filter(Boolean).join(" · ");
+    if(extra) cap.append(el("small", extra));
+    const fonte = urlSegura(d.fonte);
+    if(fonte){ const a = el("a", "Ver publicação", "depo-fonte"); a.href = fonte; a.target = "_blank"; a.rel = "noopener"; cap.append(a); }
+    fig.append(cap); li.append(fig); $("lista-depoimentos").append(li);
+  });
+  if(!$("lista-depoimentos").children.length) $("bloco-depoimentos").hidden = true;
 }
 
 // Canais de contratação e redes sociais (só os preenchidos)
