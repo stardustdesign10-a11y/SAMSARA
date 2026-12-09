@@ -721,6 +721,17 @@ main .ed-lead.curto{max-width:44em}
 .topo-btn:hover{color:#f6dc8f}
 .topo-btn:focus-visible{outline:2px solid #d8a64a;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.topo-btn{transition:none}}
+
+/* Desempenho (09/12/2026): mesmas imagens em WebP; navegadores sem suporte ficam com o PNG/JPG das regras acima */
+.anel .pulso{-webkit-mask-image:image-set(url(assets/logo-anel.webp) type("image/webp"),url(assets/logo-anel.png) type("image/png"));mask-image:image-set(url(assets/logo-anel.webp) type("image/webp"),url(assets/logo-anel.png) type("image/png"))}
+.texto .pulso{-webkit-mask-image:image-set(url(assets/logo-texto.webp) type("image/webp"),url(assets/logo-texto.png) type("image/png"));mask-image:image-set(url(assets/logo-texto.webp) type("image/webp"),url(assets/logo-texto.png) type("image/png"))}
+.foto-slot .slot-selo{-webkit-mask-image:image-set(url(assets/logo-anel.webp) type("image/webp"),url(assets/logo-anel.png) type("image/png"));mask-image:image-set(url(assets/logo-anel.webp) type("image/webp"),url(assets/logo-anel.png) type("image/png"))}
+.hero::before{-webkit-mask-image:image-set(url(assets/escamas-mascara.webp) type("image/webp"),url(assets/escamas-mascara.png) type("image/png")),radial-gradient(60% 55% at 50% 45%,#000,transparent);mask-image:image-set(url(assets/escamas-mascara.webp) type("image/webp"),url(assets/escamas-mascara.png) type("image/png")),radial-gradient(60% 55% at 50% 45%,#000,transparent)}
+.reel-capa::before{background-image:image-set(url(assets/banda-palco-720.webp) type("image/webp"),url(assets/banda-palco.jpg) type("image/jpeg"))}
+.capa-1::before{background-image:image-set(url(assets/banda-sobre-720.webp) type("image/webp"),url(assets/banda-sobre.jpg) type("image/jpeg"))}
+.capa-3::before{background-image:image-set(url(assets/banda-grupo-720.webp) type("image/webp"),url(assets/banda-grupo.jpg) type("image/jpeg"))}
+.reel-capa:not(.perto)::before{background-image:none}
+.selo .repertorio li.vazio:not(.erro-carga)::before,.selo .shows li.vazio:not(.erro-carga)::before,.selo .repertorio-grupos li.vazio:not(.erro-carga)::before,.linha-tempo li::before{background-image:image-set(url(assets/ouroboros.webp) type("image/webp"),url(assets/ouroboros.png) type("image/png"))}
 </style>
 </head>
 <body>
@@ -738,7 +749,7 @@ main .ed-lead.curto{max-width:44em}
   <h1 class="sr-only">Samsara, banda cover de rock</h1>
   <div class="palco">
     <div id="roda" aria-hidden="true"><svg class="c1" viewBox="-500 -500 1000 1000"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#f6dc8f"/><stop offset=".18" stop-color="#d8a64a"/><stop offset=".34" stop-color="#a0281a"/><stop offset=".5" stop-color="#e02a1c"/><stop offset=".66" stop-color="#ffd27a"/><stop offset=".82" stop-color="#b8862c"/><stop offset="1" stop-color="#f6dc8f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g></svg><svg class="c2" viewBox="-500 -500 1000 1000"><g id="r2"></g></svg><div class="luz l1"><div class="contra"><i class="feixe"></i></div></div><div class="luz l2"><div class="contra"><i class="feixe"></i></div></div><div class="bala"><i class="rastro"></i><i class="aura"></i><i class="ponta"></i></div></div>
-    <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div></div>
+    <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" srcset="assets/logo-anel.webp" alt="" fetchpriority="high"><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img src="assets/logo-texto.png" srcset="assets/logo-texto.webp" alt="" fetchpriority="high"><span class="pulso" aria-hidden="true"><i></i></span></div></div>
   </div>
   <div class="faixa-hero">
     <p>O ciclo não termina. Só muda de forma.</p>
@@ -810,7 +821,7 @@ main .ed-lead.curto{max-width:44em}
   </section>
 </div>
 
-<div class="divisor"><img src="assets/roda.png" alt=""></div>
+<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" loading="lazy" decoding="async"></div>
 
 <!-- 04 · Repertório -->
 <section id="repertorio"><div class="wrap selo">
@@ -859,7 +870,7 @@ main .ed-lead.curto{max-width:44em}
   </section>
 </div>
 
-<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+<div class="divisor"><img src="assets/ouroboros.png" srcset="assets/ouroboros.webp" alt="" loading="lazy" decoding="async"></div>
 
 <!-- 07 · Agenda -->
 <section id="shows"><div class="wrap selo">
@@ -900,7 +911,7 @@ main .ed-lead.curto{max-width:44em}
   </div>
 </section>
 
-<div class="divisor"><img src="assets/roda.png" alt=""></div>
+<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" loading="lazy" decoding="async"></div>
 
 <!-- 09 · Contrate (editorial + formulário no selo) -->
 <section id="contato" class="editorial contrate">
@@ -1246,6 +1257,12 @@ if(VIDEOS.length){
     });
     m.append(a); $("videos").append(m);
   });
+  // a foto de capa só é baixada quando o vídeo chega perto da tela
+  const capas = document.querySelectorAll(".reel-capa");
+  if("IntersectionObserver" in window){
+    const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("perto"); obs.unobserve(e.target); } }), {rootMargin:"900px 0px"});
+    capas.forEach(c => obs.observe(c));
+  } else capas.forEach(c => c.classList.add("perto"));
 }
 
 // Janela do vídeo do Instagram: o iframe só existe enquanto ela está aberta.
@@ -1287,7 +1304,7 @@ if(INTEGRANTES.length){
     b.id = "aba-" + slug(m.nome); b.setAttribute("role","tab"); b.setAttribute("aria-controls","perfil");
     const med = el("span", null, "medalhao"); med.setAttribute("aria-hidden","true");
     const rosto = urlLocal(m.rosto) || urlLocal(m.foto);
-    if(rosto){ const im = el("img"); im.src = rosto; im.alt = ""; im.loading = "lazy"; med.append(im); }
+    if(rosto){ const im = el("img"); im.alt = ""; im.loading = "lazy"; otimizar(im, rosto); im.src = rosto; med.append(im); }
     else med.append(el("span",(m.nome||"?").charAt(0)));
     b.append(med, el("b", m.nome), el("small", m.instrumento || ""));
     b.addEventListener("click", () => mostrarPerfil(i, true));
@@ -1344,7 +1361,8 @@ if(LOCAIS.length){
     const li = el("li", null, "mosaico-item" + (i === 0 ? " destaque" : ""));
     if(i >= GALERIA_INICIAL) li.hidden = true;
     const bt = el("button", null, "foto"); bt.type = "button"; bt.dataset.zoom = "";
-    const im = el("img"); im.src = g.src; im.alt = g.alt || "Registro de palco da Samsara"; im.loading = "lazy"; im.decoding = "async"; im.width = 1080; im.height = 1440;
+    const im = el("img"); im.alt = g.alt || "Registro de palco da Samsara"; im.loading = "lazy"; im.decoding = "async"; im.width = 1080; im.height = 1440;
+    otimizar(im, urlLocal(g.src), [[720,"-720"],[1080,""]], i === 0 ? "(max-width: 900px) 92vw, 520px" : "(max-width: 900px) 46vw, 250px"); im.src = g.src;
     bt.append(im); li.append(bt);
     const leg = [g.local, g.data && dataOk(g.data) ? dataBR(g.data,{day:"2-digit",month:"2-digit",year:"numeric"}) : ""].filter(Boolean).join(" · ");
     if(leg) li.append(el("p", leg, "mosaico-leg"));
@@ -1372,11 +1390,27 @@ if(TRAJETORIA.length){
   });
 }
 // Espaços de foto (foto-slot): com data-src vira foto; sem, fica a composição da identidade (ouroboros + escamas)
+// Imagens otimizadas: cada .jpg/.png de assets/ tem um .webp ao lado (e versões menores, ex.: -720.webp).
+// Se o navegador não abrir WebP (ou o arquivo faltar), a imagem volta sozinha para o original.
+function webp(src, sufixo){ return src.replace(/\.(jpe?g|png)$/i, (sufixo || "") + ".webp"); }
+function otimizar(im, src, larguras, sizes){
+  if(!/^assets\/[\w\/.-]+\.(jpe?g|png)$/i.test(src)) return;
+  im.srcset = larguras ? larguras.map(([w, suf]) => webp(src, suf) + " " + w + "w").join(", ") : webp(src);
+  if(larguras && sizes) im.sizes = sizes;
+  im.dataset.grande = webp(src);
+  im.addEventListener("error", () => { if(im.srcset){ im.removeAttribute("srcset"); im.removeAttribute("sizes"); im.dataset.grande = src; im.src = src; } }, {once:true});
+}
+document.querySelectorAll("img[srcset]:not([data-grande])").forEach(im => {
+  const volta = () => { const o = im.getAttribute("src"); im.removeAttribute("srcset"); im.src = o; };
+  if(im.complete && !im.naturalWidth && im.currentSrc) volta(); else im.addEventListener("error", volta, {once:true});
+});
 function urlLocal(u){ u = (u || "").trim(); return /^assets\/[\w\/.-]+\.(jpe?g|png|webp|avif)$/i.test(u) ? u : ""; }
 function montarFotoSlot(f){
   const src = urlLocal(f.dataset.src);
   if(!src) { f.classList.add("vazio-slot"); f.setAttribute("aria-hidden","true"); f.append(el("span",null,"slot-selo")); if(f.dataset.inicial) f.append(el("span",f.dataset.inicial,"slot-inicial")); return; }
-  const img = el("img"); img.src = src; img.alt = f.dataset.alt || ""; img.loading = "lazy"; img.decoding = "async";
+  const img = el("img"); img.alt = f.dataset.alt || ""; img.loading = "lazy"; img.decoding = "async";
+  if(/\/integrantes\/[\w-]+\.jpe?g$/i.test(src) && !/-rosto\./.test(src)) otimizar(img, src, [[640,"-640"],[960,""]], "(max-width: 767px) 200px, 320px"); else otimizar(img, src);
+  img.src = src;
   if(f.dataset.foco) img.style.objectPosition = f.dataset.foco;
   f.append(img);
   if(f.dataset.tinta !== "nao") f.append(el("span", null, "slot-tinta"));
@@ -1459,7 +1493,7 @@ document.addEventListener("keydown", e => {
 // Zoom das fotos (Esc fecha; setas trocam de foto)
 const lb = $("lb"), fotos = [...document.querySelectorAll("[data-zoom]")];
 let atual = 0;
-function mostrar(i){ atual = (i + fotos.length) % fotos.length; const im = fotos[atual].querySelector("img"); $("lb-img").src = im.src; $("lb-img").alt = im.alt; }
+function mostrar(i){ atual = (i + fotos.length) % fotos.length; const im = fotos[atual].querySelector("img"); $("lb-img").src = im.dataset.grande || im.currentSrc || im.src; $("lb-img").alt = im.alt; }
 fotos.forEach((f,i) => f.addEventListener("click", () => { mostrar(i); lb.showModal(); }));
 $("lb-fechar").addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
