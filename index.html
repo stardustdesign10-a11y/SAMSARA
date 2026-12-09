@@ -682,8 +682,34 @@ main .ed-lead.curto{max-width:44em}
 /* fotos nos espaços (foto-slot): mesmo tratamento das fotos do site, preto e branco com véu vermelho */
 .foto-slot>img{filter:grayscale(1) contrast(1.22) brightness(.98)}
 .foto-slot .slot-tinta{position:absolute;inset:14px;pointer-events:none;background:linear-gradient(180deg,rgba(170,14,8,.42),rgba(50,3,2,.6));mix-blend-mode:multiply;border:1px solid rgba(216,166,74,.45)}
-.medalhao img{filter:grayscale(1) contrast(1.1);transform:scale(2.6)}
+.medalhao img{filter:grayscale(1) contrast(1.15)}
 @media(max-width:760px){.perfil .foto-slot .slot-tinta{inset:10px}}
+
+/* 05 · Ao vivo sem caixa (etapa 4) */
+.ao-vivo-ed .videos.reels{gap:clamp(1rem,2vw,1.6rem)}
+/* 08 · Galeria em mosaico (etapa 4) */
+.mosaico{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.3rem)}
+.mosaico-item{margin:0}
+.mosaico-item.destaque{grid-column:span 2;grid-row:span 2}
+.mosaico-item[hidden]{display:none}
+.mosaico .foto{aspect-ratio:3/4;border:1px solid rgba(216,166,74,.45)}
+.mosaico-item.destaque .foto{aspect-ratio:auto;height:calc(100% - 2.2rem);min-height:100%}
+.mosaico-item.destaque{display:flex;flex-direction:column}
+.mosaico-item.destaque .foto{flex:1;height:auto;min-height:0}
+.mosaico-leg{margin:.55rem 0 0;font-size:.95rem;letter-spacing:.05em;color:var(--selo-ouro)}
+.mosaico-mais{margin-top:2rem}
+.mosaico .foto:focus-visible{outline:2px solid #d8a64a;outline-offset:4px}
+@media(max-width:900px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mosaico{grid-template-columns:1fr}.mosaico-item.destaque{grid-column:auto;grid-row:auto}.mosaico-item.destaque .foto{aspect-ratio:3/4;flex:none}}
+/* 03 · Trajetória: linha do tempo vertical (aparece só com registros) */
+.linha-tempo{list-style:none;padding:0;margin:0;position:relative}
+.linha-tempo::before{content:"";position:absolute;left:5.4rem;top:.5rem;bottom:.5rem;width:1px;background:linear-gradient(var(--selo-ouro),rgba(216,166,74,.15))}
+.linha-tempo li{display:grid;grid-template-columns:4.4rem 1fr;gap:2.2rem;padding:0 0 2.2rem;position:relative}
+.linha-tempo li::before{content:"";position:absolute;left:calc(5.4rem - .55rem);top:.35rem;width:1.1rem;height:1.1rem;background:url(assets/ouroboros.png) center/contain no-repeat}
+.lt-ano{font:400 1.5rem/1.2 var(--disp);color:var(--selo-ouro);text-align:right}
+.lt-evento{margin:0;font:400 clamp(1.4rem,1rem + 1.2vw,2rem)/1.15 var(--disp);color:var(--osso)}
+.lt-local{margin:.3rem 0 0;color:var(--selo-ouro);letter-spacing:.05em}
+.lt-desc{margin:.6rem 0 0;color:var(--selo-tinta);max-width:40em}
 </style>
 </head>
 <body>
@@ -763,6 +789,16 @@ main .ed-lead.curto{max-width:44em}
   </section>
 </div>
 
+<!-- 03 · Trajetória: só aparece quando TRAJETORIA tiver registros confirmados -->
+<div id="bloco-trajetoria" hidden>
+  <section id="trajetoria" class="editorial trajetoria">
+    <div class="ed-wrap">
+      <header class="ed-cab"><h2>Trajetória</h2><p class="ed-sub">Cada show é uma volta do ciclo.</p></header>
+      <ol class="linha-tempo" id="lista-trajetoria"></ol>
+    </div>
+  </section>
+</div>
+
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
 <!-- 04 · Repertório -->
@@ -792,11 +828,14 @@ main .ed-lead.curto{max-width:44em}
 
 <!-- 05 · Ao vivo -->
 <div id="bloco-vivo" hidden>
-  <section id="ao-vivo"><div class="wrap selo">
-    <h2>Ao vivo</h2>
-    <p class="sub" id="videos-sub" hidden>Trechos da banda tocando. Escolha um vídeo: ele abre aqui mesmo, direto do nosso Instagram.</p>
-    <div class="videos" id="videos"></div>
-  </div></section>
+  <section id="ao-vivo" class="editorial ao-vivo-ed">
+    <div class="ed-wrap">
+      <header class="ed-cab"><h2>Ao vivo</h2>
+        <p class="ed-sub" id="videos-sub" hidden>Trechos da banda tocando. Escolha um vídeo: ele abre aqui mesmo, direto do nosso Instagram.</p>
+      </header>
+      <div class="videos" id="videos"></div>
+    </div>
+  </section>
 </div>
 
 <!-- 06 · Onde já estivemos (editorial: lista tipográfica, sem caixas) -->
@@ -841,15 +880,14 @@ main .ed-lead.curto{max-width:44em}
   </div></section>
 </div>
 
-<!-- 08 · Galeria (registros de palco; não são fotos oficiais da banda) -->
-<section id="galeria"><div class="wrap selo">
-  <h2>Galeria</h2>
-  <div class="galeria">
-    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy"></button></div>
-    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados" loading="lazy"></button></div>
-    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo" loading="lazy"></button></div>
+<!-- 08 · Galeria: registros de palco (fotos enviadas pela banda; não são o ensaio oficial) -->
+<section id="galeria" class="editorial galeria-ed">
+  <div class="ed-wrap">
+    <header class="ed-cab"><h2>Galeria</h2><p class="ed-sub">Registros de palco.</p></header>
+    <ul class="mosaico" id="mosaico"></ul>
+    <button class="btn vazado mosaico-mais" type="button" id="mosaico-mais" hidden aria-controls="mosaico"></button>
   </div>
-</div></section>
+</section>
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
@@ -937,31 +975,49 @@ const VIDEOS = [
 //   bio: biografia curta · papel: o que ele traz para o som da Samsara · influencias: lista de artistas
 // Campo vazio não aparece no site.
 const INTEGRANTES = [
-  {nome:"Wallyson Andrade", instrumento:"Fundador e guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"assets/fotos/integrantes/wallyson.jpg", rosto:"46% 24%",
+  {nome:"Wallyson Andrade", instrumento:"Fundador e guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"assets/fotos/integrantes/wallyson.jpg", rosto:"assets/fotos/integrantes/wallyson-rosto.jpg",
    bio:"Wallyson Andrade é o fundador da Samsara e guitarrista solo da banda. Idealizador do projeto, participou da construção de sua identidade musical e conceitual, reunindo influências do hard rock, heavy metal clássico e rock alternativo. Sua proposta é preservar a essência do rock, explorando riffs marcantes, solos melódicos e uma sonoridade que conecta diferentes gerações do gênero.",
    papel:"Uma identidade guitarrística marcada por riffs intensos, solos expressivos e pela combinação entre a tradição do rock clássico e a energia do hard rock contemporâneo.",
    influencias:["Greta Van Fleet","Black Sabbath","Led Zeppelin","Guns N’ Roses","Måneskin","Jimi Hendrix","Fleetwood Mac","Inhaler"]},
-  {nome:"Brenno Duranez", instrumento:"Baixo", instagram:"https://www.instagram.com/brennoduranez/", foto:"assets/fotos/integrantes/brenno.jpg", rosto:"44% 22%",
+  {nome:"Brenno Duranez", instrumento:"Baixo", instagram:"https://www.instagram.com/brennoduranez/", foto:"assets/fotos/integrantes/brenno.jpg", rosto:"assets/fotos/integrantes/brenno-rosto.jpg",
    bio:"Brenno Duranez é o baixista da Samsara, responsável por construir a sustentação grave que conecta a bateria às guitarras. Sua presença musical contribui para a força e consistência da banda, explorando a relação entre ritmo, peso e melodia. Seu instrumento é parte fundamental da identidade sonora do grupo.",
    papel:"Linhas de baixo encorpadas e pulsantes, criando profundidade, sustentação e conexão entre os elementos da banda.",
-   influencias:[], influenciasAConfirmar:["Black Sabbath","Led Zeppelin","Deep Purple","Red Hot Chili Peppers","Muse","Metallica"]},
-  {nome:"Guilherme Souza", instrumento:"Bateria", instagram:"https://www.instagram.com/guisouz4l/", foto:"assets/fotos/integrantes/guilherme.jpg", rosto:"56% 27%",
+   influencias:["Black Sabbath","Led Zeppelin","Deep Purple","Red Hot Chili Peppers","Muse","Metallica"]},
+  {nome:"Guilherme Souza", instrumento:"Bateria", instagram:"https://www.instagram.com/guisouz4l/", foto:"assets/fotos/integrantes/guilherme.jpg", rosto:"assets/fotos/integrantes/guilherme-rosto.jpg",
    bio:"Guilherme Souza é o baterista da Samsara, responsável por estabelecer a dinâmica e a pulsação das apresentações. Sua função vai além da marcação rítmica: a bateria conduz as transições, intensifica os momentos de impacto e dá movimento à sonoridade da banda. Sua participação é essencial para a energia e a intensidade do grupo.",
    papel:"Uma bateria energética e dinâmica, combinando precisão rítmica, intensidade e variações que dão personalidade às músicas.",
-   influencias:[], influenciasAConfirmar:["John Bonham (Led Zeppelin)","Ian Paice (Deep Purple)","Dave Grohl (Foo Fighters)","Chad Smith (Red Hot Chili Peppers)","Danny Carey (Tool)","Bill Ward (Black Sabbath)"]},
-  {nome:"Jeremias Gonçalves", instrumento:"Vocal", instagram:"https://www.instagram.com/soujeremiasg/", foto:"assets/fotos/integrantes/jeremias.jpg", rosto:"47% 9%",
+   influencias:["John Bonham (Led Zeppelin)","Ian Paice (Deep Purple)","Dave Grohl (Foo Fighters)","Chad Smith (Red Hot Chili Peppers)","Danny Carey (Tool)","Bill Ward (Black Sabbath)"]},
+  {nome:"Jeremias Gonçalves", instrumento:"Vocal", instagram:"https://www.instagram.com/soujeremiasg/", foto:"assets/fotos/integrantes/jeremias.jpg", rosto:"assets/fotos/integrantes/jeremias-rosto.jpg",
    bio:"Jeremias Gonçalves é o vocalista da Samsara e a voz que conduz a identidade musical da banda diante do público. Sua interpretação dá vida às composições e clássicos do repertório, explorando diferentes intensidades e expressões vocais. No palco, assume o papel de conectar a energia instrumental à experiência do público.",
    papel:"Uma presença vocal expressiva, capaz de transitar entre interpretações intensas, melódicas e marcantes.",
-   influencias:[], influenciasAConfirmar:["Robert Plant (Led Zeppelin)","Ozzy Osbourne (Black Sabbath)","Axl Rose (Guns N’ Roses)","Chris Cornell (Soundgarden)","Steven Tyler (Aerosmith)","Freddie Mercury (Queen)"]},
-  {nome:"Luciano Dias", instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"assets/fotos/integrantes/luciano.jpg", rosto:"49% 14%",
+   influencias:["Robert Plant (Led Zeppelin)","Ozzy Osbourne (Black Sabbath)","Axl Rose (Guns N’ Roses)","Chris Cornell (Soundgarden)","Steven Tyler (Aerosmith)","Freddie Mercury (Queen)"]},
+  {nome:"Luciano Dias", instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"assets/fotos/integrantes/luciano.jpg", rosto:"assets/fotos/integrantes/luciano-rosto.jpg",
    bio:"Luciano Dias é o guitarrista base da Samsara, responsável por construir a estrutura harmônica e rítmica que sustenta a sonoridade da banda. Sua guitarra complementa os solos e dialoga com os demais instrumentos, contribuindo para a construção de riffs, texturas e atmosferas. Sua participação fortalece a identidade coletiva do grupo.",
    papel:"Riffs consistentes, bases marcantes e texturas que dão corpo, peso e unidade às músicas.",
-   influencias:[], influenciasAConfirmar:["Tony Iommi (Black Sabbath)","Jimmy Page (Led Zeppelin)","Malcolm Young (AC/DC)","Tom Morello (Rage Against the Machine)","Josh Homme (Queens of the Stone Age)","John Frusciante (Red Hot Chili Peppers)"]}
+   influencias:["Tony Iommi (Black Sabbath)","Jimmy Page (Led Zeppelin)","Malcolm Young (AC/DC)","Tom Morello (Rage Against the Machine)","Josh Homme (Queens of the Stone Age)","John Frusciante (Red Hot Chili Peppers)"]}
 ];
-// influenciasAConfirmar: sugeridas pela banda em 08/12/2026, ainda A CONFIRMAR por cada integrante.
-// Não aparecem no site. Quando o integrante confirmar, mover a lista para "influencias".
+// Influências de Brenno, Guilherme, Jeremias e Luciano: sugeridas pela banda em 08/12/2026 e publicadas
+// a pedido do proprietário; cada integrante ainda pode trocar a própria lista.
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
 // Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
+// Galeria: registros de palco. local/data viram legenda. As 3 primeiras fotos antigas não têm local confirmado.
+const GALERIA = [
+  {src:"assets/fotos/palco/ceilandia-01.jpg", alt:"A Samsara completa no palco do Porks de Ceilândia", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/planaltina-01.jpg", alt:"Jeremias cantando, com a guitarra ao fundo, no Porks de Planaltina", local:"Porks de Planaltina"},
+  {src:"assets/fotos/palco/ceilandia-03.jpg", alt:"A banda tocando diante do banner da Samsara", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/ceilandia-04.jpg", alt:"Jeremias no microfone, com o banner da Samsara ao fundo", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/planaltina-02.jpg", alt:"A banda no palco do Porks de Planaltina, em preto e branco", local:"Porks de Planaltina"},
+  {src:"assets/fotos/palco/ceilandia-05.jpg", alt:"Jeremias cantando de perto, com a bateria ao fundo", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/ceilandia-02.jpg", alt:"Vista do palco com a banda inteira", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/ceilandia-07.jpg", alt:"Jeremias e Wallyson no palco", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/fotos/palco/ceilandia-06.jpg", alt:"A banda no palco, vista de frente", local:"Porks de Ceilândia", data:"2026-09-25"},
+  {src:"assets/banda-palco.jpg", alt:"A banda Samsara no palco, junto da bateria e do banner da banda"},
+  {src:"assets/banda-grupo.jpg", alt:"A banda Samsara posando com convidados"},
+  {src:"assets/banda-sobre.jpg", alt:"A banda Samsara no palco, diante da bandeira com o logotipo"}
+];
+const GALERIA_INICIAL = 9;   // quantas fotos aparecem antes de "Ver todas"
+// Trajetória: {ano, evento, local, descricao, foto}. Vazio = seção oculta. Não inventar datas.
+const TRAJETORIA = [];
 // Onde já estivemos: só registros confirmados pela banda (08/12/2026). Campos: nome, cidade, data (AAAA-MM-DD), descricao (opcional).
 // Não confirmados ainda (não publicar até a banda confirmar): Porks Planaltina, FACUP (Planaltina), Carme de Sol de Planaltina.
 const LOCAIS = [
@@ -1218,8 +1274,8 @@ if(INTEGRANTES.length){
     const b = el("button", null, "membro"); b.type = "button";
     b.id = "aba-" + slug(m.nome); b.setAttribute("role","tab"); b.setAttribute("aria-controls","perfil");
     const med = el("span", null, "medalhao"); med.setAttribute("aria-hidden","true");
-    const foto = urlLocal(m.foto);
-    if(foto){ const im = el("img"); im.src = foto; im.alt = ""; im.loading = "lazy"; if(m.rosto) im.style.transformOrigin = m.rosto; med.append(im); }
+    const rosto = urlLocal(m.rosto) || urlLocal(m.foto);
+    if(rosto){ const im = el("img"); im.src = rosto; im.alt = ""; im.loading = "lazy"; med.append(im); }
     else med.append(el("span",(m.nome||"?").charAt(0)));
     b.append(med, el("b", m.nome), el("small", m.instrumento || ""));
     b.addEventListener("click", () => mostrarPerfil(i, true));
@@ -1267,6 +1323,40 @@ if(LOCAIS.length){
     if(meta) li.append(el("span", meta, "palco-meta"));
     if(textoOk(l.descricao)) li.append(el("p", l.descricao, "palco-desc"));
     $("lista-locais").append(li);
+  });
+}
+// Galeria (mosaico): monta as fotos; a ampliação (lightbox) usa os botões [data-zoom]
+(function(){
+  const ul = $("mosaico"), lista = GALERIA.filter(g => g && urlLocal(g.src));
+  lista.forEach((g, i) => {
+    const li = el("li", null, "mosaico-item" + (i === 0 ? " destaque" : ""));
+    if(i >= GALERIA_INICIAL) li.hidden = true;
+    const bt = el("button", null, "foto"); bt.type = "button"; bt.dataset.zoom = "";
+    const im = el("img"); im.src = g.src; im.alt = g.alt || "Registro de palco da Samsara"; im.loading = "lazy"; im.decoding = "async"; im.width = 1080; im.height = 1440;
+    bt.append(im); li.append(bt);
+    const leg = [g.local, g.data && dataOk(g.data) ? dataBR(g.data,{day:"2-digit",month:"2-digit",year:"numeric"}) : ""].filter(Boolean).join(" · ");
+    if(leg) li.append(el("p", leg, "mosaico-leg"));
+    ul.append(li);
+  });
+  const mais = $("mosaico-mais"), ocultas = lista.length - GALERIA_INICIAL;
+  if(ocultas > 0){
+    mais.hidden = false; mais.textContent = "Ver todas as fotos (" + lista.length + ")"; mais.setAttribute("aria-expanded","false");
+    mais.addEventListener("click", () => {
+      ul.querySelectorAll(".mosaico-item[hidden]").forEach(li => li.hidden = false);
+      mais.hidden = true; mais.setAttribute("aria-expanded","true");
+      const prox = ul.querySelectorAll(".mosaico-item")[GALERIA_INICIAL]; if(prox) prox.querySelector("button").focus();
+    });
+  }
+})();
+// Trajetória: aparece só com registros
+if(TRAJETORIA.length){
+  $("bloco-trajetoria").hidden = false;
+  TRAJETORIA.filter(t => t && textoOk(t.evento)).sort((a,b) => String(a.ano).localeCompare(String(b.ano))).forEach(t => {
+    const li = el("li"); li.append(el("span", String(t.ano || ""), "lt-ano"));
+    const c = el("div", null, "lt-corpo"); c.append(el("h3", t.evento, "lt-evento"));
+    if(textoOk(t.local)) c.append(el("p", t.local, "lt-local"));
+    if(textoOk(t.descricao)) c.append(el("p", t.descricao, "lt-desc"));
+    li.append(c); $("lista-trajetoria").append(li);
   });
 }
 // Espaços de foto (foto-slot): com data-src vira foto; sem, fica a composição da identidade (ouroboros + escamas)
