@@ -678,6 +678,12 @@ main .ed-lead.curto{max-width:44em}
 .ant-cidade{color:var(--selo-apagado)}
 @media(max-width:600px){.anteriores-lista li{grid-template-columns:1fr}.ant-cidade{font-size:.9em}}
 @media(prefers-reduced-motion:reduce){.anteriores summary::before{transition:none}}
+
+/* fotos nos espaços (foto-slot): mesmo tratamento das fotos do site, preto e branco com véu vermelho */
+.foto-slot>img{filter:grayscale(1) contrast(1.22) brightness(.98)}
+.foto-slot .slot-tinta{position:absolute;inset:14px;pointer-events:none;background:linear-gradient(180deg,rgba(170,14,8,.42),rgba(50,3,2,.6));mix-blend-mode:multiply;border:1px solid rgba(216,166,74,.45)}
+.medalhao img{filter:grayscale(1) contrast(1.1);transform:scale(2.6)}
+@media(max-width:760px){.perfil .foto-slot .slot-tinta{inset:10px}}
 </style>
 </head>
 <body>
@@ -931,23 +937,23 @@ const VIDEOS = [
 //   bio: biografia curta · papel: o que ele traz para o som da Samsara · influencias: lista de artistas
 // Campo vazio não aparece no site.
 const INTEGRANTES = [
-  {nome:"Wallyson Andrade", instrumento:"Fundador e guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"",
+  {nome:"Wallyson Andrade", instrumento:"Fundador e guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"assets/fotos/integrantes/wallyson.jpg", rosto:"46% 24%",
    bio:"Wallyson Andrade é o fundador da Samsara e guitarrista solo da banda. Idealizador do projeto, participou da construção de sua identidade musical e conceitual, reunindo influências do hard rock, heavy metal clássico e rock alternativo. Sua proposta é preservar a essência do rock, explorando riffs marcantes, solos melódicos e uma sonoridade que conecta diferentes gerações do gênero.",
    papel:"Uma identidade guitarrística marcada por riffs intensos, solos expressivos e pela combinação entre a tradição do rock clássico e a energia do hard rock contemporâneo.",
    influencias:["Greta Van Fleet","Black Sabbath","Led Zeppelin","Guns N’ Roses","Måneskin","Jimi Hendrix","Fleetwood Mac","Inhaler"]},
-  {nome:"Brenno Duranez", instrumento:"Baixo", instagram:"https://www.instagram.com/brennoduranez/", foto:"",
+  {nome:"Brenno Duranez", instrumento:"Baixo", instagram:"https://www.instagram.com/brennoduranez/", foto:"assets/fotos/integrantes/brenno.jpg", rosto:"44% 22%",
    bio:"Brenno Duranez é o baixista da Samsara, responsável por construir a sustentação grave que conecta a bateria às guitarras. Sua presença musical contribui para a força e consistência da banda, explorando a relação entre ritmo, peso e melodia. Seu instrumento é parte fundamental da identidade sonora do grupo.",
    papel:"Linhas de baixo encorpadas e pulsantes, criando profundidade, sustentação e conexão entre os elementos da banda.",
    influencias:[], influenciasAConfirmar:["Black Sabbath","Led Zeppelin","Deep Purple","Red Hot Chili Peppers","Muse","Metallica"]},
-  {nome:"Guilherme Souza", instrumento:"Bateria", instagram:"https://www.instagram.com/guisouz4l/", foto:"",
+  {nome:"Guilherme Souza", instrumento:"Bateria", instagram:"https://www.instagram.com/guisouz4l/", foto:"assets/fotos/integrantes/guilherme.jpg", rosto:"56% 27%",
    bio:"Guilherme Souza é o baterista da Samsara, responsável por estabelecer a dinâmica e a pulsação das apresentações. Sua função vai além da marcação rítmica: a bateria conduz as transições, intensifica os momentos de impacto e dá movimento à sonoridade da banda. Sua participação é essencial para a energia e a intensidade do grupo.",
    papel:"Uma bateria energética e dinâmica, combinando precisão rítmica, intensidade e variações que dão personalidade às músicas.",
    influencias:[], influenciasAConfirmar:["John Bonham (Led Zeppelin)","Ian Paice (Deep Purple)","Dave Grohl (Foo Fighters)","Chad Smith (Red Hot Chili Peppers)","Danny Carey (Tool)","Bill Ward (Black Sabbath)"]},
-  {nome:"Jeremias Gonçalves", instrumento:"Vocal", instagram:"https://www.instagram.com/soujeremiasg/", foto:"",
+  {nome:"Jeremias Gonçalves", instrumento:"Vocal", instagram:"https://www.instagram.com/soujeremiasg/", foto:"assets/fotos/integrantes/jeremias.jpg", rosto:"47% 9%",
    bio:"Jeremias Gonçalves é o vocalista da Samsara e a voz que conduz a identidade musical da banda diante do público. Sua interpretação dá vida às composições e clássicos do repertório, explorando diferentes intensidades e expressões vocais. No palco, assume o papel de conectar a energia instrumental à experiência do público.",
    papel:"Uma presença vocal expressiva, capaz de transitar entre interpretações intensas, melódicas e marcantes.",
    influencias:[], influenciasAConfirmar:["Robert Plant (Led Zeppelin)","Ozzy Osbourne (Black Sabbath)","Axl Rose (Guns N’ Roses)","Chris Cornell (Soundgarden)","Steven Tyler (Aerosmith)","Freddie Mercury (Queen)"]},
-  {nome:"Luciano Dias", instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"",
+  {nome:"Luciano Dias", instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"assets/fotos/integrantes/luciano.jpg", rosto:"49% 14%",
    bio:"Luciano Dias é o guitarrista base da Samsara, responsável por construir a estrutura harmônica e rítmica que sustenta a sonoridade da banda. Sua guitarra complementa os solos e dialoga com os demais instrumentos, contribuindo para a construção de riffs, texturas e atmosferas. Sua participação fortalece a identidade coletiva do grupo.",
    papel:"Riffs consistentes, bases marcantes e texturas que dão corpo, peso e unidade às músicas.",
    influencias:[], influenciasAConfirmar:["Tony Iommi (Black Sabbath)","Jimmy Page (Led Zeppelin)","Malcolm Young (AC/DC)","Tom Morello (Rage Against the Machine)","Josh Homme (Queens of the Stone Age)","John Frusciante (Red Hot Chili Peppers)"]}
@@ -1213,7 +1219,7 @@ if(INTEGRANTES.length){
     b.id = "aba-" + slug(m.nome); b.setAttribute("role","tab"); b.setAttribute("aria-controls","perfil");
     const med = el("span", null, "medalhao"); med.setAttribute("aria-hidden","true");
     const foto = urlLocal(m.foto);
-    if(foto){ const im = el("img"); im.src = foto; im.alt = ""; im.loading = "lazy"; med.append(im); }
+    if(foto){ const im = el("img"); im.src = foto; im.alt = ""; im.loading = "lazy"; if(m.rosto) im.style.transformOrigin = m.rosto; med.append(im); }
     else med.append(el("span",(m.nome||"?").charAt(0)));
     b.append(med, el("b", m.nome), el("small", m.instrumento || ""));
     b.addEventListener("click", () => mostrarPerfil(i, true));
@@ -1271,6 +1277,7 @@ function montarFotoSlot(f){
   const img = el("img"); img.src = src; img.alt = f.dataset.alt || ""; img.loading = "lazy"; img.decoding = "async";
   if(f.dataset.foco) img.style.objectPosition = f.dataset.foco;
   f.append(img);
+  if(f.dataset.tinta !== "nao") f.append(el("span", null, "slot-tinta"));
 }
 document.querySelectorAll(".foto-slot").forEach(montarFotoSlot);
 
