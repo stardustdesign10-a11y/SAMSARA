@@ -272,6 +272,13 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 /* logo iridescente, sem brilho: as cores deslizam sobre as escamas como numa cobra de verdade */
 .logo{position:relative;z-index:2;width:var(--L);filter:none;animation:none}
 .cam img{opacity:0}
+/* brilho vermelho leve atrás do ouroboros e do nome (imagens já desfocadas: não pesa na animação) */
+.cam img.brilho{position:absolute;inset:0;opacity:0;pointer-events:none;transform-origin:51.8% 50.3%;will-change:opacity,transform;
+  animation:pulsa-brilho 3.6s ease-in-out calc(var(--t0) + 2.4s) infinite}
+.texto img.brilho{transform-origin:51.8% 51%;--forte:.95;--fraco:.4;animation-duration:3.6s;animation-delay:calc(var(--t0) + 3.3s)}
+/* o brilho respira: acende e apaga devagar, sem parar */
+@keyframes pulsa-brilho{0%,100%{opacity:var(--fraco,.25);transform:scale(.985)}50%{opacity:var(--forte,.8);transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.cam img.brilho{animation:none;opacity:.5}}
 /* entrada: o ouroboros chega de fora, enorme e enevoado, girando ao contrário, e se fecha em volta do centro; ao travar, solta uma onda de energia */
 .anel{animation:serpente 2.2s cubic-bezier(.7,0,.25,1) var(--t0) both,rodar 36s linear calc(var(--t0) + 2.2s) infinite}
 @keyframes serpente{0%{opacity:0;transform:rotate(150deg) scale(2.1);filter:blur(18px) drop-shadow(0 0 0 rgba(224,42,28,0))}50%{opacity:.85;filter:blur(5px) drop-shadow(0 0 30px rgba(224,42,28,.9))}86%{opacity:1;transform:rotate(-5deg) scale(.96);filter:blur(0) drop-shadow(0 0 26px rgba(255,60,40,.9))}100%{opacity:1;transform:none;filter:none}}
@@ -533,7 +540,7 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
   <h1 class="sr-only">Samsara, banda cover de rock</h1>
   <div class="palco">
     <div id="roda" aria-hidden="true"><svg class="c1" viewBox="-500 -500 1000 1000"><defs><linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="-260" y1="-260" x2="260" y2="260" spreadMethod="reflect"><stop offset="0" stop-color="#f6dc8f"/><stop offset=".18" stop-color="#d8a64a"/><stop offset=".34" stop-color="#a0281a"/><stop offset=".5" stop-color="#e02a1c"/><stop offset=".66" stop-color="#ffd27a"/><stop offset=".82" stop-color="#b8862c"/><stop offset="1" stop-color="#f6dc8f"/><animateTransform attributeName="gradientTransform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></linearGradient></defs><g id="r1"></g></svg><svg class="c2" viewBox="-500 -500 1000 1000"><g id="r2"></g></svg><div class="luz l1"><div class="contra"><i class="feixe"></i></div></div><div class="luz l2"><div class="contra"><i class="feixe"></i></div></div><div class="bala"><i class="rastro"></i><i class="aura"></i><i class="ponta"></i></div></div>
-    <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div></div>
+    <div class="logo" role="img" aria-label="Samsara"><div class="cam anel"><img class="brilho" src="assets/brilho-anel.png" alt=""><img src="assets/logo-anel.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div><div class="cam texto"><img class="brilho" src="assets/brilho-texto.png" alt=""><img src="assets/logo-texto.png" alt=""><span class="pulso" aria-hidden="true"><i></i></span></div></div>
   </div>
   <div class="faixa-hero">
     <p>O ciclo não termina. Só muda de forma.</p>
