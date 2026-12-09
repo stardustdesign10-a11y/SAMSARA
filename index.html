@@ -516,6 +516,98 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
   @keyframes nome{0%{opacity:0;transform:scale(1.55)}60%{opacity:1}100%{opacity:1;transform:scale(1.2)}}
   .logo::before{box-shadow:none}
 }
+/* =====================================================================
+   REESTRUTURAÇÃO EDITORIAL · ETAPA 1 (08/12/2026)
+   Tudo escopado em main: nada aqui alcança o menu nem a abertura.
+   Três tipos de seção: editorial (sem caixa), gráfica e funcional (.selo).
+   ===================================================================== */
+main section{scroll-margin-top:4.2rem}
+main .editorial{position:relative;padding:clamp(4.5rem,9vw,8.5rem) 0;
+  background:radial-gradient(75% 65% at 35% 45%,rgba(5,2,2,.82),rgba(5,2,2,.5) 60%,rgba(5,2,2,0) 100%)}
+main .ed-wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+main .editorial p,main .editorial li,main .editorial dd{text-shadow:0 1px 3px #000}
+main .ed-cab{margin-bottom:clamp(2rem,4vw,3.2rem)}
+main .ed-cab h2{font-size:clamp(2.9rem,7.4vw,6rem);line-height:1;margin-bottom:0;color:var(--osso)}
+main .ed-cab h2::after{width:11rem;margin-top:1.2rem;background:linear-gradient(90deg,var(--selo-ouro),#a0281a 45%,transparent)}
+main .ed-sub{margin:1.3rem 0 0;font:italic 400 clamp(1.3rem,1rem + 1.1vw,1.95rem)/1.3 var(--serif);color:var(--selo-ouro);letter-spacing:.02em}
+main .ed-lead{font-size:clamp(1.3rem,1.05rem + .85vw,1.78rem);line-height:1.55;color:var(--selo-tinta);letter-spacing:.015em;max-width:38em;margin:0}
+main .ed-lead.curto{max-width:44em}
+
+/* 01 · Essência */
+.ess-grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(15rem,.85fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.essencia .ed-lead::first-letter{float:left;font:400 3.5em/.8 var(--disp);color:#e02a1c;margin:.08em .14em 0 0;text-shadow:0 0 22px rgba(224,42,28,.55),0 0 1px #f6dc8f}
+.ess-blocos{margin-top:clamp(2.4rem,5vw,3.6rem)}
+.ess-blocos>div{display:grid;grid-template-columns:8.5rem 1fr;gap:1.5rem;padding:1.4rem 0;border-top:1px solid rgba(216,166,74,.28)}
+.ess-blocos>div:last-child{border-bottom:1px solid rgba(216,166,74,.28)}
+.ess-blocos h3{font:400 1.35rem/1.3 var(--disp);color:var(--selo-ouro);letter-spacing:.04em;margin:0}
+.ess-blocos p{margin:0;font-size:clamp(1.08rem,1rem + .3vw,1.25rem);line-height:1.6;color:var(--selo-tinta)}
+.ess-refs{margin:1.8rem 0 0;font-size:1.05rem;line-height:1.6;color:var(--selo-apagado);letter-spacing:.04em}
+.ess-refs span{color:var(--selo-ouro);margin-right:.8rem}
+.essencia .foto-slot{position:sticky;top:5.5rem}
+
+/* foto-slot: espaço de foto. Sem foto, mostra a composição da identidade (escamas + ouroboros dourado) */
+.foto-slot{margin:0;padding:14px;--c:48px;aspect-ratio:var(--proporcao,4/5);box-sizing:border-box}
+.foto-slot>img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:cover;display:block}
+.foto-slot.vazio-slot::before{content:"";position:absolute;inset:14px;border:1px solid rgba(216,166,74,.45);
+  background:radial-gradient(60% 50% at 50% 46%,rgba(179,18,12,.32),transparent 70%),linear-gradient(rgba(6,2,2,.55),rgba(6,2,2,.88)),#060202 url(assets/textura-escamas.jpg) center/300px}
+.foto-slot .slot-selo{position:absolute;left:50%;top:46%;width:64%;aspect-ratio:1;translate:-50% -50%;opacity:.42;
+  background:linear-gradient(135deg,#f6dc8f,#b8862c 40%,#a0281a 70%,#f6dc8f);
+  -webkit-mask:url(assets/logo-anel.png) center/contain no-repeat;mask:url(assets/logo-anel.png) center/contain no-repeat}
+.foto-slot .slot-inicial{position:absolute;left:50%;top:46%;translate:-51% -50%;font:400 clamp(3rem,9vw,5.5rem)/1 var(--disp);color:rgba(224,42,28,.75)}
+
+/* 06 · Onde já estivemos: lista tipográfica */
+.palcos{list-style:none;padding:0;margin:0;border-top:1px solid rgba(216,166,74,.28)}
+.palcos li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.4rem 2rem;padding:clamp(1.1rem,2.4vw,1.7rem) 0;border-bottom:1px solid rgba(216,166,74,.28)}
+.palco-nome{font:400 clamp(1.9rem,1.2rem + 3vw,3.6rem)/1.05 var(--disp);color:var(--osso);transition:color .3s}
+.palcos li:hover .palco-nome{color:#ff6a5a}
+.palco-meta{font-size:1.05rem;letter-spacing:.08em;color:var(--selo-ouro);white-space:nowrap}
+.palco-desc{grid-column:1/-1;margin:.2rem 0 0;color:var(--selo-apagado);max-width:44em}
+
+/* 09 · Contrate */
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(2.4rem,5vw,3.6rem) 0 2.4rem;border-top:1px solid rgba(216,166,74,.3);border-bottom:1px solid rgba(216,166,74,.3)}
+.ficha>div{padding:1.5rem 1.6rem 1.6rem 0}
+.ficha>div+div{border-left:1px solid rgba(216,166,74,.2);padding-left:1.6rem}
+.ficha dt{font:400 1.3rem/1.2 var(--disp);color:var(--selo-ouro);letter-spacing:.04em;margin-bottom:.55rem}
+.ficha dd{margin:0;font-size:1.08rem;line-height:1.55;color:var(--selo-tinta)}
+.contrate-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.contrate .canais{display:flex;flex-wrap:wrap;gap:.8rem}
+.presskit-link{color:var(--selo-ouro);font-size:1.1rem;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid rgba(216,166,74,.5);padding:.6rem 0 .2rem;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:flex-end}
+.presskit-link:hover{color:#f6dc8f;border-bottom-color:#f6dc8f}
+.contrate .contrate-form{width:100%;max-width:none;margin:clamp(2.8rem,6vw,4.2rem) 0 0}
+.contrate-form h3{font:400 clamp(1.7rem,3vw,2.3rem)/1.1 var(--disp);color:var(--osso);margin:0 0 1.6rem}
+.contrate-form form{max-width:none;grid-template-columns:1fr 1fr;gap:1rem 1.4rem}
+.contrate-form form>*{grid-column:1/-1}
+.contrate-form .linha2{gap:1rem 1.4rem}
+.contrate-form form>label:nth-of-type(1),.contrate-form form>label:nth-of-type(2){grid-column:auto}
+
+/* listas vazias (repertório e agenda): mensagem centralizada, sem quebrar a grade */
+.selo .repertorio li.vazio:not(.erro-carga),.selo .shows li.vazio:not(.erro-carga){display:block;column-span:all;text-align:center;
+  padding:2.4rem 1rem 2rem;border:0;background:none;box-shadow:none;font-style:normal;font-size:1.1em;line-height:1.5;color:var(--selo-apagado)}
+.selo .repertorio li.vazio:not(.erro-carga)::before,.selo .shows li.vazio:not(.erro-carga)::before{content:"";display:block;width:3.4rem;height:3.4rem;margin:0 auto 1rem;
+  background:url(assets/ouroboros.png) center/contain no-repeat;opacity:.55}
+
+/* galeria com três registros */
+.selo .galeria:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+
+@media(max-width:900px){
+  .ess-grade{grid-template-columns:1fr}
+  .essencia .foto-slot{position:relative;top:auto;max-width:26rem;width:100%;margin:0 auto}
+  .ficha{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ficha>div:nth-child(3){border-left:0;padding-left:0}
+  .ficha>div:nth-child(n+3){border-top:1px solid rgba(216,166,74,.2)}
+  .selo .galeria:has(>:nth-child(3)){grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .ess-blocos>div{grid-template-columns:1fr;gap:.5rem}
+  .palcos li{grid-template-columns:1fr}
+  .palco-meta{white-space:normal}
+  .ficha{grid-template-columns:1fr}
+  .ficha>div,.ficha>div+div{border-left:0;padding:1.2rem 0}
+  .ficha>div+div{border-top:1px solid rgba(216,166,74,.2)}
+  .contrate-form form{grid-template-columns:1fr}
+  .contrate-form form>label:nth-of-type(1),.contrate-form form>label:nth-of-type(2){grid-column:1/-1}
+  .selo .galeria:has(>:nth-child(3)){grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -548,27 +640,50 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 
 <main id="conteudo" tabindex="-1">
 
-<div class="divisor"><img src="assets/roda.png" alt=""></div>
-
-<section id="sobre" class="sobre papel"><div class="wrap selo">
-  <div>
-    <h2>Sobre a banda</h2>
-    <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
-    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+<!-- 01 · A essência (editorial: sem caixa, o texto é o protagonista) -->
+<section id="sobre" class="editorial essencia">
+  <div class="ed-wrap">
+    <header class="ed-cab">
+      <h2>A essência da Samsara</h2>
+      <p class="ed-sub">O ciclo não termina. Só muda de forma.</p>
+    </header>
+    <div class="ess-grade">
+      <div class="ess-texto">
+        <p class="ed-lead">Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
+        <div class="ess-blocos">
+          <div>
+            <h3>O nome</h3>
+            <p>Samsara vem do sânscrito e nomeia o ciclo de nascimento, morte e renascimento. É a melhor tradução do que fazemos com o rock: nada do que marcou época se perde; tudo volta, transformado.</p>
+          </div>
+          <div>
+            <h3>O selo</h3>
+            <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+          </div>
+          <div>
+            <h3>O som</h3>
+            <p>Hard rock, rock clássico pesado e rock alternativo. Riffs que atravessaram gerações, tocados com peso, volume e energia de palco.</p>
+          </div>
+        </div>
+        <!-- Referências PROVISÓRIAS (08/12/2026): artistas dos vídeos da banda no Instagram. Trocar pela lista oficial quando os integrantes confirmarem. -->
+        <p class="ess-refs"><span>Referências</span> Pearl Jam · Greta Van Fleet · AC/DC · Guns N’ Roses · The Neighbourhood</p>
+      </div>
+      <!-- Espaço da foto oficial da banda (4:5). Para usar: data-src="assets/fotos/banda-oficial-v.jpg" -->
+      <figure class="moldura foto-slot" style="--proporcao:4/5" data-src="" data-alt="A banda Samsara"></figure>
+    </div>
   </div>
-  <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo"></button></div>
-</div></section>
+</section>
 
-<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-
+<!-- 02 · Formação -->
 <div id="bloco-integrantes" hidden>
   <section id="integrantes"><div class="wrap selo">
     <h2>Integrantes</h2>
     <ul class="equipe" id="equipe"></ul>
   </div></section>
-  <div class="divisor"><img src="assets/roda.png" alt=""></div>
 </div>
 
+<div class="divisor"><img src="assets/roda.png" alt=""></div>
+
+<!-- 04 · Repertório -->
 <section id="repertorio"><div class="wrap selo">
   <h2>Repertório</h2>
   <p class="sub">Lado A e lado B, como em um disco.</p>
@@ -587,9 +702,29 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
   </div>
 </div></section>
 
-<div class="divisor"><img src="assets/roda.png" alt=""></div>
+<!-- 05 · Ao vivo -->
+<div id="bloco-vivo" hidden>
+  <section id="ao-vivo"><div class="wrap selo">
+    <h2>Ao vivo</h2>
+    <p class="sub" id="videos-sub" hidden>Trechos da banda tocando. Escolha um vídeo: ele abre aqui mesmo, direto do nosso Instagram.</p>
+    <div class="videos" id="videos"></div>
+  </div></section>
+</div>
 
-<section id="shows" class="papel"><div class="wrap selo">
+<!-- 06 · Onde já estivemos (editorial: lista tipográfica, sem caixas) -->
+<div id="bloco-locais" hidden>
+  <section id="locais" class="editorial locais-ed">
+    <div class="ed-wrap">
+      <header class="ed-cab"><h2>Onde já estivemos</h2></header>
+      <ol class="palcos" id="lista-locais"></ol>
+    </div>
+  </section>
+</div>
+
+<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
+
+<!-- 07 · Agenda -->
+<section id="shows"><div class="wrap selo">
   <h2>Shows</h2>
   <ul class="shows" id="lista-shows"><li class="vazio">Carregando&hellip;</li></ul>
   <div class="mini">
@@ -607,69 +742,66 @@ dialog .fechar{width:44px;height:44px;top:-3.2rem}
 
 <!-- Ensaios: seção retirada do site em 08/12/2026 por decisão da banda (agenda interna). Os dados continuam na tabela rehearsals. -->
 
-<div id="bloco-vivo" hidden>
-  <div class="divisor"><img src="assets/roda.png" alt=""></div>
-  <section id="ao-vivo"><div class="wrap selo">
-    <h2>Ao vivo</h2>
-    <p class="sub" id="videos-sub" hidden>Trechos da banda tocando. Escolha um vídeo: ele abre aqui mesmo, direto do nosso Instagram.</p>
-    <div class="videos" id="videos"></div>
-  </div></section>
-</div>
-
-<div id="bloco-locais" hidden>
-  <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-  <section id="locais"><div class="wrap selo">
-    <h2>Já tocamos em</h2>
-    <ul class="locais" id="lista-locais"></ul>
-  </div></section>
-</div>
-
 <div id="bloco-depoimentos" hidden>
-  <div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
   <section id="depoimentos"><div class="wrap selo">
     <h2>Quem já contratou</h2>
     <ul class="depoimentos" id="lista-depoimentos"></ul>
   </div></section>
 </div>
 
-<div class="divisor"><img src="assets/ouroboros.png" alt=""></div>
-
-<section id="galeria" class="papel"><div class="wrap selo">
+<!-- 08 · Galeria (registros de palco; não são fotos oficiais da banda) -->
+<section id="galeria"><div class="wrap selo">
   <h2>Galeria</h2>
   <div class="galeria">
     <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco, junto da bateria e do banner da banda" loading="lazy"></button></div>
     <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-grupo.jpg" alt="A banda Samsara posando com convidados" loading="lazy"></button></div>
+    <div class="moldura"><button class="foto" type="button" data-zoom><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco, diante da bandeira com o logotipo" loading="lazy"></button></div>
   </div>
 </div></section>
 
 <div class="divisor"><img src="assets/roda.png" alt=""></div>
 
-<section id="contato" class="contato"><div class="wrap selo">
-  <div>
-    <h2>Contrate a banda</h2>
-    <p class="sub">Bares, festas, festivais e eventos privados. Conte a data, o local e o tipo de evento, que respondemos com a proposta.</p>
-    <div class="canais" id="canais"></div>
-    <p class="sub" style="margin:1.25rem 0 0"><a href="presskit.html">Press kit para contratantes</a></p>
-  </div>
-  <form id="form">
-    <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
-    <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
-    <div class="linha2">
-      <label>Data do evento <input name="data" type="date"></label>
-      <label>Cidade <input name="cidade" maxlength="80"></label>
+<!-- 09 · Contrate (editorial + formulário no selo) -->
+<section id="contato" class="editorial contrate">
+  <div class="ed-wrap">
+    <header class="ed-cab">
+      <h2>Contrate a Samsara</h2>
+      <p class="ed-sub">Leve a experiência Samsara para o seu evento.</p>
+    </header>
+    <p class="ed-lead curto">Hard rock e rock clássico ao vivo, com o peso e o rito que são a nossa marca. Conte a data, o local e o tipo de evento, que respondemos com a proposta.</p>
+    <dl class="ficha">
+      <div><dt>Eventos</dt><dd>Bares, festas, festivais e eventos privados.</dd></div>
+      <div><dt>Formatos</dt><dd>Sets de 1 h, 2 h ou 3 h.</dd></div>
+      <div><dt>Estrutura</dt><dd>Levamos instrumentos, amplificadores, pedais, bateria e microfones. Do local, só precisamos de mesa de som.</dd></div>
+      <div><dt>Região</dt><dd>Brasília e entorno. Fora do DF, o contratante arca com passagem, hospedagem e consumo.</dd></div>
+    </dl>
+    <div class="contrate-acoes">
+      <div class="canais" id="canais"></div>
+      <a class="presskit-link" href="presskit.html">Press kit para contratantes</a>
     </div>
-    <label>Tipo de evento
-      <select name="tipo">
-        <option value="">Selecione</option><option>Bar ou restaurante</option><option>Festa privada</option>
-        <option>Casamento</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option>
-      </select>
-    </label>
-    <label>Mensagem <textarea name="message" maxlength="1200" placeholder="Conte mais sobre o evento (opcional)"></textarea></label>
-    <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div><button class="btn" type="submit">Pedir proposta</button></div>
-    <p id="status" role="status"></p>
-  </form>
-</div></section>
+    <div class="wrap selo contrate-form">
+      <h3>Peça uma proposta</h3>
+      <form id="form">
+        <label>Nome <input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>E-mail <input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+        <div class="linha2">
+          <label>Data do evento <input name="data" type="date"></label>
+          <label>Cidade <input name="cidade" maxlength="80"></label>
+        </div>
+        <label>Tipo de evento
+          <select name="tipo">
+            <option value="">Selecione</option><option>Bar ou restaurante</option><option>Festa privada</option>
+            <option>Casamento</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option>
+          </select>
+        </label>
+        <label>Mensagem <textarea name="message" maxlength="1200" placeholder="Conte mais sobre o evento (opcional)"></textarea></label>
+        <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><button class="btn" type="submit">Pedir proposta</button></div>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -717,7 +849,12 @@ const INTEGRANTES = [
 ];
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
 // Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
-const LOCAIS = ["Porks Ceilândia", "Porks Planaltina", "FACUP · Feira de Arte e Cultura de Planaltina", "Carme de sol de Planaltina"];
+// Onde já estivemos: só registros confirmados pela banda (08/12/2026). Campos: nome, cidade, data (AAAA-MM-DD), descricao (opcional).
+// Não confirmados ainda (não publicar até a banda confirmar): Porks Planaltina, FACUP (Planaltina), Carme de Sol de Planaltina.
+const LOCAIS = [
+  {nome:"Porks de Sobradinho", cidade:"Sobradinho, DF", data:"2026-08-25"},
+  {nome:"Porks de Ceilândia",  cidade:"Ceilândia, DF",  data:"2026-09-25"}
+];
 
 // Se a biblioteca não carregar (CDN fora do ar), db fica null e o site não quebra.
 const db = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
@@ -832,7 +969,7 @@ async function mostrarRepertorio(){
   const art = f => f.artist || f.album || "";
   faixas.sort((a,b) => art(a).localeCompare(art(b),"pt-BR") || (a.title||"").localeCompare(b.title||"","pt-BR"));
   let k = 0; const meio = Math.ceil(faixas.length / 2);
-  preencher(ul, faixas, "Repertório em breve.", f => {
+  preencher(ul, faixas, "O repertório está sendo preparado. Enquanto isso, peça a sua música aqui embaixo.", f => {
     const i = k++, lado = (i < meio ? "A" : "B") + ((i < meio ? i : i - meio) + 1);
     const li = el("li"); li.append(el("span", lado, "n"), el("span", f.title, "t"), el("span", null, "pontos"));
     if(art(f)) li.append(el("small", art(f))); return li;
@@ -849,7 +986,7 @@ async function mostrarShows(){
   const validos = descartarInvalidos(dados, s => s && dataOk(s.date) && textoOk(s.venue) && textoOk(s.city), "Shows");
   const futuros = validos.filter(s => s.date >= hoje).sort((a,b) => a.date.localeCompare(b.date));
   mostrarProximo(futuros[0]);
-  preencher(ul, futuros, "Nenhum show marcado por enquanto.", s => {
+  preencher(ul, futuros, "Nenhum show marcado por enquanto. Deixe seu contato aqui embaixo e avisamos quando houver data nova.", s => {
     const li = el("li"), d = el("div",null,"data");
     d.append(el("b", dataBR(s.date,{day:"2-digit"})), el("small", dataBR(s.date,{month:"short"}).replace(".","")));
     const b = el("div"); b.append(el("span", s.venue, "t"), el("small", s.city, "local"), acoesShow(s));
@@ -943,7 +1080,24 @@ if(INTEGRANTES.length){
     $("equipe").append(li);
   });
 }
-if(LOCAIS.length){ $("bloco-locais").hidden = false; LOCAIS.forEach(n => $("lista-locais").append(el("li",n))); }
+if(LOCAIS.length){
+  $("bloco-locais").hidden = false;
+  LOCAIS.filter(l => l && textoOk(l.nome)).sort((a,b) => (a.data||"").localeCompare(b.data||"")).forEach(l => {
+    const li = el("li"); li.append(el("span", l.nome, "palco-nome"));
+    const meta = [l.cidade, l.data && dataOk(l.data) ? dataBR(l.data,{day:"2-digit",month:"2-digit",year:"numeric"}) : ""].filter(Boolean).join(" · ");
+    if(meta) li.append(el("span", meta, "palco-meta"));
+    if(textoOk(l.descricao)) li.append(el("p", l.descricao, "palco-desc"));
+    $("lista-locais").append(li);
+  });
+}
+// Espaços de foto (foto-slot): com data-src vira foto; sem, fica a composição da identidade (ouroboros + escamas)
+document.querySelectorAll(".foto-slot").forEach(f => {
+  const src = (f.dataset.src || "").trim();
+  if(!src) { f.classList.add("vazio-slot"); f.setAttribute("aria-hidden","true"); f.append(el("span",null,"slot-selo")); if(f.dataset.inicial) f.append(el("span",f.dataset.inicial,"slot-inicial")); return; }
+  const img = el("img"); img.src = src; img.alt = f.dataset.alt || ""; img.loading = "lazy"; img.decoding = "async";
+  if(f.dataset.foco) img.style.objectPosition = f.dataset.foco;
+  f.append(img);
+});
 
 if(DEPOIMENTOS.length){
   $("bloco-depoimentos").hidden = false;
