@@ -645,6 +645,39 @@ main .ed-lead.curto{max-width:44em}
   .perfil-ficha dd{margin-bottom:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.perfil.troca{animation:none}.membro,.medalhao{transition:none}}
+/* 04 · Repertório: busca, contagem e grupos por artista (etapa 3) */
+.rep-busca{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;margin:0 0 2rem}
+.rep-campo{flex:1 1 18rem;max-width:30rem;position:relative;display:block}
+.selo .rep-campo input{width:100%;box-sizing:border-box;padding-left:2.7rem;min-height:48px;
+  background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8a64a' stroke-width='1.6'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") .85rem center/1.15rem no-repeat}
+.selo .rep-campo input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:1.1rem;height:1.1rem;cursor:pointer;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8a64a' stroke-width='2'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.rep-conta{margin:0;font-size:.95em;letter-spacing:.06em;color:var(--selo-ouro)}
+.repertorio-grupos{list-style:none;padding:0;margin:0;columns:3 15rem;column-gap:3rem}
+.repertorio-grupos>li.grupo{break-inside:avoid;padding:0 0 1.6rem}
+.repertorio-grupos .artista{margin:0 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid rgba(216,166,74,.28);font:400 1.15em/1.25 var(--disp);color:var(--selo-ouro);letter-spacing:.03em}
+.repertorio-grupos .musicas{list-style:none;padding:0;margin:0}
+.repertorio-grupos .musica{padding:.28rem 0;font-size:1.05em;line-height:1.35;color:var(--selo-tinta)}
+.repertorio-grupos li[hidden]{display:none}
+.selo .repertorio-grupos li.vazio:not(.erro-carga){display:block;column-span:all;text-align:center;padding:2.4rem 1rem 2rem;font-style:normal;font-size:1.1em;line-height:1.5;color:var(--selo-apagado)}
+.selo .repertorio-grupos li.vazio:not(.erro-carga)::before{content:"";display:block;width:3.4rem;height:3.4rem;margin:0 auto 1rem;background:url(assets/ouroboros.png) center/contain no-repeat;opacity:.55}
+.selo .repertorio-grupos li.sem-resultado::before{display:none}
+.selo .repertorio-grupos .erro-carga{column-span:all}
+@media(max-width:600px){.repertorio-grupos{columns:1}}
+
+/* 07 · Agenda: apresentações anteriores, recolhidas */
+.anteriores{margin:1.8rem 0 0;border-top:1px solid rgba(216,166,74,.22)}
+.anteriores summary{display:flex;align-items:center;gap:.6rem;min-height:48px;cursor:pointer;list-style:none;font:400 1.1em/1.3 var(--disp);color:var(--selo-ouro);letter-spacing:.03em}
+.anteriores summary::-webkit-details-marker{display:none}
+.anteriores summary::before{content:"";width:.55rem;height:.55rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;rotate:-45deg;transition:rotate .25s}
+.anteriores[open] summary::before{rotate:45deg}
+.anteriores summary:focus-visible{outline:2px solid #d8a64a;outline-offset:4px}
+.anteriores-lista{list-style:none;padding:0;margin:.4rem 0 0}
+.anteriores-lista li{display:grid;grid-template-columns:minmax(9.5rem,auto) 1fr auto;gap:.3rem 1.2rem;padding:.65rem 0;border-bottom:1px solid rgba(216,166,74,.14);font-size:.98em;color:var(--selo-tinta)}
+.ant-data{color:var(--selo-ouro);letter-spacing:.05em}
+.ant-cidade{color:var(--selo-apagado)}
+@media(max-width:600px){.anteriores-lista li{grid-template-columns:1fr}.ant-cidade{font-size:.9em}}
+@media(prefers-reduced-motion:reduce){.anteriores summary::before{transition:none}}
 </style>
 </head>
 <body>
@@ -729,8 +762,14 @@ main .ed-lead.curto{max-width:44em}
 <!-- 04 · Repertório -->
 <section id="repertorio"><div class="wrap selo">
   <h2>Repertório</h2>
-  <p class="sub">Lado A e lado B, como em um disco.</p>
-  <ul class="repertorio" id="lista-repertorio"><li class="vazio">Carregando&hellip;</li></ul>
+  <p class="sub">As músicas que tocamos ao vivo, organizadas por artista.</p>
+  <div class="rep-busca" id="rep-busca" hidden>
+    <label class="rep-campo"><span class="sr-only">Buscar música ou artista</span>
+      <input type="search" id="rep-q" placeholder="Buscar música ou artista" autocomplete="off" maxlength="60" aria-controls="lista-repertorio">
+    </label>
+    <p class="rep-conta" id="rep-conta" aria-live="polite"></p>
+  </div>
+  <ul class="repertorio-grupos" id="lista-repertorio"><li class="vazio">Carregando&hellip;</li></ul>
   <div class="mini">
     <h3>Peça uma música</h3>
     <p class="sub" style="margin:0 0 1rem">Não achou a sua no repertório? Sugira para o próximo show.</p>
@@ -768,8 +807,12 @@ main .ed-lead.curto{max-width:44em}
 
 <!-- 07 · Agenda -->
 <section id="shows"><div class="wrap selo">
-  <h2>Shows</h2>
+  <h2>Agenda de shows</h2>
   <ul class="shows" id="lista-shows"><li class="vazio">Carregando&hellip;</li></ul>
+  <details class="anteriores" id="anteriores" hidden>
+    <summary>Apresentações anteriores <span id="anteriores-n"></span></summary>
+    <ol class="anteriores-lista" id="lista-anteriores"></ol>
+  </details>
   <div class="mini">
     <h3>Receba os próximos shows</h3>
     <p class="sub" style="margin:0 0 1rem">Deixe seu e-mail ou WhatsApp e avisamos quando houver show novo.</p>
@@ -888,12 +931,29 @@ const VIDEOS = [
 //   bio: biografia curta · papel: o que ele traz para o som da Samsara · influencias: lista de artistas
 // Campo vazio não aparece no site.
 const INTEGRANTES = [
-  {nome:"Wallyson Andrade",   instrumento:"Guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"", bio:"", papel:"", influencias:[]},
-  {nome:"Brenno Duranez",     instrumento:"Baixo",         instagram:"https://www.instagram.com/brennoduranez/",   foto:"", bio:"", papel:"", influencias:[]},
-  {nome:"Guilherme Souza",    instrumento:"Bateria",       instagram:"https://www.instagram.com/guisouz4l/",       foto:"", bio:"", papel:"", influencias:[]},
-  {nome:"Jeremias Gonçalves", instrumento:"Vocal",         instagram:"https://www.instagram.com/soujeremiasg/",    foto:"", bio:"", papel:"", influencias:[]},
-  {nome:"Luciano Dias",       instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"", bio:"", papel:"", influencias:[]}
+  {nome:"Wallyson Andrade", instrumento:"Fundador e guitarra solo", instagram:"https://www.instagram.com/wallysonandradee/", foto:"",
+   bio:"Wallyson Andrade é o fundador da Samsara e guitarrista solo da banda. Idealizador do projeto, participou da construção de sua identidade musical e conceitual, reunindo influências do hard rock, heavy metal clássico e rock alternativo. Sua proposta é preservar a essência do rock, explorando riffs marcantes, solos melódicos e uma sonoridade que conecta diferentes gerações do gênero.",
+   papel:"Uma identidade guitarrística marcada por riffs intensos, solos expressivos e pela combinação entre a tradição do rock clássico e a energia do hard rock contemporâneo.",
+   influencias:["Greta Van Fleet","Black Sabbath","Led Zeppelin","Guns N’ Roses","Måneskin","Jimi Hendrix","Fleetwood Mac","Inhaler"]},
+  {nome:"Brenno Duranez", instrumento:"Baixo", instagram:"https://www.instagram.com/brennoduranez/", foto:"",
+   bio:"Brenno Duranez é o baixista da Samsara, responsável por construir a sustentação grave que conecta a bateria às guitarras. Sua presença musical contribui para a força e consistência da banda, explorando a relação entre ritmo, peso e melodia. Seu instrumento é parte fundamental da identidade sonora do grupo.",
+   papel:"Linhas de baixo encorpadas e pulsantes, criando profundidade, sustentação e conexão entre os elementos da banda.",
+   influencias:[], influenciasAConfirmar:["Black Sabbath","Led Zeppelin","Deep Purple","Red Hot Chili Peppers","Muse","Metallica"]},
+  {nome:"Guilherme Souza", instrumento:"Bateria", instagram:"https://www.instagram.com/guisouz4l/", foto:"",
+   bio:"Guilherme Souza é o baterista da Samsara, responsável por estabelecer a dinâmica e a pulsação das apresentações. Sua função vai além da marcação rítmica: a bateria conduz as transições, intensifica os momentos de impacto e dá movimento à sonoridade da banda. Sua participação é essencial para a energia e a intensidade do grupo.",
+   papel:"Uma bateria energética e dinâmica, combinando precisão rítmica, intensidade e variações que dão personalidade às músicas.",
+   influencias:[], influenciasAConfirmar:["John Bonham (Led Zeppelin)","Ian Paice (Deep Purple)","Dave Grohl (Foo Fighters)","Chad Smith (Red Hot Chili Peppers)","Danny Carey (Tool)","Bill Ward (Black Sabbath)"]},
+  {nome:"Jeremias Gonçalves", instrumento:"Vocal", instagram:"https://www.instagram.com/soujeremiasg/", foto:"",
+   bio:"Jeremias Gonçalves é o vocalista da Samsara e a voz que conduz a identidade musical da banda diante do público. Sua interpretação dá vida às composições e clássicos do repertório, explorando diferentes intensidades e expressões vocais. No palco, assume o papel de conectar a energia instrumental à experiência do público.",
+   papel:"Uma presença vocal expressiva, capaz de transitar entre interpretações intensas, melódicas e marcantes.",
+   influencias:[], influenciasAConfirmar:["Robert Plant (Led Zeppelin)","Ozzy Osbourne (Black Sabbath)","Axl Rose (Guns N’ Roses)","Chris Cornell (Soundgarden)","Steven Tyler (Aerosmith)","Freddie Mercury (Queen)"]},
+  {nome:"Luciano Dias", instrumento:"Guitarra base", instagram:"https://www.instagram.com/luciano.dias.144/", foto:"",
+   bio:"Luciano Dias é o guitarrista base da Samsara, responsável por construir a estrutura harmônica e rítmica que sustenta a sonoridade da banda. Sua guitarra complementa os solos e dialoga com os demais instrumentos, contribuindo para a construção de riffs, texturas e atmosferas. Sua participação fortalece a identidade coletiva do grupo.",
+   papel:"Riffs consistentes, bases marcantes e texturas que dão corpo, peso e unidade às músicas.",
+   influencias:[], influenciasAConfirmar:["Tony Iommi (Black Sabbath)","Jimmy Page (Led Zeppelin)","Malcolm Young (AC/DC)","Tom Morello (Rage Against the Machine)","Josh Homme (Queens of the Stone Age)","John Frusciante (Red Hot Chili Peppers)"]}
 ];
+// influenciasAConfirmar: sugeridas pela banda em 08/12/2026, ainda A CONFIRMAR por cada integrante.
+// Não aparecem no site. Quando o integrante confirmar, mover a lista para "influencias".
 const DEPOIMENTOS = []; // Ex.: [{texto:"Casa cheia e público animado.", autor:"Nome, Bar tal"}]
 // Casas e eventos onde a banda já tocou (informado pela banda em 08/12/2026)
 // Onde já estivemos: só registros confirmados pela banda (08/12/2026). Campos: nome, cidade, data (AAAA-MM-DD), descricao (opcional).
@@ -1009,30 +1069,64 @@ function descartarInvalidos(lista, valido, nome){
 // Repertório (cover): música + artista original, em ordem alfabética por artista
 async function mostrarRepertorio(){
   const ul = $("lista-repertorio");
+  $("rep-busca").hidden = true;
   ul.replaceChildren(el("li", "Carregando…", "vazio"));
   const {dados, erro} = await carregar("tracks","position");
   if(erro) return mostrarErro(ul, "Não foi possível carregar o repertório agora.", mostrarRepertorio);
   const faixas = descartarInvalidos(dados, f => f && textoOk(f.title), "Repertório");
-  const art = f => f.artist || f.album || "";
-  faixas.sort((a,b) => art(a).localeCompare(art(b),"pt-BR") || (a.title||"").localeCompare(b.title||"","pt-BR"));
-  let k = 0; const meio = Math.ceil(faixas.length / 2);
-  preencher(ul, faixas, "O repertório está sendo preparado. Enquanto isso, peça a sua música aqui embaixo.", f => {
-    const i = k++, lado = (i < meio ? "A" : "B") + ((i < meio ? i : i - meio) + 1);
-    const li = el("li"); li.append(el("span", lado, "n"), el("span", f.title, "t"), el("span", null, "pontos"));
-    if(art(f)) li.append(el("small", art(f))); return li;
+  const art = f => (textoOk(f.artist) ? f.artist : textoOk(f.album) ? f.album : "Outros").trim();
+  const grupos = new Map();
+  faixas.slice().sort((a,b) => art(a).localeCompare(art(b),"pt-BR") || a.title.localeCompare(b.title,"pt-BR"))
+    .forEach(f => { const k = art(f); if(!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(f); });
+  preencher(ul, [...grupos.entries()], "O repertório está sendo preparado. Enquanto isso, peça a sua música aqui embaixo.", ([artista, lista]) => {
+    const li = el("li", null, "grupo"), ol = el("ol", null, "musicas");
+    li.dataset.busca = semAcento(artista);
+    lista.forEach(f => { const m = el("li", null, "musica"); m.append(el("span", f.title.trim(), "t")); m.dataset.busca = semAcento(f.title); ol.append(m); });
+    li.append(el("h3", artista, "artista"), ol);
+    return li;
   });
+  repTotal = {musicas: faixas.length, artistas: grupos.size};
+  if(faixas.length){ $("rep-busca").hidden = false; $("rep-q").value = ""; filtrarRepertorio(); }
 }
+let repTotal = {musicas:0, artistas:0};
+function semAcento(t){ return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function filtrarRepertorio(){
+  const q = semAcento($("rep-q").value.trim()), ul = $("lista-repertorio");
+  let vis = 0;
+  ul.querySelectorAll(":scope > li.grupo").forEach(g => {
+    const artistaBate = q && g.dataset.busca.includes(q);
+    let n = 0;
+    g.querySelectorAll("li.musica").forEach(m => { const ok = !q || artistaBate || m.dataset.busca.includes(q); m.hidden = !ok; if(ok) n++; });
+    g.hidden = n === 0; vis += n;
+  });
+  let nada = ul.querySelector(":scope > li.sem-resultado");
+  if(q && !vis){
+    if(!nada){ nada = el("li", null, "vazio sem-resultado"); ul.append(nada); }
+    nada.textContent = "Nenhuma música encontrada para “" + $("rep-q").value.trim() + "”. Não está no repertório? Peça aqui embaixo.";
+  } else if(nada) nada.remove();
+  const plural = (n, s, p) => n + " " + (n === 1 ? s : p);
+  $("rep-conta").textContent = q ? plural(vis, "música encontrada", "músicas encontradas")
+    : plural(repTotal.musicas, "música", "músicas") + " · " + plural(repTotal.artistas, "artista", "artistas");
+}
+$("rep-q").addEventListener("input", filtrarRepertorio);
 
 // Shows futuros (a partir de hoje, no fuso de Brasília)
 async function mostrarShows(){
   const ul = $("lista-shows");
   ul.replaceChildren(el("li", "Carregando…", "vazio"));
   const {dados, erro} = await carregar("shows","date");
-  if(erro){ $("proximo").hidden = true; return mostrarErro(ul, "Não foi possível carregar a agenda agora.", mostrarShows); }
+  if(erro){ $("proximo").hidden = true; $("anteriores").hidden = true; return mostrarErro(ul, "Não foi possível carregar a agenda agora.", mostrarShows); }
   const hoje = hojeISO();
   const validos = descartarInvalidos(dados, s => s && dataOk(s.date) && textoOk(s.venue) && textoOk(s.city), "Shows");
   const futuros = validos.filter(s => s.date >= hoje).sort((a,b) => a.date.localeCompare(b.date));
+  const passados = validos.filter(s => s.date < hoje).sort((a,b) => b.date.localeCompare(a.date));
   mostrarProximo(futuros[0]);
+  $("anteriores").hidden = !passados.length; $("anteriores-n").textContent = "(" + passados.length + ")";
+  $("lista-anteriores").replaceChildren(...passados.map(s => {
+    const li = el("li");
+    li.append(el("span", dataBR(s.date,{day:"2-digit",month:"2-digit",year:"numeric"}), "ant-data"), el("span", s.venue, "ant-local"), el("span", s.city, "ant-cidade"));
+    return li;
+  }));
   preencher(ul, futuros, "Nenhum show marcado por enquanto. Deixe seu contato aqui embaixo e avisamos quando houver data nova.", s => {
     const li = el("li"), d = el("div",null,"data");
     d.append(el("b", dataBR(s.date,{day:"2-digit"})), el("small", dataBR(s.date,{month:"short"}).replace(".","")));
