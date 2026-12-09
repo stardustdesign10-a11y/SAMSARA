@@ -79,6 +79,16 @@ dd{margin:0}
   .setlist span::after{content:" — " attr(href);font-size:9pt;word-break:break-all}
   .formacao li,.locais li{background:none;border-color:#ccc}.acoes{display:none}.fotos img{filter:grayscale(1)}
 }
+
+/* formação com retrato e papel no som (09/12/2026) */
+.formacao{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.formacao li{grid-template-columns:4.6rem 1fr;gap:1rem;align-items:start}
+.formacao img{width:4.6rem;height:4.6rem;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.12);border:1px solid rgba(216,166,74,.6)}
+.formacao li>div{display:grid;gap:.1rem}
+.formacao p{margin:.4rem 0 0;font-size:.85em;line-height:1.5;color:var(--apagado)}
+.essencia{margin-top:1.4rem}
+.fotos img{width:100%;height:auto;object-fit:cover}
+@media print{.formacao img{filter:grayscale(1)}.formacao p{color:#444}.essencia dd{color:#000}}
 </style>
 </head>
 <body>
@@ -94,17 +104,21 @@ dd{margin:0}
   <section class="selo quem">
     <h2>Quem somos</h2>
     <p>Samsara é o ciclo: tudo o que morre, volta. É assim que tratamos o rock que marcou época, não como museu, mas como rito de renascimento. A cada show, canções lendárias voltam à vida com a nossa pegada, pesada e fiel ao que elas têm de mais sombrio.</p>
-    <p>O ouroboros, a serpente que devora a própria cauda, é o nosso selo: o fim de uma música é o começo da próxima.</p>
+    <dl class="essencia">
+      <dt>O som</dt><dd>Hard rock, rock clássico pesado e rock alternativo. Riffs que atravessaram gerações, tocados com peso, volume e energia de palco.</dd>
+      <dt>O nome</dt><dd>Samsara vem do sânscrito e nomeia o ciclo de nascimento, morte e renascimento: nada do que marcou época se perde; tudo volta, transformado.</dd>
+      <dt>O selo</dt><dd>O ouroboros, a serpente que devora a própria cauda: o fim de uma música é o começo da próxima.</dd>
+    </dl>
   </section>
 
   <section class="selo">
     <h2>Formação</h2>
     <ul class="formacao">
-      <li><b>Wallyson Andrade</b><span>Guitarra solo</span><a href="https://www.instagram.com/wallysonandradee/" target="_blank" rel="noopener" aria-label="Instagram de Wallyson Andrade"><span class="legivel">@wallysonandradee</span></a></li>
-      <li><b>Brenno Duranez</b><span>Baixo</span><a href="https://www.instagram.com/brennoduranez/" target="_blank" rel="noopener" aria-label="Instagram de Brenno Duranez"><span class="legivel">@brennoduranez</span></a></li>
-      <li><b>Guilherme Souza</b><span>Bateria</span><a href="https://www.instagram.com/guisouz4l/" target="_blank" rel="noopener" aria-label="Instagram de Guilherme Souza"><span class="legivel">@guisouz4l</span></a></li>
-      <li><b>Jeremias Gonçalves</b><span>Vocal</span><a href="https://www.instagram.com/soujeremiasg/" target="_blank" rel="noopener" aria-label="Instagram de Jeremias Gonçalves"><span class="legivel">@soujeremiasg</span></a></li>
-      <li><b>Luciano Dias</b><span>Guitarra base</span><a href="https://www.instagram.com/luciano.dias.144/" target="_blank" rel="noopener" aria-label="Instagram de Luciano Dias"><span class="legivel">@luciano.dias.144</span></a></li>
+      <li><img src="assets/fotos/integrantes/wallyson-rosto.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Wallyson Andrade</b><span>Fundador e guitarra solo</span><p>Uma identidade guitarrística marcada por riffs intensos, solos expressivos e pela combinação entre a tradição do rock clássico e a energia do hard rock contemporâneo.</p><a href="https://www.instagram.com/wallysonandradee/" target="_blank" rel="noopener" aria-label="Instagram de Wallyson Andrade"><span class="legivel">@wallysonandradee</span></a></div></li>
+      <li><img src="assets/fotos/integrantes/brenno-rosto.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Brenno Duranez</b><span>Baixo</span><p>Linhas de baixo encorpadas e pulsantes, criando profundidade, sustentação e conexão entre os elementos da banda.</p><a href="https://www.instagram.com/brennoduranez/" target="_blank" rel="noopener" aria-label="Instagram de Brenno Duranez"><span class="legivel">@brennoduranez</span></a></div></li>
+      <li><img src="assets/fotos/integrantes/guilherme-rosto.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Guilherme Souza</b><span>Bateria</span><p>Uma bateria energética e dinâmica, combinando precisão rítmica, intensidade e variações que dão personalidade às músicas.</p><a href="https://www.instagram.com/guisouz4l/" target="_blank" rel="noopener" aria-label="Instagram de Guilherme Souza"><span class="legivel">@guisouz4l</span></a></div></li>
+      <li><img src="assets/fotos/integrantes/jeremias-rosto.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Jeremias Gonçalves</b><span>Vocal</span><p>Uma presença vocal expressiva, capaz de transitar entre interpretações intensas, melódicas e marcantes.</p><a href="https://www.instagram.com/soujeremiasg/" target="_blank" rel="noopener" aria-label="Instagram de Jeremias Gonçalves"><span class="legivel">@soujeremiasg</span></a></div></li>
+      <li><img src="assets/fotos/integrantes/luciano-rosto.jpg" alt="" width="320" height="320" loading="lazy"><div><b>Luciano Dias</b><span>Guitarra base</span><p>Riffs consistentes, bases marcantes e texturas que dão corpo, peso e unidade às músicas.</p><a href="https://www.instagram.com/luciano.dias.144/" target="_blank" rel="noopener" aria-label="Instagram de Luciano Dias"><span class="legivel">@luciano.dias.144</span></a></div></li>
     </ul>
   </section>
 
@@ -141,11 +155,14 @@ dd{margin:0}
   <section class="selo">
     <h2>Fotos</h2>
     <div class="fotos">
-      <a href="assets/banda-sobre.jpg" download><img src="assets/banda-sobre.jpg" alt="A banda Samsara no palco">Baixar foto 1</a>
-      <a href="assets/banda-palco.jpg" download><img src="assets/banda-palco.jpg" alt="A banda Samsara no palco com a bateria">Baixar foto 2</a>
-      <a href="assets/banda-grupo.jpg" download><img src="assets/banda-grupo.jpg" alt="A banda Samsara com convidados">Baixar foto 3</a>
+      <a href="assets/fotos/palco/ceilandia-01.jpg" download><img src="assets/fotos/palco/ceilandia-01.jpg" alt="Samsara ao vivo no Porks de Ceilândia" width="1080" height="1440" loading="lazy">Baixar foto 1</a>
+      <a href="assets/fotos/palco/planaltina-01.jpg" download><img src="assets/fotos/palco/planaltina-01.jpg" alt="Samsara ao vivo no Porks de Planaltina" width="1080" height="1440" loading="lazy">Baixar foto 2</a>
+      <a href="assets/fotos/palco/ceilandia-03.jpg" download><img src="assets/fotos/palco/ceilandia-03.jpg" alt="Samsara ao vivo no Porks de Ceilândia" width="1080" height="1440" loading="lazy">Baixar foto 3</a>
+      <a href="assets/fotos/palco/ceilandia-04.jpg" download><img src="assets/fotos/palco/ceilandia-04.jpg" alt="Samsara ao vivo no Porks de Ceilândia" width="1080" height="1440" loading="lazy">Baixar foto 4</a>
+      <a href="assets/fotos/palco/planaltina-02.jpg" download><img src="assets/fotos/palco/planaltina-02.jpg" alt="Samsara ao vivo no Porks de Planaltina" width="1080" height="1440" loading="lazy">Baixar foto 5</a>
+      <a href="assets/fotos/palco/ceilandia-05.jpg" download><img src="assets/fotos/palco/ceilandia-05.jpg" alt="Samsara ao vivo no Porks de Ceilândia" width="1080" height="1440" loading="lazy">Baixar foto 6</a>
     </div>
-    <p class="obs">Versões para web. Para fotos em alta resolução, peça pelo contato abaixo.</p>
+    <p class="obs">Registros de palco no Porks de Ceilândia e no Porks de Planaltina. Fotos oficiais em breve. Para outras fotos, peça pelo contato abaixo.</p>
   </section>
 
   <section class="selo">
