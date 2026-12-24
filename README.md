@@ -2,7 +2,7 @@
 
 Site oficial e press kit da banda Samsara: HTML, CSS e JavaScript puros, sem build. Os dados (repertório, shows e formulários) ficam no Supabase.
 
-- **No ar:** https://samsara.walysonandradeeee.workers.dev/ (Cloudflare Workers, assets estáticos)
+- **No ar:** https://samsarabanda.com/ (Cloudflare Workers, assets estáticos)
 - **Banco:** Supabase, projeto `zdnnumafuttcoplolmrh`
 
 ## Estrutura
