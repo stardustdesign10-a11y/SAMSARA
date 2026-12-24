@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Google tag (gtag.js) - Google Ads / medição de conversões -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-N87PPTZK"></script>
+<!-- Google Tag Manager (GTM-N87PPTZK) - Google Ads / medição de conversões.
+     O contêiner (gtm.js) só é baixado depois da animação de abertura: ver depoisDaAbertura() no fim da página.
+     Eventos enviados antes disso ficam guardados no dataLayer e são processados quando ele carregar. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- SAM-019: só carrega scripts do próprio site e do jsDelivr (Supabase) e só envia dados para o Supabase da banda -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net; frame-src https://www.youtube-nocookie.com https://www.instagram.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://www.google.com.br https://www.googleadservices.com; font-src 'self'; connect-src 'self' https://zdnnumafuttcoplolmrh.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://www.google.com.br; frame-src https://www.youtube-nocookie.com https://www.instagram.com https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Samsara Band | Classic & Alt rock </title>
 <meta name="description" content="Samsara, banda cover de rock de Brasília e entorno: hard rock, rock clássico e rock alternativo ao vivo. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0a0707">
@@ -280,6 +281,13 @@ nav{background:rgba(5,4,4,.8);backdrop-filter:blur(10px);border-bottom:1px solid
 /* fora da tela, a luz pausa (não gasta bateria); em telas de toque fica só a camada principal, mais leve */
 .hero.parado #roda .luz,.hero.parado #roda .contra,.hero.parado #roda .feixe,.hero.parado #roda .bala{animation-play-state:paused}
 @media (hover:none),(pointer:coarse){#roda .l2{display:none}}
+/* Desempenho (24/12/2026), telas de toque e navegador do Instagram: o giro lentíssimo da geometria
+   (uma volta a cada 5 a 7 min) e a luz que corre no selo obrigavam o celular a redesenhar a roda a
+   cada quadro. A geometria fica parada, desenhada igual; a entrada e a logo continuam animadas. */
+@media (hover:none),(pointer:coarse){
+  #roda .c1,#roda .c2{animation:none}
+  #roda .luz,#roda .bala{display:none}
+}
 @media(prefers-reduced-motion:reduce){#roda .bala,#roda .luz{display:none}}
 /* quando o ouroboros se fecha, a geometria acende por um instante */
 #roda{animation:acende 1.6s ease-out calc(var(--t0) + 1.9s) both}
@@ -853,7 +861,7 @@ main .ed-lead.curto{max-width:44em}
   </section>
 </div>
 
-<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" width="240" height="241" loading="lazy" decoding="async"></div>
 
 <!-- 04 · Repertório -->
 <section id="repertorio"><div class="wrap selo">
@@ -902,7 +910,7 @@ main .ed-lead.curto{max-width:44em}
   </section>
 </div>
 
-<div class="divisor"><img src="assets/ouroboros.png" srcset="assets/ouroboros.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="divisor"><img src="assets/ouroboros.png" srcset="assets/ouroboros.webp" alt="" width="240" height="246" loading="lazy" decoding="async"></div>
 
 <!-- 07 · Agenda -->
 <section id="shows"><div class="wrap selo">
@@ -943,7 +951,7 @@ main .ed-lead.curto{max-width:44em}
   </div>
 </section>
 
-<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="divisor"><img src="assets/roda.png" srcset="assets/roda.webp" alt="" width="240" height="241" loading="lazy" decoding="async"></div>
 
 <!-- 09 · Contrate (editorial + formulário no selo) -->
 <section id="contato" class="editorial contrate">
@@ -1017,7 +1025,7 @@ main .ed-lead.curto{max-width:44em}
 <dialog id="lb" aria-label="Foto ampliada"><button class="fechar" type="button" id="lb-fechar" aria-label="Fechar">&times;</button><button class="lb-nav lb-ant" type="button" id="lb-ant" aria-label="Foto anterior">&#8249;</button><img id="lb-img" alt=""><button class="lb-nav lb-prox" type="button" id="lb-prox" aria-label="Próxima foto">&#8250;</button></dialog>
 
 <!-- SAM-017: biblioteca do Supabase, versão fixa 2.45.4, com verificação de integridade (o navegador recusa o arquivo se ele for alterado no CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<!-- SAM-017: a biblioteca do Supabase (versão fixa 2.45.4, com verificação de integridade) é carregada por obterDb(), depois da abertura -->
 <script>
 // Supabase: a chave "publishable" pode ficar no navegador (o acesso é limitado pelo RLS do schema.sql).
 const SUPABASE_URL = "https://zdnnumafuttcoplolmrh.supabase.co";
@@ -1099,8 +1107,23 @@ const LOCAIS = [
   {nome:"Porks de Ceilândia",  cidade:"Ceilândia, DF",  data:"2026-09-25"}
 ];
 
-// Se a biblioteca não carregar (CDN fora do ar), db fica null e o site não quebra.
-const db = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+// Desempenho (24/12/2026): a biblioteca do Supabase não é mais baixada junto com a página.
+// Ela vem depois da animação de abertura (ou no primeiro envio de formulário), para o celular
+// ficar livre durante a animação. Se a biblioteca não carregar (CDN fora do ar), o banco fica
+// null e o site não quebra: listas mostram o aviso de sempre e formulários dizem que não há conexão.
+const SUPABASE_JS = {src: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", integrity: "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"};
+let bancoPromessa = null;
+function obterDb(){
+  if(!bancoPromessa) bancoPromessa = new Promise(ok => {
+    const pronto = () => ok((window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null);
+    if(window.supabase) return pronto();
+    const sc = document.createElement("script");
+    sc.src = SUPABASE_JS.src; sc.integrity = SUPABASE_JS.integrity; sc.crossOrigin = "anonymous";
+    sc.onload = pronto; sc.onerror = pronto;
+    document.head.append(sc);
+  });
+  return bancoPromessa;
+}
 // Conteúdo de exemplo só aparece rodando o site no próprio computador, nunca no site publicado (SAM-006)
 const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
@@ -1177,6 +1200,7 @@ function mostrarProximo(s){
 
 // SAM-005: a consulta devolve {dados} ou {erro}. Falha não é mais mostrada como "lista vazia".
 async function carregar(tabela, ordem){
+  const db = await obterDb();
   if(!db) return LOCAL ? {dados: DEMO[tabela] || []} : {erro: "sem conexão com o banco"};
   try{
     const {data, error} = await db.from(tabela).select("*").order(ordem);
@@ -1297,8 +1321,31 @@ async function mostrarShows(){
   });
 }
 
-mostrarRepertorio();
-mostrarShows();
+// Depois da abertura: a animação termina por volta de 4,5 s. Só então o site busca repertório
+// e agenda e carrega o Google Tag. Se a pessoa já rolou para baixo, começa na hora.
+function depoisDaAbertura(fn){
+  let feito = false;
+  const vai = () => { if(feito) return; feito = true; removeEventListener("scroll", rolou); fn(); };
+  const rolou = () => { if(scrollY > innerHeight * .6) vai(); };
+  addEventListener("scroll", rolou, {passive:true});
+  window.carregarAgora = vai;                                    // um link do menu também adianta a carga
+  const agenda = () => {
+    const falta = Math.max(0, 4500 - performance.now());
+    setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(vai, {timeout: 1500}) : vai()), falta);
+  };
+  if(document.readyState === "complete") agenda(); else addEventListener("load", agenda, {once:true});
+}
+depoisDaAbertura(() => {
+  // as listas entram acima do contato: se a pessoa acabou de clicar num link do menu,
+  // reposiciona no destino quando elas chegarem, para a página não "pular" para outro lugar
+  Promise.all([mostrarRepertorio(), mostrarShows()]).then(() => {
+    const u = window.ultimoAlvoLink;
+    if(u && performance.now() - u.t < 6000) u.el.scrollIntoView({block:"start"});
+  });
+  const gtm = document.createElement("script");
+  gtm.async = true; gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-N87PPTZK";
+  document.head.append(gtm);
+});
 
 // Vídeos ao vivo (a seção só aparece se houver vídeos)
 if(VIDEOS.length){
@@ -1598,10 +1645,11 @@ function ligarFormulario(form, o){
     if(form.site && form.site.value) return;                    // armadilha anti-robô
     const invalido = o.validar ? o.validar(form) : "";
     if(invalido){ st.textContent = invalido; return; }
-    if(!db){ st.textContent = SEM_CONEXAO; return; }
     if(!intervaloLivre(o.chave, o.ms)){ st.textContent = "Aguarde um instante antes de enviar de novo."; return; }
     enviando = true; botao.disabled = true; botao.textContent = "Enviando…"; form.setAttribute("aria-busy", "true"); st.textContent = "";
     try{
+      const db = await obterDb();                                // a biblioteca pode ainda estar chegando
+      if(!db){ st.textContent = SEM_CONEXAO; return; }
       let q = db.from(o.tabela).insert(o.dados(form));
       if(window.AbortSignal && AbortSignal.timeout) q = q.abortSignal(AbortSignal.timeout(15000));   // rede travada não prende o botão
       const {error} = await q;
@@ -1697,6 +1745,7 @@ ligarFormulario($("form"), {
     const id = a.getAttribute("href"); if(id.length < 2) return;
     const alvo = document.querySelector(id); if(!alvo || alvo.closest("[hidden]")) return;
     e.preventDefault();
+    if(id !== "#topo"){ window.ultimoAlvoLink = {el: alvo, t: performance.now()}; if(window.carregarAgora) window.carregarAgora(); }
     if(id === "#topo") scrollTo({top:0, behavior: reduz() ? "auto" : "smooth"});
     else alvo.scrollIntoView({behavior: reduz() ? "auto" : "smooth", block:"start"});
     history.replaceState(null, "", id);
