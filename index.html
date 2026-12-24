@@ -17,14 +17,14 @@
 <meta name="description" content="Samsara, banda cover de rock de Brasília e entorno: hard rock, rock clássico e rock alternativo ao vivo. Repertório, agenda de shows e contratação.">
 <meta name="theme-color" content="#0a0707">
 <!-- Pré-visualização ao colar o link no WhatsApp, Instagram, etc. (se o endereço do site mudar, atualize og:image) -->
-<link rel="canonical" href="https://samsara.walysonandradeeee.workers.dev/">
+<link rel="canonical" href="https://samsarabanda.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://samsara.walysonandradeeee.workers.dev/">
+<meta property="og:url" content="https://samsarabanda.com/">
 <meta property="og:site_name" content="Samsara">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Samsara Band | Classic & Alt rock">
 <meta property="og:description" content="Hard rock, rock clássico e rock alternativo ao vivo em Brasília e entorno. Repertório, agenda de shows e contratação.">
-<meta property="og:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg">
+<meta property="og:image" content="https://samsarabanda.com/assets/og-samsara.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,10 +32,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Samsara Band | Banda cover de rock em Brasília">
 <meta name="twitter:description" content="Hard rock, rock clássico e rock alternativo ao vivo em Brasília e entorno.">
-<meta name="twitter:image" content="https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg">
+<meta name="twitter:image" content="https://samsarabanda.com/assets/og-samsara.jpg">
 <meta name="geo.region" content="BR-DF">
 <meta name="geo.placename" content="Brasília">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","@id":"https://samsara.walysonandradeeee.workers.dev/#banda","name":"Samsara","alternateName":"Samsara Band","genre":["Hard rock","Rock clássico","Rock alternativo"],"description":"Banda cover de rock de Brasília e entorno. Repertório, agenda de shows e contratação.","url":"https://samsara.walysonandradeeee.workers.dev/","logo":"https://samsara.walysonandradeeee.workers.dev/assets/logo-vermelha.png","image":"https://samsara.walysonandradeeee.workers.dev/assets/og-samsara.jpg","email":"thesamsarabandtt@gmail.com","sameAs":["https://www.instagram.com/samsarabandt/"],"location":{"@type":"Place","name":"Brasília","address":{"@type":"PostalAddress","addressLocality":"Brasília","addressRegion":"DF","addressCountry":"BR"}},"areaServed":{"@type":"AdministrativeArea","name":"Distrito Federal e entorno"},"member":[{"@type":"OrganizationRole","roleName":"Fundador e guitarra solo","member":{"@type":"Person","name":"Wallyson Andrade","sameAs":"https://www.instagram.com/wallysonandradee/"}},{"@type":"OrganizationRole","roleName":"Baixo","member":{"@type":"Person","name":"Brenno Duranez","sameAs":"https://www.instagram.com/brennoduranez/"}},{"@type":"OrganizationRole","roleName":"Bateria","member":{"@type":"Person","name":"Guilherme Souza","sameAs":"https://www.instagram.com/guisouz4l/"}},{"@type":"OrganizationRole","roleName":"Vocal","member":{"@type":"Person","name":"Jeremias Gonçalves","sameAs":"https://www.instagram.com/soujeremiasg/"}},{"@type":"OrganizationRole","roleName":"Guitarra base","member":{"@type":"Person","name":"Luciano Dias","sameAs":"https://www.instagram.com/luciano.dias.144/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","@id":"https://samsarabanda.com/#banda","name":"Samsara","alternateName":"Samsara Band","genre":["Hard rock","Rock clássico","Rock alternativo"],"description":"Banda cover de rock de Brasília e entorno. Repertório, agenda de shows e contratação.","url":"https://samsarabanda.com/","logo":"https://samsarabanda.com/assets/logo-vermelha.png","image":"https://samsarabanda.com/assets/og-samsara.jpg","email":"thesamsarabandtt@gmail.com","sameAs":["https://www.instagram.com/samsarabandt/"],"location":{"@type":"Place","name":"Brasília","address":{"@type":"PostalAddress","addressLocality":"Brasília","addressRegion":"DF","addressCountry":"BR"}},"areaServed":{"@type":"AdministrativeArea","name":"Distrito Federal e entorno"},"member":[{"@type":"OrganizationRole","roleName":"Fundador e guitarra solo","member":{"@type":"Person","name":"Wallyson Andrade","sameAs":"https://www.instagram.com/wallysonandradee/"}},{"@type":"OrganizationRole","roleName":"Baixo","member":{"@type":"Person","name":"Brenno Duranez","sameAs":"https://www.instagram.com/brennoduranez/"}},{"@type":"OrganizationRole","roleName":"Bateria","member":{"@type":"Person","name":"Guilherme Souza","sameAs":"https://www.instagram.com/guisouz4l/"}},{"@type":"OrganizationRole","roleName":"Vocal","member":{"@type":"Person","name":"Jeremias Gonçalves","sameAs":"https://www.instagram.com/soujeremiasg/"}},{"@type":"OrganizationRole","roleName":"Guitarra base","member":{"@type":"Person","name":"Luciano Dias","sameAs":"https://www.instagram.com/luciano.dias.144/"}}]}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BreatheFire.woff2" as="font" type="font/woff2" crossorigin>
@@ -1299,7 +1299,7 @@ $("rep-q").addEventListener("input", filtrarRepertorio);
 function publicarEventos(futuros){
   const antigo = document.getElementById("ld-shows"); if(antigo) antigo.remove();
   if(!futuros.length) return;
-  const base = "https://samsara.walysonandradeeee.workers.dev/";
+  const base = "https://samsarabanda.com/";
   const eventos = futuros.slice(0, 20).map(s => {
     const ev = {"@type":"MusicEvent", name:"Samsara ao vivo · " + s.venue, startDate:s.date,
       eventStatus:"https://schema.org/EventScheduled", eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",
@@ -1754,6 +1754,26 @@ if(fotos.length < 2){ $("lb-ant").hidden = true; $("lb-prox").hidden = true; }
 const SEM_CONEXAO = "Não foi possível enviar agora. Tente de novo em instantes ou chame a banda no WhatsApp.";
 function intervaloLivre(chave, ms){ try{ return Date.now() - (+localStorage.getItem("lim_"+chave) || 0) >= ms; }catch(e){ return true; } }
 function marcarEnvio(chave){ try{ localStorage.setItem("lim_"+chave, String(Date.now())); }catch(e){} }
+// Medição (24/12/2026): avisa o Google Tag Manager quando alguém pede proposta ou toca num contato.
+// Só vai o tipo da ação, nunca nome, e-mail, telefone ou mensagem. Eventos: pedido_proposta, pedido_musica,
+// inscricao_avisos, clique_whatsapp, clique_email, clique_presskit (campo "local": onde estava o botão).
+function medir(evento, dados){ try{ (window.dataLayer = window.dataLayer || []).push(Object.assign({event: evento}, dados)); }catch(e){} }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+  const h = a.getAttribute("href"), sec = a.closest("section[id],header[id],footer");
+  const evento = /^https:\/\/wa\.me\//.test(h) ? "clique_whatsapp" : /^mailto:/.test(h) ? "clique_email" : /^presskit\.html/.test(h) ? "clique_presskit" : "";
+  if(evento) medir(evento, {local: a.id === "whats" ? "botao_fixo" : sec ? (sec.id || "rodape") : "outro"});
+});
+// De onde a pessoa veio: links de divulgação com ?utm_source=... (ex.: instagram, cartaz). Vale só nesta visita
+// e segue escrito no pedido de proposta, para a banda saber qual divulgação trouxe o contato.
+const ORIGEM = (() => {
+  const limpo = v => (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+  const q = new URLSearchParams(location.search);
+  let o = [limpo(q.get("utm_source")), limpo(q.get("utm_campaign"))].filter(Boolean).join(" / ");
+  try{ if(o) sessionStorage.setItem("origem", o); else o = sessionStorage.getItem("origem") || ""; }catch(e){}
+  return o;
+})();
+
 function ligarFormulario(form, o){
   const st = o.status, botao = form.querySelector('button[type="submit"]'), rotulo = botao.textContent;
   let enviando = false;
@@ -1772,7 +1792,7 @@ function ligarFormulario(form, o){
       if(window.AbortSignal && AbortSignal.timeout) q = q.abortSignal(AbortSignal.timeout(15000));   // rede travada não prende o botão
       const {error} = await q;
       if(error) throw error;
-      marcarEnvio(o.chave); form.reset(); st.textContent = o.sucesso;
+      marcarEnvio(o.chave); form.reset(); st.textContent = o.sucesso; medir(o.evento);
     }catch(err){
       console.error(err);
       st.textContent = o.falha;                                  // os campos continuam preenchidos
@@ -1785,7 +1805,7 @@ const preenchido = v => v.trim().length > 0;
 
 // Pedido de música
 ligarFormulario($("form-pedido"), {
-  status: $("status-pedido"), chave: "pedido", ms: 30000, tabela: "song_requests",
+  status: $("status-pedido"), chave: "pedido", evento: "pedido_musica", ms: 30000, tabela: "song_requests",
   validar: f => preenchido(f.song.value) ? "" : "Escreva o nome da música.",
   dados: f => ({song: f.song.value.trim(), artist: f.artist.value.trim() || null, name: f.nome.value.trim() || null}),
   sucesso: "Pedido enviado. Valeu!",
@@ -1794,7 +1814,7 @@ ligarFormulario($("form-pedido"), {
 
 // Lista de avisos
 ligarFormulario($("form-avisos"), {
-  status: $("status-avisos"), chave: "avisos", ms: 30000, tabela: "subscribers",
+  status: $("status-avisos"), chave: "avisos", evento: "inscricao_avisos", ms: 30000, tabela: "subscribers",
   validar: f => f.contato.value.trim().length >= 5 ? "" : "Informe um e-mail ou WhatsApp válido.",
   dados: f => ({contact: f.contato.value.trim()}),
   sucesso: "Pronto! Você vai receber os avisos dos próximos shows.",
@@ -1804,7 +1824,7 @@ ligarFormulario($("form-avisos"), {
 // Pedido de proposta (os detalhes do evento vão junto na mensagem; o banco não muda)
 $("form").data.min = hojeISO();
 ligarFormulario($("form"), {
-  status: $("status"), chave: "contato", ms: 20000, tabela: "messages",
+  status: $("status"), chave: "contato", evento: "pedido_proposta", ms: 20000, tabela: "messages",
   validar: f => !preenchido(f.name.value) ? "Informe seu nome." : !preenchido(f.email.value) ? "Informe seu e-mail."
     : (f.whatsapp.value.trim() && f.whatsapp.value.replace(/\D/g, "").length < 10) ? "Confira o WhatsApp: use DDD e número (ou deixe em branco)."
     : (f.data.value && f.data.value < hojeISO()) ? "A data do evento já passou. Confira a data." : "",
@@ -1815,6 +1835,7 @@ ligarFormulario($("form"), {
     if(f.tipo.value) partes.push("Tipo de evento: " + f.tipo.value);
     if(f.duracao.value) partes.push("Duração do show: " + f.duracao.value);
     if(f.som.value) partes.push("Mesa de som no local: " + f.som.value);
+    if(ORIGEM) partes.push("Veio por: " + ORIGEM);
     const zap = f.whatsapp.value.replace(/[^\d+() -]/g, "").trim();
     if(zap.replace(/\D/g, "").length >= 10) partes.unshift("WhatsApp: " + zap);
     const msg = (partes.join("\n") + (partes.length && f.message.value.trim() ? "\n\n" : "") + f.message.value.trim()).trim() || "(sem detalhes)";

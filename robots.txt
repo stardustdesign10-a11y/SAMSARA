@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://samsara.walysonandradeeee.workers.dev/sitemap.xml
+Sitemap: https://samsarabanda.com/sitemap.xml
